@@ -1,0 +1,69 @@
+# Models & Code
+
+## Files
+
+| File | What it does | View | Download |
+|---|---|---|---|
+| `coax_duct_model.py` | BEMT model of the ducted coaxial pod; runs the 108-case study | {{model}} | [file](sources/code/coax_duct_model.py) |
+| `validation.py` | Calibration and validation suite | {{validation}} | [file](sources/code/validation.py) |
+| `motor_req.py` | Motor requirement runs: hover, control and unloaded points, torque split, hub size | {{motorreq}} | [file](sources/code/motor_req.py) |
+| `DuctedFanPropeller.FCMacro` | FreeCAD macro that builds the propeller solid | {{macro}} | [file](sources/code/DuctedFanPropeller.FCMacro) |
+| `coax_duct_cases.csv` | 108 model cases | [chart and table](#/rotor-trade/all-108-cases) | [file](data/coax_duct_cases.csv) |
+| `validation_results.csv` | 18 validation rows | [table](#/rotor-trade/validation) | [file](data/validation_results.csv) |
+
+## Running them
+
+```
+python3 coax_duct_model.py              # writes coax_duct_cases.csv
+python3 coax_duct_model.py --validate   # writes validation_results.csv
+python3 motor_req.py                    # writes motor_req.json
+```
+
+- Change score weights with `--w-thrust 0.5 --w-eff 0.3 --w-unloaded 0.2`. {{trade#files-and-re-running}}
+- Change inputs with `--set P0_shaft_W=12000`, or edit `BASE` and the toroidal factors at the top of the file. {{trade#files-and-re-running}}
+- FM definitions: open-referenced = T^1.5 / (P·√(2ρA)), which can exceed 1 for a duct; duct-referenced = T^1.5 / (P·√(4ρAσ)), which must be below 1. {{trade#files-and-re-running}}
+
+## Calibration and reproducibility {{!fm}}
+
+- Two constants are each fitted to one published point: κ_x = 1.3306 and lip scale 0.4488. {{audit#reproduced}} {{trade#validation}}
+- The Nov 27 audit reproduced every headline number of the 108-case study and all 18 validation rows. {{audit#reproduced}}
+- The code files here are from the project's source backup (`coax_duct_model.py`, `validation.py`) and project docs (`motor_req.py`, the macro). Re-running the two backup scripts while building this site (Nov 27) gave CSV files identical byte for byte to the backup's.
+
+## FreeCAD propeller macro
+
+| Parameter | Practical-pick top rotor |
+|---|---|
+| `N_BLADES` | 4 |
+| `R_TIP` | 258.41 mm |
+| `HUB_R` | 51.68 mm |
+| `ROOT_CHORD` / `TIP_CHORD` | 60.1 mm / 36.0 mm |
+| `THETA75` | 25.5° |
+| `TC_ROOT` / `TC_TIP` | 0.16 / 0.09 |
+| `CAMBER` at `CAMBER_POS` | 0.04 at 0.4 |
+| `STACK` | 0.25 chord |
+| `ROTATION` | CCW from above, thrust +Z |
+| `BORE_D` | 10.0 mm |
+| `DENSITY_G_MM3` | 0.00155 (carbon/epoxy) |
+
+Source: {{macro}}
+
+Variants: best-case top rotor `THETA75 = 22.5`. Practical-pick bottom rotor `N_BLADES = 8`, `ROOT_CHORD = 40.0`, `TIP_CHORD = 24.0`, `THETA75 = 22.5`, `ROTATION = "CW"`. Best-case bottom rotor: the same with `THETA75 = 25.5`. {{log#8}}
+
+## Where things live
+
+| Item | Location | Notes |
+|---|---|---|
+| Trade study summary (108 cases) | Project doc `claude/Dual-Rotor Ducted Fan Trade Study (108 cases).md` | Also exported as an 8-page PDF (Nov 19), held by the user. Reproduced in full Nov 27 |
+| Motor selection study | Project doc `claude/Pod Motor Selection Study.md` | Nov 24. Requirements, torque-split runs, candidates, KV/voltage, decision gate. Corrected Nov 27 |
+| Verification audit | Project doc `claude/Trade Study Verification Audit (Nov 27 2026).md` | Nov 27. What reproduced, 11 corrections, what was not re-checked |
+| BEMT model (Python) | Project doc `claude/code/coax_duct_model.py` | Run `python3 coax_duct_model.py`; writes `coax_duct_cases.csv` |
+| Motor requirement runs | Project doc `claude/code/motor_req.py` | Imports `coax_duct_model.py`; hover / control / unloaded points, torque-split sweep, hub-size sweep |
+| Validation suite | Project doc `claude/code/validation.py` | `python3 coax_duct_model.py --validate` |
+| Pod Explorer web app | claude.ai artifact (private link) | 3D pod, sliders, live outputs, sweeps, rank, export. Republished Nov 19 to match the user guide |
+| Pod Explorer Windows app | `PodExplorer_1_0_0_portable` (rename to .exe), held by the user | Rebuilt Nov 19, unsigned |
+| Pod Explorer User Guide | `PodExplorer_User_Guide.pdf`, 111 pages, held by the user | Quick start, 13 worked examples, parameter reference, physics and hand calculations, validation, design guidance, FAQ, appendices |
+| FreeCAD propeller | `DuctedFan_Propeller_4blade_CCW.FCStd` on the user's laptop | Built by macro `DuctedFanPropeller` in FreeCAD 1.1.4's user macro folder; macro source also in project doc `claude/code/DuctedFanPropeller.FCMacro` |
+
+PDFs and the exe cannot be stored as project docs; upload them to the project on claude.ai if they should be available to every chat.
+
+Source: {{log#1}}. Pod Explorer, its user guide and the source backup are not published here.

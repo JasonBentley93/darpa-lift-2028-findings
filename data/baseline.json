@@ -1,0 +1,115 @@
+{
+  "as_of": "2026-11-27",
+  "status": {
+    "text": "The ducted aircraft does not close: about 74.6 lb with the proposed motors against a 55 lb cap, about 19.6 lb over.",
+    "src": ["log#10", "motor#recommendation-hobbywing"],
+    "assume": ["course", "gross"]
+  },
+  "groups": [
+    {
+      "title": "Mission",
+      "link": "mission",
+      "columns": ["", "Value"],
+      "rows": [
+        {"cells": ["Loaded leg", "225 lb payload, 8 nm"], "src": ["brief#mission-requirements"]},
+        {"cells": ["Unloaded leg", "0 lb payload, 2 nm"], "note": "10 nm in the project brief is superseded", "src": ["audit#corrections", "log#9"]},
+        {"cells": ["Aircraft weight, without payload", "less than 55 lb"], "src": ["rules#3"]},
+        {"cells": ["Aircraft mass now", "about 74.6 lb"], "src": ["log#10"], "assume": ["course"]}
+      ]
+    },
+    {
+      "title": "Rotor pair",
+      "link": "pod-baseline/rotor-pair",
+      "note": "Practical pick. Open decision against the best case (4 blades 22.5° over 8 blades 25.5°, 0.3% more thrust).",
+      "columns": ["", "Top", "Bottom"],
+      "rows": [
+        {"cells": ["Blades", "4", "8"], "src": ["log#3"]},
+        {"cells": ["Pitch at 75% R", "25.5°", "22.5°"], "src": ["log#3"]},
+        {"cells": ["Chord, rectangular blade", "43.4 mm", "28.9 mm"], "src": ["log#3"]},
+        {"cells": ["Speed at 10 kW", "4,904 rpm", "4,839 rpm"], "src": ["log#3"]},
+        {"cells": ["Speed at 70 lbf", "4,410 rpm", "4,349 rpm"], "src": ["audit#reproduced"]}
+      ],
+      "assume": ["res"]
+    },
+    {
+      "title": "Motor",
+      "link": "motor",
+      "columns": ["", "Value"],
+      "rows": [
+        {"cells": ["Model, both rotors", "Hobbywing C8030-160KV (proposed, pending bench gate)"], "src": ["log#10"]},
+        {"cells": ["Supply", "12S"], "src": ["motor#recommendation-hobbywing"]},
+        {"cells": ["Size and mass", "Φ89.1 × 69.5 mm, 1,115 g"], "src": ["motor#recommendation-hobbywing"]},
+        {"cells": ["Highest published torque", "11.0 N·m at 7,032 rpm, 48 V, 201 A"], "src": ["log#10"]},
+        {"cells": ["Hover torque per rotor", "9.5–10.4 N·m"], "src": ["motor#per-rotor-requirements"], "assume": ["fm", "gross"]},
+        {"cells": ["Thrust headroom", "1.06–1.16×"], "src": ["motor#recommendation-hobbywing"], "assume": ["fm"]},
+        {"cells": ["Phase current at hover torque", "about 174–190 A"], "src": ["motor#recommendation-hobbywing"], "assume": ["fm"]}
+      ]
+    },
+    {
+      "title": "Hub, duct and blade",
+      "link": "pod-baseline/geometry-and-loads",
+      "columns": ["", "Value"],
+      "rows": [
+        {"cells": ["Duct inner diameter", "20.5 in (0.521 m)"], "src": ["log#2"]},
+        {"cells": ["Tip radius, tip gap", "258.4 mm, 0.75% R (about 1.9 mm)"], "src": ["log#2"]},
+        {"cells": ["Hub radius", "0.20 R = 51.7 mm"], "src": ["log#2"]},
+        {"cells": ["Blade shape", "taper about 0.6; 15–16% thick at root, 9–10% at tip"], "src": ["log#6"], "assume": ["res"]},
+        {"cells": ["Top blade chord", "60.1 mm root, 36.0 mm tip"], "src": ["log#6"]},
+        {"cells": ["Bottom blade chord", "40.0 mm root, 24.0 mm tip"], "src": ["log#6"]},
+        {"cells": ["Material", "moulded carbon/epoxy"], "src": ["log#7"]}
+      ]
+    },
+    {
+      "title": "Thrust per pod (4 pods)",
+      "link": "pod-baseline/operating-points-practical-pick",
+      "columns": ["", "Value"],
+      "rows": [
+        {"cells": ["Loaded hover", "70 lbf (311 N)"], "src": ["log#2"], "assume": ["gross"]},
+        {"cells": ["Unloaded hover", "13.75 lbf (61 N)"], "src": ["log#2"], "assume": ["gross"]},
+        {"cells": ["At 10 kW shaft, model", "86.87 lbf"], "src": ["log#3"], "assume": ["res"]},
+        {"cells": ["Control peak, 1.3× (assumed)", "91 lbf"], "src": ["motor#per-rotor-requirements"]}
+      ]
+    },
+    {
+      "title": "Hover power",
+      "link": "pod-baseline/operating-points-practical-pick",
+      "columns": ["", "FM 0.80 sizing", "BEMT model"],
+      "rows": [
+        {"cells": ["Loaded, per pod (shaft)", "9.51 kW", "7.24 kW"], "src": ["motor#method"], "assume": ["fm", "gross"], "at": 1},
+        {"cells": ["Loaded, four pods (shaft)", "38.0 kW", "28.9 kW"], "src": ["log#3"], "assume": ["fm", "gross"], "at": 1},
+        {"cells": ["Loaded, four pods (electrical)", "43.2 kW", "32.9 kW"], "src": ["log#3", "trade#part-4"], "assume": ["fm", "gross"], "at": 1},
+        {"cells": ["Unloaded", "0.42 kW per rotor", "0.636 kW per pod"], "src": ["motor#per-rotor-requirements", "trade#part-4"], "assume": ["fm"], "at": 1}
+      ]
+    },
+    {
+      "title": "Energy for both legs",
+      "link": "mission/energy-for-both-legs",
+      "note": "Straight course sized at 275 lb. No document computes the 1,000 ft corridor itself.",
+      "columns": ["", "Straight course", "2026 lane reused"],
+      "rows": [
+        {"cells": ["Loaded, 8 nm", "climb 0.18 + cruise 0.88 + landing 0.18 kWh", "about 6 kWh"], "src": ["vf#diameter-sweep-power", "audit#corrections"], "assume": ["course", "fm"]},
+        {"cells": ["Unloaded, 2 nm", "0.13 kWh", "about 1.5 kWh"], "src": ["vf#diameter-sweep-power", "audit#corrections"], "assume": ["course", "fm"]},
+        {"cells": ["Mission total", "1.37 kWh", "about 7.5 kWh"], "src": ["vf#diameter-sweep-power", "vf#diameter-sweep-mass-budget=mass budget"], "assume": ["course", "fm"]},
+        {"cells": ["With 20% reserve", "1.65 kWh", "about 9 kWh"], "src": ["vf#diameter-sweep-power", "log#9"], "assume": ["course", "fm"]},
+        {"cells": ["Battery", "7.9 kg", "about 43 kg at 210 Wh/kg"], "src": ["vf#diameter-sweep-mass-budget", "log#9"], "assume": ["course"]}
+      ]
+    }
+  ],
+  "next": [
+    {
+      "text": "Bench a single 20.5 in ducted rotor: it anchors FM and decides the motor.",
+      "src": ["motor#bench-decision-gate"],
+      "link": "motor/bench-decision-gate"
+    },
+    {
+      "text": "Confirm the 2028 course geometry and re-run the lane-course mission energy.",
+      "src": ["log#9"],
+      "link": "open-items/work-to-do"
+    },
+    {
+      "text": "Choose best case or practical pick (recommendation: practical pick).",
+      "src": ["log#9"],
+      "link": "open-items/decisions-waiting"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+source,quantity,measured,model,error_pct,note
+C16,"FM, 2-blade isolated @ CT=0.004 [CALIBRATION POINT]",0.537,0.537,0.0,"CALIBRATION point (kappa_x, cd0); not validation"
+C16,"FM, 4-blade isolated @ CT=0.008",0.587,0.5714,-2.6572,"derived from kappa=1.406, CP0=1.506e-4"
+C16,"FM, coaxial torque-balanced @ CT=0.008",0.6158,0.6055,-1.6717,"derived from kappa=1.325, CP0=1.513e-4"
+C16,Upper-rotor thrust share at torque balance,0.538,0.5548,3.1149,53.8 +/- 2.0 %
+C16,P_coax / P_4-blade at CT=0.008,0.9533,0.9437,-1.0042,ratio derived from the two published fits
+L23,Ducted/isolated thrust ratio @ 600 W [CALIBRATION POINT],1.2,1.2,-0.0003,CALIBRATION point (lip loss scale); not validation
+L23,"Duct thrust share, single ducted rotor",0.53,0.429,-19.0492,'up to about 53%' (a peak value)
+L23,Ducted coaxial peak FM (S1),0.61,0.815,33.6033,"FM open-referenced, rotor disk area; model at 600 W, equal rpm"
+L23,Ducted coax FM / unducted coax FM,1.12,1.1575,3.3481,'about 12% above'
+L23,"Lower-rotor thrust share, isolated coax H/R=0.40",0.451,0.4023,-10.7908,peak 45.1%
+L23,"Coax thrust vs 2x single rotor (isolated, equal rpm)",0.85,0.7811,-8.1103,measured 14-16% below the sum; compared at equal rpm
+E26,"Mech. power at 577.7 gf: conventional 2-blade, 254 mm",65.02,67.0242,3.0825,pitch inferred from measured rpm (8022); theta75=6.8 deg; chord assumed
+E26,"Mech. power at 577.7 gf: tritoroidal (6 segments), 200 mm",120.56,95.2679,-20.9789,pitch inferred from measured rpm (8327); theta75=8.3 deg; chord published
+E26,"Mech. power at 577.7 gf: tritoroidal, optimistic band",120.56,90.8308,-24.6592,optimistic band edge
+E26,"Mech. power at 577.7 gf: tritoroidal, pessimistic band",120.56,120.6381,0.0648,pessimistic band edge is SET to this point
+E26,Toroidal/conventional gf/W ratio at hover thrust,0.5394,0.7035,30.4255,mechanical power basis
+physics,Thrust exponent vs RPM (fixed pitch),2.0,2.0281,1.4063,ideal 2 (Re effects -> slightly >2)
+physics,Power exponent vs RPM (fixed pitch),3.0,3.0336,1.1213,ideal 3 (Re effects -> slightly <3)

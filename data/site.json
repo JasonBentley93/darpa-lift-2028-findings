@@ -1,0 +1,41 @@
+{
+  "title": "DARPA Lift 2028",
+  "subtitle": "Quad tilt-duct findings",
+  "repo": "",
+  "branch": "main",
+  "pages": [
+    {"id": "home", "title": "Home", "file": "data/baseline.json"},
+    {"id": "mission", "title": "Mission & Requirements", "file": "content/mission.md"},
+    {"id": "vehicle", "title": "Vehicle Concept", "file": "content/vehicle.md"},
+    {"id": "pod-baseline", "title": "Pod Propulsion Baseline", "file": "content/pod-baseline.md"},
+    {"id": "rotor-trade", "title": "Rotor Trade Study", "file": "content/rotor-trade.md"},
+    {"id": "motor", "title": "Motor Selection", "file": "content/motor.md"},
+    {"id": "audit", "title": "Verification Audit", "file": "content/audit.md"},
+    {"id": "code", "title": "Models & Code", "file": "content/code.md"},
+    {"id": "open-items", "title": "Open Items", "file": "content/open-items.md"},
+    {"id": "history", "title": "Decision History", "file": "content/history.md"},
+    {"id": "changelog", "title": "Changelog"},
+    {"id": "sources", "title": "Sources"}
+  ],
+  "sources": {
+    "log": {"title": "Pod Propulsion Design Log", "short": "log", "file": "sources/design-log.md", "numbered": true},
+    "trade": {"title": "Dual-Rotor Ducted Fan Trade Study (108 cases)", "short": "trade study", "file": "sources/trade-study.md"},
+    "vf": {"title": "DARPA Lift 2028 Tilt-Duct Study Verified Findings", "short": "findings", "file": "sources/verified-findings.md"},
+    "audit": {"title": "Trade Study Verification Audit (Nov 27 2026)", "short": "audit", "file": "sources/audit.md"},
+    "motor": {"title": "Pod Motor Selection Study", "short": "motor study", "file": "sources/motor-study.md", "numbered": true},
+    "rules": {"title": "DARPA Lift Challenge 2026 Rules (DLC-1)", "short": "rules", "file": "sources/rules.md", "numbered": true},
+    "brief": {"title": "Project brief: mission and course", "short": "brief", "file": "sources/project-brief.md"},
+    "model": {"title": "coax_duct_model.py", "short": "model code", "file": "sources/code/coax_duct_model.py", "code": true},
+    "validation": {"title": "validation.py", "short": "validation code", "file": "sources/code/validation.py", "code": true},
+    "motorreq": {"title": "motor_req.py", "short": "motor_req.py", "file": "sources/code/motor_req.py", "code": true},
+    "macro": {"title": "DuctedFanPropeller.FCMacro", "short": "macro", "file": "sources/code/DuctedFanPropeller.FCMacro", "code": true},
+    "csv": {"title": "coax_duct_cases.csv (108 cases)", "short": "108-case data", "file": "data/coax_duct_cases.csv", "code": true},
+    "vcsv": {"title": "validation_results.csv", "short": "validation data", "file": "data/validation_results.csv", "code": true}
+  },
+  "assumptions": {
+    "fm": {"label": "FM 0.80", "text": "Depends on the hover figure of merit 0.80 sizing assumption (open-rotor referenced)."},
+    "course": {"label": "course", "text": "Depends on the course geometry, which is provisional (1,000 × 150 × 100 ft corridor)."},
+    "res": {"label": "±1%", "text": "Thrust differences under about 1% are below the model's resolution."},
+    "gross": {"label": "gross wt", "text": "Depends on gross weight: 280 lb (pod studies) or 275 lb (verified findings)."}
+  }
+}
