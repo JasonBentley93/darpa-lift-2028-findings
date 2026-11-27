@@ -1,0 +1,119 @@
+# Ducted-fan propeller for the DARPA Lift 2028 pod (practical-pick top rotor)
+# NACA 4-digit sections, linear taper, thick root -> thin tip, helical twist (constant geometric pitch, as in Pod Explorer).
+# Edit the parameters below and run the macro again to regenerate. Units: mm and degrees.
+import math
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+from FreeCAD import Vector
+
+N_BLADES = 4          # blade count
+R_TIP = 258.41        # rotor tip radius (duct radius minus 0.75% R tip gap)
+HUB_R = 51.68         # hub radius (0.20 R)
+ROOT_CHORD = 60.1     # chord at the hub
+TIP_CHORD = 36.0      # chord at the tip (taper 0.6)
+THETA75 = 25.5        # blade pitch at 75% radius
+TC_ROOT = 0.16        # thickness / chord at the hub
+TC_TIP = 0.09         # thickness / chord at the tip
+CAMBER = 0.04         # NACA max camber (4% -> NACA 4xxx)
+CAMBER_POS = 0.4      # NACA max-camber position (0.4 -> NACA x4xx)
+STACK = 0.25          # chordwise stacking / pitch axis (fraction of chord from leading edge)
+N_SECTIONS = 14       # sections along the blade
+N_PTS = 36            # points per airfoil surface
+ROTATION = "CCW"      # "CCW" or "CW", viewed from above (+Z); thrust is toward +Z
+BORE_D = 10.0         # centre bore diameter
+HUB_MARGIN = 3.0      # hub length beyond the blade root, each end
+DENSITY_G_MM3 = 0.00155   # solid carbon/epoxy, for the mass estimate
+
+x_hub = HUB_R / R_TIP
+sgn = 1.0 if ROTATION.upper() == "CCW" else -1.0
+
+
+def naca(tc, m, p, n):
+    pts_u, pts_l = [], []
+    for i in range(n + 1):
+        b = math.pi * i / n
+        x = 0.5 * (1 - math.cos(b))
+        yt = 5 * tc * (0.2969 * math.sqrt(x) - 0.1260 * x - 0.3516 * x ** 2 + 0.2843 * x ** 3 - 0.1015 * x ** 4)
+        if x < p:
+            yc = m / p ** 2 * (2 * p * x - x ** 2)
+            dy = 2 * m / p ** 2 * (p - x)
+        else:
+            yc = m / (1 - p) ** 2 * ((1 - 2 * p) + 2 * p * x - x ** 2)
+            dy = 2 * m / (1 - p) ** 2 * (p - x)
+        th = math.atan(dy)
+        pts_u.append((x - yt * math.sin(th), yc + yt * math.cos(th)))
+        pts_l.append((x + yt * math.sin(th), yc - yt * math.cos(th)))
+    # trailing edge (upper) -> leading edge -> trailing edge (lower)
+    return list(reversed(pts_u)) + pts_l[1:]
+
+
+def section(xr):
+    xe = max(xr, x_hub)
+    f = (xe - x_hub) / (1 - x_hub)
+    c = ROOT_CHORD + (TIP_CHORD - ROOT_CHORD) * f
+    tc = TC_ROOT + (TC_TIP - TC_ROOT) * f
+    th = math.atan(math.tan(math.radians(THETA75)) * 0.75 / xe)
+    r = xr * R_TIP
+    pts = []
+    for (u, v) in naca(tc, CAMBER, CAMBER_POS, N_PTS):
+        s = (u - STACK) * c
+        n = v * c
+        pts.append(Vector(sgn * (s * math.cos(th) + n * math.sin(th)), r, -s * math.sin(th) + n * math.cos(th)))
+    return pts, c, tc, math.degrees(th)
+
+
+def wire(pts):
+    sp = Part.BSplineCurve()
+    sp.interpolate(pts)
+    te = Part.LineSegment(pts[-1], pts[0])
+    return Part.Wire([sp.toShape(), te.toShape()])
+
+
+x0 = 0.85 * x_hub   # start inside the hub so the blade fuses cleanly
+xs = [x0 + (1 - x0) * i / (N_SECTIONS - 1) for i in range(N_SECTIONS)]
+wires, root_pts, info = [], None, []
+for xr in xs:
+    pts, c, tc, th = section(xr)
+    if root_pts is None:
+        root_pts = pts
+    wires.append(wire(pts))
+    info.append((xr * R_TIP, c, tc, th))
+blade = Part.makeLoft(wires, True, False)
+
+zs = [p.z for p in root_pts]
+z0, z1 = min(zs) - HUB_MARGIN, max(zs) + HUB_MARGIN
+hub = Part.makeCylinder(HUB_R, z1 - z0, Vector(0, 0, z0))
+if BORE_D > 0:
+    hub = hub.cut(Part.makeCylinder(BORE_D / 2, z1 - z0 + 2, Vector(0, 0, z0 - 1)))
+
+blades = []
+for k in range(N_BLADES):
+    b = blade.copy()
+    b.rotate(Vector(0, 0, 0), Vector(0, 0, 1), 360.0 * k / N_BLADES)
+    blades.append(b)
+prop = hub.multiFuse(blades).removeSplitter()
+
+doc = App.ActiveDocument if App.ActiveDocument and App.ActiveDocument.Name.startswith("Propeller") else App.newDocument("Propeller")
+for o in list(doc.Objects):
+    if o.Name.startswith("Propeller"):
+        doc.removeObject(o.Name)
+obj = doc.addObject("Part::Feature", "Propeller")
+obj.Shape = prop
+obj.Label = "Propeller_%dblade_%s" % (N_BLADES, ROTATION.upper())
+doc.recompute()
+try:
+    v = obj.ViewObject
+    v.ShapeColor = (0.25, 0.27, 0.30)
+    Gui.activeDocument().activeView().viewIsometric()
+    Gui.SendMsgToActiveView("ViewFit")
+except Exception:
+    pass
+
+exposed = Part.makeCylinder(R_TIP + 5, 400, Vector(0, 0, -200)).cut(Part.makeCylinder(HUB_R, 400, Vector(0, 0, -200)))
+bl_exp = blade.common(exposed)
+print("Propeller built: valid=%s  solid=%s" % (prop.isValid(), prop.ShapeType))
+print("Hub: radius %.1f mm, length %.1f mm, bore %.1f mm" % (HUB_R, z1 - z0, BORE_D))
+print("Exposed blade volume %.0f mm3 -> %.1f g each in carbon/epoxy; whole part %.0f g" % (bl_exp.Volume, bl_exp.Volume * DENSITY_G_MM3, prop.Volume * DENSITY_G_MM3))
+for (r, c, tc, th) in info[1::3] + [info[-1]]:
+    print("  r = %6.1f mm   chord %5.1f mm   t/c %4.1f%%   pitch %5.1f deg" % (r, c, 100 * tc, th))
