@@ -2,6 +2,8 @@
 
 A static reference site for a DARPA Lift Challenge 2028 entry: 225 lb payload over 8 nm, and 2 nm unloaded.
 
+Live site: https://jasonbentley93.github.io/darpa-lift-2028-findings/
+
 To add or change a finding, read [UPDATING.md](UPDATING.md).
 
 ## Layout
