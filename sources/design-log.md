@@ -1,8 +1,8 @@
 # Pod Propulsion Design Log: ducted coaxial fan, rotor, blade, motor and structure decisions
 
-> Public copy of the project document `claude/Pod Propulsion Design Log.md`, copied Nov 27, 2026. Private links, local file paths and personal handles are removed.
+> Public copy of the project document `claude/Pod Propulsion Design Log.md`, updated Dec 2, 2026. Private links, local file paths and personal handles are removed.
 
-Last updated Nov 27, 2026 (verification audit corrections, section 11). This summarizes the propulsion-pod work done so far so that new chats in this project can carry on from it. Detailed method, validation and the 108-case results are in **"Dual-Rotor Ducted Fan Trade Study (108 cases)"**; baseline sizing assumptions are in **"DARPA Lift 2028 Tilt-Duct Study Verified Findings"**; the motor work is in **"Pod Motor Selection Study"**; the Nov 27 re-check is in **"Trade Study Verification Audit (Nov 27 2026)"**.
+Last updated Dec 2, 2026 (reference website and repo added to section 1; project description now gives 2 nm unloaded, open item 7). Previous update Nov 27, 2026 (verification audit corrections, section 11). This summarizes the propulsion-pod work done so far so that new chats in this project can carry on from it. Detailed method, validation and the 108-case results are in **"Dual-Rotor Ducted Fan Trade Study (108 cases)"**; baseline sizing assumptions are in **"DARPA Lift 2028 Tilt-Duct Study Verified Findings"**; the motor work is in **"Pod Motor Selection Study"**; the Nov 27 re-check is in **"Trade Study Verification Audit (Nov 27 2026)"**.
 
 ## 1. Where things live
 
@@ -14,6 +14,8 @@ Last updated Nov 27, 2026 (verification audit corrections, section 11). This sum
 | BEMT model (Python) | Project doc `claude/code/coax_duct_model.py` | Run `python3 coax_duct_model.py`; writes `coax_duct_cases.csv` |
 | Motor requirement runs | Project doc `claude/code/motor_req.py` | Imports `coax_duct_model.py`; hover / control / unloaded points, torque-split sweep, hub-size sweep |
 | Validation suite | Project doc `claude/code/validation.py` | `python3 coax_duct_model.py --validate` |
+| Reference website (findings by topic) | https://jasonbentley93.github.io/darpa-lift-2028-findings/ | Public, GitHub Pages, live since Nov 27. Home-page baseline, topic pages, assumptions panel, document conflicts (Open Items), decision history with superseded values, changelog. A commit appears on the site within minutes, no rebuild |
+| Website repo | GitHub `JasonBentley93/darpa-lift-2028-findings` (public), https://github.com/JasonBentley93/darpa-lift-2028-findings | Findings in `content/*.md`, home-page numbers in `data/baseline.json`, public copies of the project docs and code in `sources/`. How to add a finding and the commit convention (`finding:` / `decision:` / `supersede:`): `UPDATING.md`. Edits to project docs do not reach the site until committed there. The public copies leave out the Pod Explorer link, local file paths and personal handles |
 | Pod Explorer web app | claude.ai artifact (private link) | 3D pod, sliders, live outputs, sweeps, rank, export. Republished Nov 19 to match the user guide |
 | Pod Explorer Windows app | `PodExplorer_1_0_0_portable` (rename to .exe), held by the user | Rebuilt Nov 19, unsigned |
 | Pod Explorer User Guide | `PodExplorer_User_Guide.pdf`, 111 pages, held by the user | Quick start, 13 worked examples, parameter reference, physics and hand calculations, validation, design guidance, FAQ, appendices |
@@ -133,7 +135,7 @@ Conclusions:
 4. Bench tests in the trade study doc, especially a single 20.5 in ducted rotor to anchor absolute FM and duct thrust share. This test is now also the motor decision gate (section 10).
 5. Not modelled yet: forward flight, transition, edgewise flow in turns, crosswind, ground effect, rotor spacing, unsteady blade passage. The course geometry is still an assumption; DARPA calls the 2028 course "a new course design", so reuse of the 2026 lane is less certain.
 6. *New Nov 24:* the control-margin requirement (1.3× thrust assumed) needs a gust and attitude simulation.
-7. ~~*New Nov 24:* unloaded-leg distance conflict: the project description says 10 nm unloaded; the verified-findings rules table reads 2028 as 8 nm loaded + 2 nm unloaded.~~ *Resolved Nov 27:* DARPA's 2028 preview gives 10 nm in total, **8 nm loaded + 2 nm unloaded**. The verified-findings doc is right; the project description (10 nm unloaded, about 61 unloaded legs) needs editing on claude.ai. With 2 nm unloaded and the assumed 1,000 ft corridor that is about 12 unloaded legs.
+7. ~~*New Nov 24:* unloaded-leg distance conflict: the project description says 10 nm unloaded; the verified-findings rules table reads 2028 as 8 nm loaded + 2 nm unloaded.~~ *Resolved Nov 27:* DARPA's 2028 preview gives 10 nm in total, **8 nm loaded + 2 nm unloaded**. The verified-findings doc is right; the project description (10 nm unloaded, about 61 unloaded legs) needs editing on claude.ai. With 2 nm unloaded and the assumed 1,000 ft corridor that is about 12 unloaded legs. *Done Dec 2:* the project description and instructions now give 2 nm unloaded (about 12,150 ft = 2 × 6,076 ft) and about 12 unloaded legs (12,152 ft ÷ 1,000 ft); the reference website records the conflict as resolved.
 8. *New Nov 27:* **re-run the lane-course mission energy** with a proper speed-profile model (section 11, item 2). On the rough estimate the lane course needs about 9 kWh with reserve, about 43 kg of battery at 210 Wh/kg against 7.9 kg budgeted. If that holds, no ducted tilt-duct closes on a reused lane, and the course question decides whether the pod work continues.
 
 ## 10. Motor selection (Nov 24, 2026; corrected Nov 27)
