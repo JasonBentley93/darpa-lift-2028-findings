@@ -1,8 +1,8 @@
 # DARPA Lift 2028 Tilt-Duct Study: Verified Findings
 
-> Public copy of the project document `DARPA Lift 2028 Tilt-Duct Study Verified Findings.md`, copied Nov 27, 2026. Private links, local file paths and personal handles are removed.
+> Public copy of the project document `DARPA Lift 2028 Tilt-Duct Study Verified Findings.md`, updated Dec 2, 2026. Private links, local file paths and personal handles are removed.
 
-Nov 15, 2026 · *Corrections added Nov 27, 2026 from "Trade Study Verification Audit (Nov 27 2026)" (corrections 19–24 below; changed values marked, originals kept as superseded).*
+Nov 15, 2026 · *Corrections added Nov 27, 2026 from "Trade Study Verification Audit (Nov 27 2026)" (corrections 19–24 below; changed values marked, originals kept as superseded). Corrections 25–26 added Dec 2, 2026 from the website verification (design log section 12).*
 
 This doc combines the chat conversation (Turns 1–9) and the agentic conversation (Turns 1–14). I checked the rule claims against DARPA's pages and the NASA slides, checked component claims against manufacturer pages, and reran every sizing figure in one consistent first-order model. Everything below is a first-order estimate, not test data.
 
@@ -10,8 +10,9 @@ This doc combines the chat conversation (Turns 1–9) and the agentic conversati
 
 **The concept doesn't close as configured.** With corrected numbers, the four-pod ducted coaxial tilt-duct comes out at about 69–70 lb at its best diameters (17–20.5 in), against a 55 lb limit. That's about 14 lb over. Even on the conversations' own numbers it's about 9 lb over. The agentic conversation's 47 lb for pods plus battery left 8 lb for the rest of the aircraft, but the chat conversation had already estimated that the wing, frame, tilt system, payload mount and avionics need about 16.8 lb.
 
-**The course geometry may matter more than anything else.** The 2026 course wasn't a single climb and descent, as Turn 1 said. It was 12 loaded laps plus 3 unloaded laps in a lane 100 ft wide and 1,100 ft long. Each lap was about 2,025 ft, i.e. out and back. If 2028 reuses that lane for 8 nm, the aircraft makes about 48 loaded 180° turns inside 100 ft (24 laps) and never reaches wing-borne cruise. Loaded energy then rises from about 0.9 kWh to roughly 6 kWh (rough estimate, correction 20), which would need several times the battery in the mass budget. The 2028 rules aren't out yet, and DARPA describes the 2028 course as "a new course design", so confirm this first.
+**The course geometry may matter more than anything else.** The 2026 course wasn't a single climb and descent, as Turn 1 said. It was 12 loaded laps plus 3 unloaded laps in a lane 100 ft wide and 1,100 ft long. Each lap was about 2,025 ft, i.e. out and back. If 2028 reuses that lane for 8 nm, the aircraft makes about 48 loaded 180° turns inside 100 ft (24 laps) and never reaches wing-borne cruise. Loaded energy then rises from about 0.9 kWh to roughly 8 kWh (rough speed-profile check, correction 26), which would need several times the battery in the mass budget. The 2028 rules aren't out yet, and DARPA describes the 2028 course as "a new course design", so confirm this first.
 - *Superseded Nov 27:* "about 24 loaded 180° turns … Loaded energy then rises from about 0.9 kWh to about 3.3 kWh."
+- *Superseded Dec 2:* "roughly 6 kWh (rough estimate, correction 20)".
 
 **The 2026 result points the same way.** The winner was a conventional electric helicopter, Avidrone's Katana: 29.3 lb aircraft, 112.4 lb payload, 3.84:1. Single-rotor aircraft took two of the three podium places. Low disk loading beat compact disk area.
 
@@ -49,11 +50,13 @@ This doc combines the chat conversation (Turns 1–9) and the agentic conversati
 | 17 | Agentic T14 | Torque-scaled motors: 3.1 kg at 10 in, 6.4 kg at 20.5 in | That needed tip speeds of 175–217 m/s at small sizes. With tip speed capped near 140 m/s, torque is about 9.9 N·m per motor at every size, so motor mass is roughly constant (about 6.6 kg for 8) | Motor mass no longer favors small rotors |
 | 18 | Agentic T13 | "Left for rest of aircraft" 8 lb is workable | The rest needs about 16.5 lb (7.5 kg) plus about 2.2 lb of wiring | Design over the cap (see mass budget) |
 | 19 | This doc, course-geometry check (Nov 27) | 24 laps = about 24 180° turns | A 2026 lap is 4 nm / 12 ≈ 2,025 ft, i.e. out and back on a ~1,013 ft lane. 8 nm = 24 laps = about 48 one-way legs and 48 turns; 2 nm unloaded = about 12 | Twice as many turns and accelerations |
-| 20 | This doc, course-geometry check (Nov 27) | About 7.4 min and 3.25 kWh loaded on the lane | 7.4 min would need a 75 mph average, above the 72 mph peak. Rough kinematics (25 mph turns of 15 m radius, 72 mph peak, 0.33 g): about 17 s per leg → about 13.7 min loaded, 3.4 min unloaded. At the same 26 kW average: about 6 kWh loaded, 1.5 kWh unloaded | Lane-course energy and motor duty roughly double; battery would be far over budget (see mass budget note); needs a proper mission re-run |
+| 20 | This doc, course-geometry check (Nov 27) | About 7.4 min and 3.25 kWh loaded on the lane | 7.4 min would need a 75 mph average, above the 72 mph peak. Rough kinematics (25 mph turns of 15 m radius, 72 mph peak, 0.33 g): about 17 s per leg → about 13.7 min loaded, 3.4 min unloaded. At the same 26 kW average: about 6 kWh loaded, 1.5 kWh unloaded | Lane-course energy and motor duty roughly double; battery would be far over budget (see mass budget note); needs a proper mission re-run. *Energy figures superseded Dec 2: corrections 25–26* |
 | 21 | This doc, architecture section (Nov 27) | An open rotor about 1.4× larger (about 29 in) matches the 20.5 in duct's hover power | With this doc's FM assumptions (0.80 ducted, open-referenced; 0.72 open): 20.5 × 0.80 / 0.72 ≈ 22.8 in (1.11×). The 1.4–1.5× figure applies only against an ideal duct | Open-rotor case is stronger than stated |
 | 22 | This doc, rules table (Nov 27) | 2028 aircraft weight "55 lb or less, unchanged" | DLC-1 rule 3.1 says "less than 55 pounds"; DARPA's 2028 preview says "55 lbs. or less" | Don't plan on exactly 55.0 lb until the 2028 rules publish |
 | 23 | This doc, "Not verified" note (Nov 27) | DARPA holding the FAA waiver above 55 lb not verified | DLC-1 rule 3.5: DARPA holds the Part 107 waiver and distributed it to selected teams | Verified for 2026 |
 | 24 | Whole doc (Nov 27) | Gross weight 275 lb | Pod studies use 280 lb (225 lb mission payload). FM 0.80 hover at 280 lb, 20.5 in: 38.0 kW shaft, 43.2 kW electrical | +2.7% on hover power if the 225 lb payload is the design point |
+| 25 | This doc, course-geometry check (Dec 2) | Unloaded leg on the lane: "roughly 1.5 kWh at the same average power" (26 kW) | The unloaded aircraft weighs 55 lb: 3.8 kW electrical in hover (FM 0.80), wing-borne above about 30 mph with the 2 m² wing. Speed-profile check (`lane_energy.py`): about 2.5 kW average over 12 legs = 0.15 kWh, about 0.2 kWh with takeoff and landing (0.1–0.3 kWh across the cases run) | Unloaded leg is about 3% of the lane-course energy, not 20% |
+| 26 | This doc, course-geometry check and mass-budget note (Dec 2) | About 6 kWh loaded at a 26 kW average; about 7.5 kWh in total, about 9 kWh with reserve, about 43 kg of battery | 26 kW was the average of the 2,025 ft-leg estimate. On 1,013 ft legs the same assumptions give about 32 kW: 48 legs × 18.1 s × 32.0 kW = 7.7 kWh, about 8 kWh with pop and landing (7–10 kWh across acceleration, peak-speed and turn cases; about 12 kWh with no wing). Total about 8 kWh, about 10 kWh with 20% reserve, about 46 kg at 210 Wh/kg | Conclusion unchanged: on a reused lane energy sizes the battery and the ducted design is far over the cap |
 
 **Checked and correct:** the 55 lb limit, 110 lb (2026) and 220 lb (2028) minimum payloads, the score formula, 210/55 = 3.8, the 4:1 implication, Rule 3.2 (no rolling starts), Rule 3.9.1 (0.5 nm loaded and 0.2 nm unloaded for climb and descent), Rules 4.4 and 4.5, two 90-minute windows, wing S·CL of 0.96 m² at 100 mph and 2.7 m² at 60 mph, NASA disk loading of 30.0 lb/ft², the scaled diameters 20.5 / 17.3 / 24.0 in, the T3 mass-table sums, 390 Wh/kg, ESC unit mass, and the printed-duct arithmetic in T12. *Nov 27:* DARPA's waiver (Rule 3.5) is now verified, and the 2028 8 nm loaded / 2 nm unloaded split is confirmed on DARPA's Lift page. **Not reproduced Nov 27:** "the 23 kW ideal hover in T1"; ideal power at 275 lb is 25.3 kW at 24 in or 29.6 kW at 20.5 in, so the T1 conditions are unclear.
 - *Superseded:* "Not verified: the T1 claim that DARPA holds the FAA waiver above 55 lb."
@@ -205,7 +208,8 @@ Motors: torque-scaled at 12 N·m/kg (U15 II data is about 10.3 N·m/kg at its 18
 - **Best ducted range: 17–20 in**, where it is flat at about 69 lb. Below about 17 in, battery power sets pack size and grows fast. Above about 21 in, duct mass grows fast.
 - **Hard floor near 14 in** stands, now set by battery power and wiring current rather than motor mass.
 - **Comparison:** the agentic T13 had 47.0 lb for pods plus battery at 20.5 in. This model gives 53.1 lb, mostly from thicker ducts, ESC and wiring.
-- **This budget assumes the straight course (Nov 27).** On the reused lane, at the rough 26 kW average power, the mission needs about 7.5 kWh before reserve and about 9 kWh with the 20% reserve. At 210 Wh/kg that is about 43 kg of battery, against 7.9 kg here. Even the original 24-leg estimate (3.25 kWh loaded) implied over 20 kg. The 26 kW average is the weakest input (it is close to hover power for most of each leg), so re-run the mission before drawing a final conclusion. On this estimate, though, no ducted tilt-duct closes on a reused lane, and energy rather than peak power sizes the battery.
+- **This budget assumes the straight course (Nov 27; lane figures revised Dec 2).** On the reused lane, the rough speed-profile check (correction 26) gives about 8 kWh before reserve and about 10 kWh with the 20% reserve. At 210 Wh/kg that is about 46 kg of battery, against 7.9 kg here. Even the original 24-leg estimate (3.25 kWh loaded) implied over 20 kg. The check is quasi-steady (no transition dynamics, no edgewise duct losses), so run a proper mission simulation before drawing a final conclusion. On this estimate, though, no ducted tilt-duct closes on a reused lane, and energy rather than peak power sizes the battery.
+  - *Superseded Dec 2:* "at the rough 26 kW average power, the mission needs about 7.5 kWh before reserve and about 9 kWh with the 20% reserve … about 43 kg of battery". The 26 kW average was also applied to the unloaded leg (correction 25).
 
 ## Closure scenarios (20.5 in unless noted)
 
@@ -229,10 +233,13 @@ The open-rotor rows use FM 0.72, propeller efficiency 0.80 in cruise, the same w
 | Case | Loaded-leg energy | Notes |
 | --- | --- | --- |
 | Straight course, 8 nm at 80 mph (both conversations' assumption) | 0.93 kWh | Wing-borne nearly the whole way |
-| 24 laps (about 48 legs) in a 100 × 1,100 ft lane, tilt-duct with 2 m² wing | **\~6 kWh (rough, Nov 27)** | Peaks around 72 mph per straight; 180° turns of about 15 m radius at about 25 mph on duct thrust; about 13.7 min loaded. *Superseded:* \~3.25 kWh and about 7.4 min, which counted 24 legs |
-| Same lane, tilt-duct with no wing | Not re-run (was \~5.35 kWh on the 24-leg count; expect roughly double) | — |
+| 24 laps (about 48 legs) in a 100 × 1,100 ft lane, tilt-duct with 2 m² wing | **\~8 kWh (7–10 kWh; rough speed-profile check, Dec 2)** | Peaks around 72 mph per straight; 180° turns of about 15 m radius at about 25 mph on duct thrust; about 14 min loaded at about 32 kW average. *Superseded:* \~6 kWh at a 26 kW average (Nov 27); \~3.25 kWh and about 7.4 min, which counted 24 legs |
+| Same lane, tilt-duct with no wing | \~12 kWh (Dec 2 check; was \~5.35 kWh on the 24-leg count) | About 50 kW average, above hover power |
 
-Unloaded leg on the lane: about 12 legs, about 3.4 min, roughly 1.5 kWh at the same average power (rough).
+Unloaded leg on the lane: about 12 legs, about 3.5 min, about 0.2 kWh including takeoff and landing (about 2.5 kW average; the 55 lb aircraft hovers on 3.8 kW and is wing-borne above about 30 mph).
+- *Superseded Dec 2:* "about 3.4 min, roughly 1.5 kWh at the same average power (rough)", which applied the loaded 26 kW average to the unloaded aircraft.
+
+Turn thrust: a 25 mph turn of 15 m radius is 0.85 g of lateral acceleration and needs about 1.21× hover thrust for about 4 s. The 15% control margin in this budget does not cover that; at 1.15× the turn is limited to about 21 mph.
 
 A wing-borne aircraft at 80 mph needs a turn radius of about 75 m even at 60° of bank, so it can't turn inside a 30 m-wide lane. On a lane course, low disk loading matters most, and the wing mostly adds weight. Confirm the 2028 course before committing to wing-borne cruise.
 
@@ -247,7 +254,7 @@ A wing-borne aircraft at 80 mph needs a turn radius of about 75 m even at 60° o
 
 ## Recommendations
 
-1. **Get the 2028 course geometry first.** Lane width and lap structure decide whether a wing helps at all. If the 100 ft lane carries over, drop wing-borne cruise and optimize for low disk loading and efficient flight at 30–50 mph, as the 2026 winner did. On that course the loaded leg is about 48 turns and roughly 6 kWh, so energy, not peak power, sizes the battery, and the ducted design is far over the cap on this estimate.
+1. **Get the 2028 course geometry first.** Lane width and lap structure decide whether a wing helps at all. If the 100 ft lane carries over, drop wing-borne cruise and optimize for low disk loading and efficient flight at 30–50 mph, as the 2026 winner did. On that course the loaded leg is about 48 turns and roughly 8 kWh, so energy, not peak power, sizes the battery, and the ducted design is far over the cap on this estimate.
 2. **If the course allows long straights, re-baseline to open tilt rotors (about 32–40 in, four rotors)** or a single-rotor-plus-stator duct, and run a component-level mass budget. The four-pod ducted coaxial design is about 14 lb over.
 3. **Size the wing at about 2.0–2.5 m²**, cruise at 75–80 mph, and budget 3–4 kg for it.
 4. **Fair the payload.** About 0.4 kg of fairing saves about 1.5 kg of battery.
@@ -276,3 +283,4 @@ A wing-borne aircraft at 80 mph needs a turn radius of about 75 m even at 60° o
 - [Rincell RC50T high-power 21700 cell](https://www.unmannedsystemstechnology.com/2026/09/high-power-21700-battery-cell-set-for-european-debut-at-dronex/)
 - [Tulip Tech 375 Wh/kg 8S1P pack](https://www.unmannedsystemstechnology.com/company/tulip-tech/17ah-8s1p/)
 - Project doc: "Trade Study Verification Audit (Nov 27 2026)"
+- Project code: `claude/code/lane_energy.py` (lane-course speed-profile check, Dec 2)

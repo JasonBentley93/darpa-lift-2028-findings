@@ -54,6 +54,10 @@ Source: {{motor#method=method}} {{motor#per-rotor-requirements=requirements}}. C
 
 Lane-course times are rough kinematics (25 mph turns of about 15 m radius, 72 mph peak, about 0.33 g acceleration), not a mission simulation.
 
+Added Dec 2: a speed-profile check with the same kinematics gives about 32 kW average electrical on the loaded legs against 43.2 kW in hover, so mean torque is about 0.8× hover torque. {{log#12}} {{lane}}
+
+> [conflict] **Turn thrust.** The 25 mph, 15 m turn needs about 1.21× hover thrust for about 4 s {{lane}}; the C8030-160KV gives 1.06–1.16× at FM 0.80 {{motor#recommendation-hobbywing}}. At that headroom a 15 m turn is limited to about 16–21 mph.
+
 Source: {{motor#duty-cycle}}
 
 **Thermal:** 40 s per loaded sortie on a straight course is probably fine. On the lane course (assumed) the motors spend about 14 minutes near hover torque loaded plus about 3.5 minutes unloaded. That is unproven, because Hobbywing gives no duration and its continuous rating (1,430 W) is a cruise rating. {{log#10}}

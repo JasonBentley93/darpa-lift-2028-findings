@@ -11,8 +11,10 @@
 
 - **Motor bench gate:** single 20.5 in ducted rotor; measure hover torque at 70 lbf; 20 s, 3 min and 15 min runs; log phase current and coil temperature. {{motor#bench-decision-gate}} {{log#9}}
 - **ESC:** choose a 12S part and redo ESC and wiring mass. {{log#9}}
-- **Hub and blade-root retention** for about 450 lbf per top blade (more with overspeed), plus FEA of the actual layup. {{log#9}}
-- **Re-run lane-course mission energy** with a speed-profile model. On the rough estimate: about 9 kWh with reserve, about 43 kg of battery against 7.9 kg budgeted. {{log#9}} {{!course}}
+- **Hub and blade-root retention** for about 450 lbf per top blade with rectangular blades, about 520 lbf with the recommended tapered blade (more with overspeed), plus FEA of the actual layup. {{log#9}} {{log#12}}
+- **Lane-course mission simulation.** A rough speed-profile check is done (Dec 2): about 8 kWh for both legs, about 10 kWh with reserve, about 46 kg of battery against 7.9 kg budgeted {{log#12}}. Still open: a full simulation with tilt and transition dynamics and edgewise duct losses. {{log#9}} {{!course}}
+- **Turn thrust on the lane course:** 25 mph turns of 15 m radius need about 1.21× hover thrust; slower turns or more headroom. Feeds the control-margin requirement. {{log#9}} {{!course}} {{!fm}}
+- **Tracker:** check whether the 2028 rules keep the 2.5 lb tracker on the unloaded leg (57.5 lb, not 55 lb). {{log#9}}
 - **Bench tests** that would confirm the trade study: [list](#/rotor-trade/bench-tests-that-would-confirm-the-results). {{trade#bench-tests}}
 
 ## Not modelled yet
@@ -24,7 +26,7 @@
 
 - Transition power schedule and the climb / landing / unloaded energy columns of the diameter sweep (need the original mission model, which is not in the project).
 - Duct structural mass, ESC and wiring mass.
-- Blade shape study table (design log §6): its code is in the source backup zip, not rerun here.
+- Blade shape study table (design log §6): its code is in the source backup zip, not rerun here. *Rerun Dec 2: every practical-pick row matches* {{log#12}}.
 - T-Motor published data (U13 II, U15 II, AT series, V200A) and the Cameron, Li, Eng and NASA source figures.
 - "23 kW ideal hover in T1": ideal power at 275 lb comes to 25.3 kW (24 in) or 29.6 kW (20.5 in), so the T1 conditions are unknown.
 
@@ -36,7 +38,7 @@ Source: {{audit#not-re-checked}}
 |---|---|---|---|---|
 | 1 | Gross weight | 275 lb (verified findings) | 280 lb (pod studies) | [Mission](#/mission/design-load-and-gross-weight) |
 | 2 | Weight cap | "less than 55 pounds" (rule 3.1) | "55 lbs. or less" (2028 preview) | [Mission](#/mission/rules-baseline) |
-| 3 | Course | 1,000 ft corridor (brief) | straight course or 2026 lane (energy estimates) | [Mission](#/mission/course) |
+| 3 | Course | 1,000 ft corridor (brief) | straight course or 2026 lane (energy estimates); corridor is about 2% above the lane | [Mission](#/mission/course) |
 | 4 | Pylon lift | pylons act as wings (brief) | separate 2 m² wing and tail (sizing) | [Vehicle](#/vehicle/layout) |
 | 5 | Best-case thrust edge | 0.3% (trade study, log §3) | 0.6% (log §9) | [Baseline](#/pod-baseline/blade-shape) |
 | 6 | Best-case blade stress | "lower top-rotor stress" (log §9) | higher in the log §6 tables | [Baseline](#/pod-baseline/blade-shape) |
@@ -47,6 +49,7 @@ Source: {{audit#not-re-checked}}
 | 11 | U15 II winding | KV80 | KV100 | [Motor](#/motor/other-frames-checked) |
 | 12 | U13 II KV65 full-load speed | 4,397 rpm | 4,654 rpm | [Motor](#/motor/other-frames-checked) |
 | 13 | Toroidal spread | 4.2% (current) | 4.4% (as first reported) | [Rotor trade](#/rotor-trade/bottom-line) |
+| 14 | Turn thrust | about 1.21× hover thrust (25 mph, 15 m lane turn) | 1.06–1.16× motor headroom at FM 0.80 | [Mission](#/mission/reused-2026-lane) |
 
 ## Resolved
 

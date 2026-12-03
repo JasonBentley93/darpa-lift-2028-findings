@@ -119,7 +119,7 @@ Conclusions:
 - Watch hub crowding: at taper 0.4 the bottom rotor's 8 root chords (~50 mm each) exceed the hub circumference (325 mm). Stay near taper 0.6 with a filleted root. Thrust differences under ~1% are below model resolution; stress differences are reliable.
 - Tapered blade dimensions (equal thrust-weighted solidity): top rotor root 60.1 mm → tip 36.0 mm; bottom rotor root 40.0 mm → tip 24.0 mm.
 
-Source: {{log#6}}. This table was not rerun in the Nov 27 audit {{audit#not-re-checked}}.
+Source: {{log#6}}. This table was not rerun in the Nov 27 audit {{audit#not-re-checked}}. Rerun Dec 2 from the source backup: every practical-pick row matches {{log#12}}. The recommended tapered blade has lower stress but a higher root pull-out force: 2,305 N (518 lbf) per top blade at 10 kW against 2,030 N (456 lbf) for the rectangular blade, so the retention design should use about 520 lbf {{log#12}}.
 
 > [conflict] **Best case versus practical pick.** Open item 1 trades motor matching against "0.6% thrust and lower top-rotor stress" for the best case {{log#9}}. The §6 tables show **higher** top-rotor stress for the best case: tapered pull-out 7.3 vs 5.8 MPa and bending 9.2 vs 8.2 MPa {{log#6}}.
 

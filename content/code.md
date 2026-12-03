@@ -7,6 +7,7 @@
 | `coax_duct_model.py` | BEMT model of the ducted coaxial pod; runs the 108-case study | {{model}} | [file](sources/code/coax_duct_model.py) |
 | `validation.py` | Calibration and validation suite | {{validation}} | [file](sources/code/validation.py) |
 | `motor_req.py` | Motor requirement runs: hover, control and unloaded points, torque split, hub size | {{motorreq}} | [file](sources/code/motor_req.py) |
+| `lane_energy.py` | Rough speed-profile check of lane-course energy for both legs; turn thrust check (Dec 2) | {{lane}} | [file](sources/code/lane_energy.py) |
 | `DuctedFanPropeller.FCMacro` | FreeCAD macro that builds the propeller solid | {{macro}} | [file](sources/code/DuctedFanPropeller.FCMacro) |
 | `coax_duct_cases.csv` | 108 model cases | [chart and table](#/rotor-trade/all-108-cases) | [file](data/coax_duct_cases.csv) |
 | `validation_results.csv` | 18 validation rows | [table](#/rotor-trade/validation) | [file](data/validation_results.csv) |
@@ -17,6 +18,7 @@
 python3 coax_duct_model.py              # writes coax_duct_cases.csv
 python3 coax_duct_model.py --validate   # writes validation_results.csv
 python3 motor_req.py                    # writes motor_req.json
+python3 lane_energy.py                  # prints lane and corridor energy, sensitivity, turn check
 ```
 
 - Change score weights with `--w-thrust 0.5 --w-eff 0.3 --w-unloaded 0.2`. {{trade#files-and-re-running}}
@@ -27,6 +29,7 @@ python3 motor_req.py                    # writes motor_req.json
 
 - Two constants are each fitted to one published point: κ_x = 1.3306 and lip scale 0.4488. {{audit#reproduced}} {{trade#validation}}
 - The Nov 27 audit reproduced every headline number of the 108-case study and all 18 validation rows. {{audit#reproduced}}
+- Dec 2 re-run: both CSV files again identical byte for byte; `motor_req.py` and the blade shape study also reproduce. {{log#12}}
 - The code files here are from the project's source backup (`coax_duct_model.py`, `validation.py`) and project docs (`motor_req.py`, the macro). Re-running the two backup scripts while building this site (Nov 27) gave CSV files identical byte for byte to the backup's.
 
 ## FreeCAD propeller macro
@@ -59,6 +62,7 @@ Variants: best-case top rotor `THETA75 = 22.5`. Practical-pick bottom rotor `N_B
 | BEMT model (Python) | Project doc `claude/code/coax_duct_model.py` | Run `python3 coax_duct_model.py`; writes `coax_duct_cases.csv` |
 | Motor requirement runs | Project doc `claude/code/motor_req.py` | Imports `coax_duct_model.py`; hover / control / unloaded points, torque-split sweep, hub-size sweep |
 | Validation suite | Project doc `claude/code/validation.py` | `python3 coax_duct_model.py --validate` |
+| Lane-course energy check | Project doc `claude/code/lane_energy.py` | Dec 2. `python3 lane_energy.py`. Quasi-steady speed-profile estimate of lane and corridor energy for both legs, sensitivity cases, turn thrust check |
 | Reference website (findings by topic) | https://jasonbentley93.github.io/darpa-lift-2028-findings/ | Public, GitHub Pages, live since Nov 27. Home-page baseline, topic pages, assumptions panel, document conflicts (Open Items), decision history with superseded values, changelog. A commit appears on the site within minutes, no rebuild |
 | Website repo | GitHub `JasonBentley93/darpa-lift-2028-findings` (public), https://github.com/JasonBentley93/darpa-lift-2028-findings | Findings in `content/*.md`, home-page numbers in `data/baseline.json`, public copies of the project docs and code in `sources/`. How to add a finding and the commit convention (`finding:` / `decision:` / `supersede:`): `UPDATING.md`. Edits to project docs do not reach the site until committed there. The public copies leave out the Pod Explorer link, local file paths and personal handles |
 | Pod Explorer web app | claude.ai artifact (private link) | 3D pod, sliders, live outputs, sweeps, rank, export. Republished Nov 19 to match the user guide |

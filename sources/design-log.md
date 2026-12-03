@@ -2,7 +2,7 @@
 
 > Public copy of the project document `claude/Pod Propulsion Design Log.md`, updated Dec 2, 2026. Private links, local file paths and personal handles are removed.
 
-Last updated Dec 2, 2026 (reference website and repo added to section 1; project description now gives 2 nm unloaded, open item 7). Previous update Nov 27, 2026 (verification audit corrections, section 11). This summarizes the propulsion-pod work done so far so that new chats in this project can carry on from it. Detailed method, validation and the 108-case results are in **"Dual-Rotor Ducted Fan Trade Study (108 cases)"**; baseline sizing assumptions are in **"DARPA Lift 2028 Tilt-Duct Study Verified Findings"**; the motor work is in **"Pod Motor Selection Study"**; the Nov 27 re-check is in **"Trade Study Verification Audit (Nov 27 2026)"**.
+Last updated Dec 2, 2026 (website verification, section 12: lane-course energy re-run, open item 8; reference website and repo added to section 1; project description now gives 2 nm unloaded, open item 7). Previous update Nov 27, 2026 (verification audit corrections, section 11). This summarizes the propulsion-pod work done so far so that new chats in this project can carry on from it. Detailed method, validation and the 108-case results are in **"Dual-Rotor Ducted Fan Trade Study (108 cases)"**; baseline sizing assumptions are in **"DARPA Lift 2028 Tilt-Duct Study Verified Findings"**; the motor work is in **"Pod Motor Selection Study"**; the Nov 27 re-check is in **"Trade Study Verification Audit (Nov 27 2026)"**.
 
 ## 1. Where things live
 
@@ -14,6 +14,7 @@ Last updated Dec 2, 2026 (reference website and repo added to section 1; project
 | BEMT model (Python) | Project doc `claude/code/coax_duct_model.py` | Run `python3 coax_duct_model.py`; writes `coax_duct_cases.csv` |
 | Motor requirement runs | Project doc `claude/code/motor_req.py` | Imports `coax_duct_model.py`; hover / control / unloaded points, torque-split sweep, hub-size sweep |
 | Validation suite | Project doc `claude/code/validation.py` | `python3 coax_duct_model.py --validate` |
+| Lane-course energy check | Project doc `claude/code/lane_energy.py` | Dec 2. `python3 lane_energy.py`. Quasi-steady speed-profile estimate of lane and corridor energy for both legs, sensitivity cases, turn thrust check |
 | Reference website (findings by topic) | https://jasonbentley93.github.io/darpa-lift-2028-findings/ | Public, GitHub Pages, live since Nov 27. Home-page baseline, topic pages, assumptions panel, document conflicts (Open Items), decision history with superseded values, changelog. A commit appears on the site within minutes, no rebuild |
 | Website repo | GitHub `JasonBentley93/darpa-lift-2028-findings` (public), https://github.com/JasonBentley93/darpa-lift-2028-findings | Findings in `content/*.md`, home-page numbers in `data/baseline.json`, public copies of the project docs and code in `sources/`. How to add a finding and the commit convention (`finding:` / `decision:` / `supersede:`): `UPDATING.md`. Edits to project docs do not reach the site until committed there. The public copies leave out the Pod Explorer link, local file paths and personal handles |
 | Pod Explorer web app | claude.ai artifact (private link) | 3D pod, sliders, live outputs, sweeps, rank, export. Republished Nov 19 to match the user guide |
@@ -131,12 +132,15 @@ Conclusions:
 
 1. Choose best case vs practical pick (motor matching vs 0.6% thrust and lower top-rotor stress). *Nov 24: motor no longer forces this; recommendation is the practical pick.*
 2. ~~Motor and ESC selection: torque ≈ 9.2–10.0 N·m per rotor at 10 kW, ~4,300–5,500 RPM; motor mass scales with torque (verified-findings doc).~~ *Motor proposed Nov 24 (section 10, revision 2: C8030-160KV, 12S), pending the bench gate. ESC still open:* 12S (14S-rated part), ≈ 150 A DC for minutes, ≈ 170–200 A DC for seconds, rpm and current limiting, CAN telemetry. *Nov 27:* size the ESC on phase current too (about 174–190 A at hover torque, section 10). Hobbywing recommends its XRotor Pro H200A 14S. The ESC and wiring mass budget needs redoing at 12S currents. *Superseded:* 24S ESC at ≈ 70 A continuous.
-3. Hub and blade-root retention design for ~450 lbf per top blade (more with overspeed), plus FEA of the actual layup.
+3. Hub and blade-root retention design for ~450 lbf per top blade (more with overspeed), plus FEA of the actual layup. *Dec 2:* about 520 lbf per top blade with the recommended tapered blade (section 12).
 4. Bench tests in the trade study doc, especially a single 20.5 in ducted rotor to anchor absolute FM and duct thrust share. This test is now also the motor decision gate (section 10).
 5. Not modelled yet: forward flight, transition, edgewise flow in turns, crosswind, ground effect, rotor spacing, unsteady blade passage. The course geometry is still an assumption; DARPA calls the 2028 course "a new course design", so reuse of the 2026 lane is less certain.
 6. *New Nov 24:* the control-margin requirement (1.3× thrust assumed) needs a gust and attitude simulation.
 7. ~~*New Nov 24:* unloaded-leg distance conflict: the project description says 10 nm unloaded; the verified-findings rules table reads 2028 as 8 nm loaded + 2 nm unloaded.~~ *Resolved Nov 27:* DARPA's 2028 preview gives 10 nm in total, **8 nm loaded + 2 nm unloaded**. The verified-findings doc is right; the project description (10 nm unloaded, about 61 unloaded legs) needs editing on claude.ai. With 2 nm unloaded and the assumed 1,000 ft corridor that is about 12 unloaded legs. *Done Dec 2:* the project description and instructions now give 2 nm unloaded (about 12,150 ft = 2 × 6,076 ft) and about 12 unloaded legs (12,152 ft ÷ 1,000 ft); the reference website records the conflict as resolved.
-8. *New Nov 27:* **re-run the lane-course mission energy** with a proper speed-profile model (section 11, item 2). On the rough estimate the lane course needs about 9 kWh with reserve, about 43 kg of battery at 210 Wh/kg against 7.9 kg budgeted. If that holds, no ducted tilt-duct closes on a reused lane, and the course question decides whether the pod work continues.
+8. *New Nov 27:* **re-run the lane-course mission energy** with a proper speed-profile model (section 11, item 2). *Dec 2 (section 12):* a rough quasi-steady speed-profile check is done: about 8 kWh for both legs, about 10 kWh with reserve, about 46 kg of battery at 210 Wh/kg against 7.9 kg budgeted. A full mission simulation (tilt and transition dynamics, edgewise duct losses) is still open. If the estimate holds, no ducted tilt-duct closes on a reused lane, and the course question decides whether the pod work continues.
+   - *Superseded Dec 2:* "about 9 kWh with reserve, about 43 kg of battery", which carried 1.5 kWh for the unloaded leg.
+9. *New Dec 2:* **turn thrust on the lane course.** A 25 mph turn of 15 m radius needs about 1.21× hover thrust; the proposed motor gives 1.06–1.16× at FM 0.80 (section 10). Either slower turns (about 16–21 mph) or more thrust headroom. Feeds the control-margin requirement (item 6).
+10. *New Dec 2:* DARPA's 2026 competitor guide has a 2.5 lb government tracker that counts as payload and stays on for the unloaded leg. If 2028 keeps it, unloaded gross is 57.5 lb, not 55 lb (14.4 lbf per pod, +4.5% thrust, about +7% hover power). Not yet in the pod numbers; check the 2028 rules.
 
 ## 10. Motor selection (Nov 24, 2026; corrected Nov 27)
 
@@ -189,6 +193,7 @@ No stock motor of about 1 kg gives 1.3× at FM 0.80.
 
 **Thermal:** 40 s per loaded sortie on a straight course is probably fine. On the lane course (assumed) the motors spend about 14 minutes near hover torque loaded plus about 3.5 minutes unloaded. That is unproven, because Hobbywing gives no duration and its continuous rating (1,430 W) is a cruise rating.
 - *Superseded Nov 27:* "minutes near hover torque" / "about 7 minutes", which counted 24 legs instead of about 48.
+- *Dec 2:* the speed-profile check gives about 32 kW average electrical on the loaded lane legs against 43.2 kW in hover, so mean torque is about 0.8× hover torque, with peaks of about 1.2× in 25 mph turns. The 1.2× peak is above the 1.06–1.16× headroom (open item 9).
 
 **Packaging:** back-to-back motors put rotor spacing near 0.28 D.
 
@@ -240,8 +245,48 @@ At 24S and 0.86 motor-plus-ESC efficiency: 63–70 A per motor in hover and 93�
 Full detail in "Trade Study Verification Audit (Nov 27 2026)". The 108-case study, the validation table, the motor runs and the first-order sizing all reproduced; no baseline choice changes. Corrections that affect the record:
 
 1. **Unloaded leg is 2 nm** (8 nm loaded + 2 nm unloaded, 10 nm total), per DARPA. Closes open item 7.
-2. **Lane course has about 48 loaded legs and turns, not 24.** A 2026 lap (4 nm / 12) is about 2,025 ft, i.e. out and back. Rough kinematics: about 13.7 min loaded and 3.4 min unloaded, and about 6 kWh loaded plus 1.5 kWh unloaded at the verified-findings doc's 26 kW average power (was 7.4 min and 3.25 kWh). With 20% reserve that is about 9 kWh, or about 43 kg of battery at 210 Wh/kg against 7.9 kg budgeted. The 26 kW average is the weakest input, so this needs a proper re-run (open item 8).
+2. **Lane course has about 48 loaded legs and turns, not 24.** A 2026 lap (4 nm / 12) is about 2,025 ft, i.e. out and back. Rough kinematics: about 13.7 min loaded and 3.4 min unloaded (was 7.4 min). Energy revised Dec 2 (section 12): about 8 kWh loaded and about 0.2 kWh unloaded, about 10 kWh with 20% reserve, about 46 kg of battery at 210 Wh/kg against 7.9 kg budgeted. A full mission simulation is still open (open item 8).
+   - *Superseded Dec 2:* "about 6 kWh loaded plus 1.5 kWh unloaded at the verified-findings doc's 26 kW average power (was 7.4 min and 3.25 kWh). With 20% reserve that is about 9 kWh, or about 43 kg of battery."
 3. **Motor phase current at hover torque is about 174–190 A** (section 10).
 4. **Open rotor matching the duct's hover power is about 23 in, not 29 in** (verified-findings doc).
 5. Like-for-like model vs FM 0.80 hover power stated in section 3; 275 vs 280 lb basis noted in section 2.
 6. Minor: worst toroidal pessimistic case −15%; practical pick is rank 13 on thrust alone; two flap-bending values in sections 5 and 6; DARPA holds the >55 lb FAA waiver (DLC-1 rule 3.5); 2026 rule is "less than 55 pounds", 2028 preview says "55 lbs. or less".
+
+## 12. Website verification (Dec 2, 2026)
+
+Re-check of everything on the reference website against the code, the source backup and outside sources. No baseline choice changes (rotor pair, motor, hub, blade shape and sizing all stand).
+
+**Reproduced:**
+- `coax_duct_model.py` rerun: the 108-case CSV and the 18-row validation CSV are byte-identical to the published files. `motor_req.py` rerun: every motor-run figure in section 10 matches.
+- Blade shape study (section 6) rerun from the source backup (`blade_study/study.js`) for the first time: every practical-pick row matches (taper 0.4 hover power comes out +0.6%, listed as +0.7%). The best-case rows are not produced by that script and were not rerun.
+- Hand recomputation of hover power, disk loading, wing and cruise figures, blade loads, voltages, currents, bench-gate thresholds and battery masses: all match.
+- Outside sources: Hobbywing's C8030-160KV and C8025-160KV pages (every figure used matches); DARPA's Lift pages (2028: "55 lbs. or less", 220 lb minimum, 10 nm with 8 loaded and 2 unloaded, "a new course design"; 2026 lane, zones and results).
+
+**Corrected:**
+
+1. **Unloaded leg on the lane course: about 0.2 kWh, not 1.5 kWh.** The 1.5 kWh applied the loaded leg's 26 kW average to the unloaded aircraft. At 55 lb it hovers on 3.8 kW electrical (FM 0.80) and is wing-borne above about 30 mph with the 2 m² wing.
+2. **Loaded leg on the lane course: about 8 kWh (7–10 kWh), not 6 kWh.** The 26 kW average came from the earlier 2,025 ft-leg estimate. On 1,013 ft legs the aircraft spends more of each leg at low speed, and the average is about 32 kW.
+3. **Totals:** about 8 kWh, about 10 kWh with 20% reserve, about 46 kg of battery at 210 Wh/kg (was 7.5 kWh, 9 kWh, 43 kg). The two changes nearly cancel in the total, so the conclusion in open item 8 is unchanged.
+
+Calculation (`claude/code/lane_energy.py`; quasi-steady point mass; 280 lb loaded, 55 lb unloaded; 2.0 m² wing at usable CL 1.1; FM 0.80 on induced power, cruise propulsive efficiency 0.65, drivetrain 0.88; 1,013 ft legs, 0.33 g, 72 mph peak, 25 mph turns of 15 m radius):
+
+| | Loaded, 8 nm | Unloaded, 2 nm |
+|---|---|---|
+| Legs × time per leg | 48 × 18.1 s = 14.4 min | 12 × 18.1 s = 3.6 min |
+| Average electrical power | 32.0 kW | 2.5 kW |
+| Leg energy | 7.70 kWh | 0.15 kWh |
+| Takeoff and landing at hover power | 18.5 s × 43.2 kW = 0.22 kWh | 45 s × 3.8 kW = 0.05 kWh |
+| Leg total | 7.9 kWh | 0.2 kWh |
+
+- Total 8.1 kWh; × 1.2 reserve = 9.7 kWh; ÷ 210 Wh/kg = 46 kg.
+- Sensitivity, loaded: 7.0–10.4 kWh across 0.2–0.5 g, 40–72 mph peaks and 15–25 mph turns. With no wing: about 12 kWh.
+- The 1,000 ft corridor of the project description (49 loaded legs) comes out about 2% above the lane: 7.85 kWh before takeoff and landing.
+- Model checks: hover 42.1 kW at 275 lb and 43.2 kW at 280 lb; 80 mph cruise 8.3 kW (verified findings: 8.1 kW).
+- Not modelled: tilt and transition dynamics, edgewise duct losses, wind. Depends on the assumed course.
+
+**New, not corrections:**
+- **Turn thrust.** A 25 mph turn of 15 m radius is 0.85 g of lateral acceleration: about 1.21× hover thrust and 55 kW for about 4 s. Headroom of 1.06–1.16× (section 10) limits a 15 m turn to about 16–21 mph, which adds about 1–2 min to the loaded leg (open item 9).
+- **Tracker.** 2.5 lb, counts as payload, stays on for the unloaded leg in DARPA's 2026 guide (open item 10).
+- **Root retention with the tapered blade.** The recommended taper 0.6, 16% → 9% blade has lower stress but a higher root pull-out force than the rectangular blade: 2,305 N (518 lbf) per top blade at 10 kW against 2,030 N (456 lbf). Use about 520 lbf, not 450 lbf, for the retention design in open item 3.
+
+**Not re-checked:** T-Motor published data, the Cameron / Li / Eng / NASA source figures, the transition schedule, the climb and landing columns of the diameter sweep, and duct, ESC and wiring masses.

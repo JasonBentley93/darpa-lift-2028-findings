@@ -1,6 +1,6 @@
 # Pod Motor Selection Study
 
-> Public copy of the project document `claude/Pod Motor Selection Study.md`, copied Nov 27, 2026. Private links, local file paths and personal handles are removed.
+> Public copy of the project document `claude/Pod Motor Selection Study.md`, updated Dec 2, 2026. Private links, local file paths and personal handles are removed.
 
 Nov 24, 2026 (revision 2: off-the-shelf only; corrections Nov 27 from the verification audit) · motor pick for the 20.5 in ducted coaxial pod (8 motors, 4 pods). Builds on "Pod Propulsion Design Log", "Dual-Rotor Ducted Fan Trade Study (108 cases)" and "DARPA Lift 2028 Tilt-Duct Study Verified Findings". Model runs: `claude/code/motor_req.py` (uses `coax_duct_model.py` unchanged). All model numbers below reproduced on Nov 27.
 
@@ -123,6 +123,8 @@ Electrical per motor, practical pick, motor plus ESC efficiency 0.86 (U13 II dat
 | Lane, 100 × 1,100 ft (2026 lane reused) | **About 13.7 min loaded** (about 48 one-way legs and 48 turns for 8 nm), plus about 3.4 min unloaded (about 12 legs for 2 nm). Mostly duct-borne, with turns at about 25 mph on duct thrust. *Superseded Nov 27:* "about 24 loaded laps, about 7.4 min", which treated each out-and-back lap as one leg | Near-hover torque for over 10 minutes: needs a continuous rating of roughly 8–10 N·m |
 
 Lane-course times are rough kinematics (25 mph turns of about 15 m radius, 72 mph peak, about 0.33 g acceleration), not a mission simulation.
+
+*Added Dec 2 (design log section 12):* a speed-profile check with the same kinematics gives about 32 kW average electrical on the loaded legs against 43.2 kW in hover, so mean torque is about 0.8× hover torque. The 25 mph, 15 m turn itself needs about 1.21× hover thrust for about 4 s, which is above the C8030-160KV's 1.06–1.16× headroom at FM 0.80; at that headroom a 15 m turn is limited to about 16–21 mph.
 
 ## 2. One motor or two: top versus bottom
 

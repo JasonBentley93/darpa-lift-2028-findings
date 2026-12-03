@@ -33,7 +33,7 @@ Source: {{audit#reproduced}}
 | # | Where | Stated | Found | Effect |
 |---|---|---|---|---|
 | 1 | Project description; design log open item 7 | Unloaded leg 10 nm | DARPA: 10 nm total, 8 loaded + 2 unloaded | Verified-findings doc is right. Unloaded energy is about one-fifth of what a 10 nm leg implies. Closes open item 7 |
-| 2 | Verified findings, lane-course check; motor study duty cycle | 24 loaded laps = "about 24 180° turns", about 7.4 min, about 3.25 kWh | 2026 lap = 4 nm / 12 = 2,025 ft, i.e. out and back on a ~1,013 ft lane. 8 nm = 24 laps = about 48 legs and 48 turns. 7.4 min would need a 75 mph average, above the doc's own 72 mph peak. Simple kinematics (25 mph turns, 72 mph peak, 0.33 g): about 17 s per leg → about 13.7 min loaded, 3.4 min unloaded | Lane-course energy roughly doubles: about 6 kWh loaded if the doc's 26 kW average holds (rough, not re-simulated). Motor thermal case becomes about 14 min near hover torque, not 7 |
+| 2 | Verified findings, lane-course check; motor study duty cycle | 24 loaded laps = "about 24 180° turns", about 7.4 min, about 3.25 kWh | 2026 lap = 4 nm / 12 = 2,025 ft, i.e. out and back on a ~1,013 ft lane. 8 nm = 24 laps = about 48 legs and 48 turns. 7.4 min would need a 75 mph average, above the doc's own 72 mph peak. Simple kinematics (25 mph turns, 72 mph peak, 0.33 g): about 17 s per leg → about 13.7 min loaded, 3.4 min unloaded | Lane-course energy roughly doubles: about 6 kWh loaded if the doc's 26 kW average holds (rough, not re-simulated). Motor thermal case becomes about 14 min near hover torque, not 7. *Energy figures superseded Dec 2: see the re-check below* |
 | 3 | Verified findings, architecture section | An open rotor about 1.4× larger (about 29 in) matches a 20.5 in duct's hover power | With the doc's own FM values (0.80 ducted, open-referenced; 0.72 open) the match is 20.5 × 0.80 / 0.72 = 22.8 in (1.11×). 1.4–1.5× applies only against an ideal duct | Strengthens the open-rotor conclusion; the number is wrong |
 | 4 | Design log §3; trade study | Model 28.8 kW shaft vs 42.1 kW | 42.1 kW is electrical at 275 lb. Like for like at 280 lb: 28.9 kW vs 38.0 kW shaft (model 24% lower), or 32.9 vs 43.2 kW electrical | Wording only; "about 25% below" holds |
 | 5 | All docs | 275 lb gross (verified findings) vs 280 lb (pod studies) | 225 lb payload is 5 lb above the 220 lb rule minimum | At 280 lb, FM 0.80 hover is 43.2 kW electrical, not 42.1 (+2.7%) |
@@ -52,14 +52,36 @@ Source: {{audit#corrections}}
 
 **Checked and correct:** the 55 lb limit, 110 lb (2026) and 220 lb (2028) minimum payloads, the score formula, 210/55 = 3.8, the 4:1 implication, Rule 3.2 (no rolling starts), Rule 3.9.1 (0.5 nm loaded and 0.2 nm unloaded for climb and descent), Rules 4.4 and 4.5, two 90-minute windows, wing S·CL of 0.96 m² at 100 mph and 2.7 m² at 60 mph, NASA disk loading of 30.0 lb/ft², the scaled diameters 20.5 / 17.3 / 24.0 in, the T3 mass-table sums, 390 Wh/kg, ESC unit mass, and the printed-duct arithmetic in T12. *Nov 27:* DARPA's waiver (Rule 3.5) is now verified, and the 2028 8 nm loaded / 2 nm unloaded split is confirmed on DARPA's Lift page. **Not reproduced Nov 27:** "the 23 kW ideal hover in T1"; ideal power at 275 lb is 25.3 kW at 24 in or 29.6 kW at 20.5 in, so the T1 conditions are unclear. {{vf#corrections-log}}
 
-The 24-item corrections log is on [Decision History](#/history/corrections-to-the-sizing-conversations).
+The 26-item corrections log is on [Decision History](#/history/corrections-to-the-sizing-conversations).
 
 ## Not re-checked
 
 - Transition power schedule and the climb / landing / unloaded energy columns of the diameter sweep (need the original mission model, which is not in the project).
 - Duct structural mass, ESC and wiring mass.
-- Blade shape study table (design log §6): its code is in the source backup zip, not rerun here.
+- Blade shape study table (design log §6): its code is in the source backup zip, not rerun here. *Rerun Dec 2: matches (below).*
 - T-Motor published data (U13 II, U15 II, AT series, V200A) and the Cameron, Li, Eng and NASA source figures.
 - "23 kW ideal hover in T1": ideal power at 275 lb comes to 25.3 kW (24 in) or 29.6 kW (20.5 in), so the T1 conditions are unknown.
 
 Source: {{audit#not-re-checked}}
+
+## Re-check, Dec 2, 2026
+
+A second pass over everything on this site. {{log#12}} {{audit#re-check}}
+
+**Reproduced again:** the 108-case and validation CSVs (byte-identical), the motor runs, the first-order sizing, the C8030-160KV data, and the DARPA rule and result figures.
+
+**Now also checked:**
+- Blade shape study, rerun from the source backup: every practical-pick row matches.
+- Hobbywing C8025-160KV: 966 g, Φ89.1 × 64.5 mm, 8.75 N·m at 6,875 rpm, 48 V, 155.2 A. Matches.
+- Unloaded straight-course energy (0.13 kWh): consistent with an independent estimate.
+
+**Corrected:**
+
+| # | Stated | Found | Effect |
+|---|---|---|---|
+| 12 | Lane course unloaded: about 1.5 kWh (3.4 min at the 26 kW average) | The unloaded aircraft is 55 lb and needs about 2.5 kW on average: about 0.2 kWh with takeoff and landing | Unloaded leg is about 3% of lane-course energy |
+| 13 | Lane course loaded: about 6 kWh "if the doc's 26 kW average holds" | It does not hold on 1,013 ft legs. A quasi-steady speed-profile check gives about 32 kW: about 8 kWh (7–10 kWh) {{lane}} | Total about 8 kWh, about 10 kWh with reserve, about 46 kg of battery (was 7.5 kWh, 9 kWh, 43 kg) |
+
+**New, not corrections:** lane turns need about 1.21× hover thrust against 1.06–1.16× motor headroom; a 2.5 lb tracker rides on the unloaded leg in DARPA's 2026 guide; the tapered blade's root pull-out force is about 520 lbf per top blade, not 450 lbf. Details: [Mission](#/mission/reused-2026-lane), [Open Items](#/open-items/work-to-do).
+
+**Still not re-checked:** T-Motor published data, the Cameron / Li / Eng / NASA source figures, the transition schedule, the climb and landing columns of the diameter sweep, and duct, ESC and wiring masses.

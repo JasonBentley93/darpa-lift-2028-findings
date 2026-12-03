@@ -91,7 +91,7 @@ Motors: torque-scaled at 12 N·m/kg (U15 II data is about 10.3 N·m/kg at its 18
 - **Best ducted range: 17–20 in**, where it is flat at about 69 lb. Below about 17 in, battery power sets pack size and grows fast. Above about 21 in, duct mass grows fast.
 - **Hard floor near 14 in** stands, now set by battery power and wiring current rather than motor mass.
 - **Comparison:** the agentic T13 had 47.0 lb for pods plus battery at 20.5 in. This model gives 53.1 lb, mostly from thicker ducts, ESC and wiring.
-- **This budget assumes the straight course (Nov 27).** On the reused lane, at the rough 26 kW average power, the mission needs about 7.5 kWh before reserve and about 9 kWh with the 20% reserve. At 210 Wh/kg that is about 43 kg of battery, against 7.9 kg here. Even the original 24-leg estimate (3.25 kWh loaded) implied over 20 kg. The 26 kW average is the weakest input (it is close to hover power for most of each leg), so re-run the mission before drawing a final conclusion. On this estimate, though, no ducted tilt-duct closes on a reused lane, and energy rather than peak power sizes the battery.
+- **This budget assumes the straight course (Nov 27; lane figures revised Dec 2).** On the reused lane, the rough speed-profile check gives about 8 kWh before reserve and about 10 kWh with the 20% reserve {{log#12}}. At 210 Wh/kg that is about 46 kg of battery, against 7.9 kg here. Even the original 24-leg estimate (3.25 kWh loaded) implied over 20 kg. The check is quasi-steady (no transition dynamics, no edgewise duct losses), so run a proper mission simulation before drawing a final conclusion. On this estimate, though, no ducted tilt-duct closes on a reused lane, and energy rather than peak power sizes the battery. *Superseded Dec 2:* about 7.5 kWh, about 9 kWh with reserve and about 43 kg, at a 26 kW average that was also applied to the unloaded leg.
 
 Source: {{vf#diameter-sweep-mass-budget}}. Duct structural mass, ESC mass and wiring mass were not re-checked {{audit#not-re-checked}}.
 
@@ -205,7 +205,7 @@ Source: {{vf#component-data}}
 
 ## Recommendations
 
-1. **Get the 2028 course geometry first.** Lane width and lap structure decide whether a wing helps at all. If the 100 ft lane carries over, drop wing-borne cruise and optimize for low disk loading and efficient flight at 30–50 mph, as the 2026 winner did. On that course the loaded leg is about 48 turns and roughly 6 kWh, so energy, not peak power, sizes the battery, and the ducted design is far over the cap on this estimate.
+1. **Get the 2028 course geometry first.** Lane width and lap structure decide whether a wing helps at all. If the 100 ft lane carries over, drop wing-borne cruise and optimize for low disk loading and efficient flight at 30–50 mph, as the 2026 winner did. On that course the loaded leg is about 48 turns and roughly 8 kWh, so energy, not peak power, sizes the battery, and the ducted design is far over the cap on this estimate.
 2. **If the course allows long straights, re-baseline to open tilt rotors (about 32–40 in, four rotors)** or a single-rotor-plus-stator duct, and run a component-level mass budget. The four-pod ducted coaxial design is about 14 lb over.
 3. **Size the wing at about 2.0–2.5 m²**, cruise at 75–80 mph, and budget 3–4 kg for it.
 4. **Fair the payload.** About 0.4 kg of fairing saves about 1.5 kg of battery.

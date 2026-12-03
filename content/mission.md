@@ -38,6 +38,7 @@ Source: {{vf#rules-baseline}} {{rules}}
 
 - Design payload 225 lb, 5 lb above the 220 lb rule minimum. {{audit#corrections}}
 - Pod studies: 225 lb payload + 55 lb aircraft = 280 lb, so 70 lbf (311 N) per pod in loaded hover and 13.75 lbf (61 N) unloaded. {{log#2}}
+- Tracker (added Dec 2): DARPA's 2026 [competitor guide](https://www.darpa.mil/sites/default/files/attachment/2026-09/darpa-dlc-1-guide.pdf) has a 2.5 lb government tracker that counts as payload and stays on for the unloaded leg. If 2028 keeps it, the unloaded leg flies at 57.5 lb, not 55 lb: 14.4 lbf per pod, +4.5% thrust and about +7% hover power. Not yet in the pod numbers. {{log#12}}
 
 > [conflict] **Gross weight basis.** The verified findings size at 275 lb (220 lb minimum payload + 55 lb) {{vf#model-assumptions}}; the pod studies use 280 lb {{log#2}}. At FM 0.80, hover is 42.1 kW electrical at 275 lb, and 43.2 kW electrical (38.0 kW shaft) at 280 lb, +2.7% {{log#2}} {{!fm}}.
 
@@ -55,7 +56,7 @@ Source: {{vf#rules-baseline}} {{rules}}
 - Lane 100 ft × 1,100 ft; green zone 60 × 1,060 ft; red zone 35 ft outside the lane ends the attempt. A lap is about 2,025 ft, out and back. {{vf#rules-baseline}}
 - DARPA describes the 2028 course as "a new course design", so reuse of the 2026 lane is not certain. {{audit#corrections}}
 
-> [conflict] **Course used in estimates.** The brief assumes a 1,000 ft corridor (about 49 loaded legs) {{brief#course}}. The energy estimates use either a straight course or a reused 2026 lane (about 48 loaded legs) {{vf#course-geometry-check}}. No document computes energy for the 1,000 ft corridor itself.
+> [conflict] **Course used in estimates.** The brief assumes a 1,000 ft corridor (about 49 loaded legs) {{brief#course}}. The energy estimates use either a straight course or a reused 2026 lane (about 48 loaded legs) {{vf#course-geometry-check}}. The Dec 2 speed-profile check puts the 1,000 ft corridor about 2% above the lane {{log#12}}.
 
 ## Energy for both legs
 
@@ -74,27 +75,38 @@ Four ducted coaxial pods, 20.5 in, 2.0 m² wing, faired payload, 275 lb.
 
 Source: {{vf#diameter-sweep-power=power sweep}} {{vf#model-assumptions=assumptions}}. The climb, landing and unloaded columns were not re-checked on Nov 27 {{audit#not-re-checked}}.
 
-### Reused 2026 lane {{!course}}
+### Reused 2026 lane {{!course}} {{!fm}} {{!gross}}
+
+Rough speed-profile check, Dec 2: 280 lb loaded and 55 lb unloaded, 2.0 m² wing, 1,013 ft legs, 0.33 g acceleration, 72 mph peak, 25 mph turns of 15 m radius. {{lane}}
 
 | | Loaded, 8 nm | Unloaded, 2 nm |
 |---|---|---|
 | One-way legs and turns | about 48 | about 12 |
-| Flight time | about 13.7 min | about 3.4 min |
-| Energy at 26 kW average (rough) | about 6 kWh | about 1.5 kWh |
+| Flight time | about 14 min | about 3.5 min |
+| Average electrical power | about 32 kW | about 2.5 kW |
+| Energy, with takeoff and landing | about 8 kWh (7–10 kWh across the cases run) | about 0.2 kWh (0.1–0.3 kWh) |
 
-With 20% reserve: about 9 kWh, or about 43 kg of battery at 210 Wh/kg against 7.9 kg budgeted. Source: {{log#9}} {{audit#corrections}} {{vf#course-geometry-check}}
+Total about 8 kWh. With 20% reserve: about 10 kWh, or about 46 kg of battery at 210 Wh/kg against 7.9 kg budgeted. Source: {{log#12}} {{lane}} {{vf#course-geometry-check}}
 
-The 26 kW average is the weakest input. A proper mission re-run is open {{log#9}}.
+- Loaded: 48 legs × 18.1 s × 32.0 kW = 7.7 kWh, plus 18.5 s of pop and landing at 43.2 kW = 0.2 kWh.
+- Unloaded: 12 legs × 18.1 s × 2.5 kW = 0.15 kWh, plus 45 s of takeoff and landing at 3.8 kW = 0.05 kWh. The 55 lb aircraft is wing-borne above about 30 mph, so this leg is about 3% of the total.
+- (7.9 + 0.2) kWh × 1.2 = 9.7 kWh; 9.7 kWh ÷ 210 Wh/kg = 46 kg.
+- With no wing the loaded leg is about 12 kWh.
+- This is a quasi-steady point-mass estimate: no tilt or transition dynamics and no edgewise duct losses. A full mission simulation is still open {{log#9}}.
+
+{{superseded 2026-12-02}} Loaded about 6 kWh and unloaded about 1.5 kWh, both at a 26 kW average; about 7.5 kWh in total, about 9 kWh with reserve, about 43 kg of battery. The 26 kW average came from the earlier 2,025 ft-leg estimate and was also applied to the unloaded aircraft, which needs about one-tenth of it.
+
+> [conflict] **Turn thrust.** The lane kinematics use 25 mph turns of 15 m radius: 0.85 g of lateral acceleration and about 1.21× hover thrust for about 4 s {{lane}}. The proposed motor gives 1.06–1.16× at FM 0.80 {{log#10}}. At that headroom a 15 m turn is limited to about 16–21 mph, which adds about 1–2 min to the loaded leg {{log#12}}.
 
 ### Course-geometry check {{!course}}
 
 | Case | Loaded-leg energy | Notes |
 | --- | --- | --- |
 | Straight course, 8 nm at 80 mph (both conversations' assumption) | 0.93 kWh | Wing-borne nearly the whole way |
-| 24 laps (about 48 legs) in a 100 × 1,100 ft lane, tilt-duct with 2 m² wing | **\~6 kWh (rough, Nov 27)** | Peaks around 72 mph per straight; 180° turns of about 15 m radius at about 25 mph on duct thrust; about 13.7 min loaded. *Superseded:* \~3.25 kWh and about 7.4 min, which counted 24 legs |
-| Same lane, tilt-duct with no wing | Not re-run (was \~5.35 kWh on the 24-leg count; expect roughly double) | — |
+| 24 laps (about 48 legs) in a 100 × 1,100 ft lane, tilt-duct with 2 m² wing | **\~8 kWh (7–10 kWh; rough speed-profile check, Dec 2)** | Peaks around 72 mph per straight; 180° turns of about 15 m radius at about 25 mph on duct thrust; about 14 min loaded at about 32 kW average. *Superseded:* \~6 kWh at a 26 kW average (Nov 27); \~3.25 kWh and about 7.4 min, which counted 24 legs |
+| Same lane, tilt-duct with no wing | \~12 kWh (Dec 2 check; was \~5.35 kWh on the 24-leg count) | About 50 kW average, above hover power |
 
-Unloaded leg on the lane: about 12 legs, about 3.4 min, roughly 1.5 kWh at the same average power (rough).
+Unloaded leg on the lane: about 12 legs, about 3.5 min, about 0.2 kWh including takeoff and landing (about 2.5 kW average; the 55 lb aircraft hovers on 3.8 kW and is wing-borne above about 30 mph). *Superseded Dec 2:* roughly 1.5 kWh at the loaded leg's average power.
 
 A wing-borne aircraft at 80 mph needs a turn radius of about 75 m even at 60° of bank, so it can't turn inside a 30 m-wide lane. On a lane course, low disk loading matters most, and the wing mostly adds weight. Confirm the 2028 course before committing to wing-borne cruise.
 

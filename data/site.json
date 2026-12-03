@@ -28,6 +28,7 @@
     "model": {"title": "coax_duct_model.py", "short": "model code", "file": "sources/code/coax_duct_model.py", "code": true},
     "validation": {"title": "validation.py", "short": "validation code", "file": "sources/code/validation.py", "code": true},
     "motorreq": {"title": "motor_req.py", "short": "motor_req.py", "file": "sources/code/motor_req.py", "code": true},
+    "lane": {"title": "lane_energy.py", "short": "lane_energy.py", "file": "sources/code/lane_energy.py", "code": true},
     "macro": {"title": "DuctedFanPropeller.FCMacro", "short": "macro", "file": "sources/code/DuctedFanPropeller.FCMacro", "code": true},
     "csv": {"title": "coax_duct_cases.csv (108 cases)", "short": "108-case data", "file": "data/coax_duct_cases.csv", "code": true},
     "vcsv": {"title": "validation_results.csv", "short": "validation data", "file": "data/validation_results.csv", "code": true}

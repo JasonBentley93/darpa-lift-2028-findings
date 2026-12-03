@@ -14,11 +14,16 @@
 | 2026-11-27 | Unloaded leg set to 2 nm per DARPA (8 nm loaded + 2 nm unloaded) | {{log#9}} |
 | 2026-12-02 | Project description updated: unloaded leg 2 nm (about 12,150 ft), about 12 unloaded legs | {{brief#mission-requirements}} |
 | 2026-12-02 | Reference website and repo recorded in the design log; open item 7 marked done | {{log#1}} {{log#9}} |
+| 2026-12-02 | Website verification: code, blade study, motor data and DARPA figures reproduced; lane-course energy re-run (unloaded and loaded corrected); no baseline choice changes | {{log#12}} {{audit#re-check}} |
 
 ## Superseded values
 
 | Superseded | Date | Superseded value | Current value | Reason | Source |
 |---|---|---|---|---|---|
+| {{superseded}} | 2026-12-02 | Lane course, unloaded leg: about 1.5 kWh | about 0.2 kWh | The loaded leg's 26 kW average was applied to the 55 lb aircraft, which needs about 2.5 kW | {{log#12}} {{lane}} |
+| {{superseded}} | 2026-12-02 | Lane course, loaded leg: about 6 kWh at a 26 kW average | about 8 kWh (7–10 kWh) at about 32 kW | 26 kW came from the 2,025 ft-leg estimate; speed-profile check on 1,013 ft legs | {{log#12}} {{lane}} |
+| {{superseded}} | 2026-12-02 | Lane course total about 7.5 kWh; about 9 kWh with reserve; about 43 kg of battery | about 8 kWh; about 10 kWh; about 46 kg | Sum of the two rows above | {{log#12}} |
+| {{superseded}} | 2026-12-02 | Lane course, no wing: not re-run (expected roughly double 5.35 kWh) | about 12 kWh | Speed-profile check | {{vf#course-geometry-check}} |
 | {{superseded}} | 2026-11-27 | Unloaded leg 10 nm, about 61 legs | 2 nm, about 12 legs | DARPA's 2028 preview: 8 nm loaded + 2 nm unloaded | {{log#9}} |
 | {{superseded}} | 2026-11-27 | Model 28.8 kW shaft vs 42.1 kW for four pods | 28.9 vs 38.0 kW shaft (32.9 vs 43.2 kW electrical) | Mixed basis: 42.1 kW is electrical at 275 lb | {{log#3}} |
 | {{superseded}} | 2026-11-27 | Model "about 25% below" the sizing assumption | about 24% below | Same mixed basis | {{trade#bottom-line}} |
@@ -94,7 +99,7 @@ Source: {{motor#superseded-first-recommendation}} {{log#10}}
 
 ## Corrections to the sizing conversations
 
-Items 1–18 are dated Nov 15; items 19–24 Nov 27. Each original claim is superseded by the corrected value.
+Items 1–18 are dated Nov 15; items 19–24 Nov 27; items 25–26 Dec 2. Each original claim is superseded by the corrected value.
 
 | # | Where | Original claim | Corrected | Effect |
 | --- | --- | --- | --- | --- |
@@ -117,10 +122,12 @@ Items 1–18 are dated Nov 15; items 19–24 Nov 27. Each original claim is supe
 | 17 | Agentic T14 | Torque-scaled motors: 3.1 kg at 10 in, 6.4 kg at 20.5 in | That needed tip speeds of 175–217 m/s at small sizes. With tip speed capped near 140 m/s, torque is about 9.9 N·m per motor at every size, so motor mass is roughly constant (about 6.6 kg for 8) | Motor mass no longer favors small rotors |
 | 18 | Agentic T13 | "Left for rest of aircraft" 8 lb is workable | The rest needs about 16.5 lb (7.5 kg) plus about 2.2 lb of wiring | Design over the cap (see mass budget) |
 | 19 | This doc, course-geometry check (Nov 27) | 24 laps = about 24 180° turns | A 2026 lap is 4 nm / 12 ≈ 2,025 ft, i.e. out and back on a ~1,013 ft lane. 8 nm = 24 laps = about 48 one-way legs and 48 turns; 2 nm unloaded = about 12 | Twice as many turns and accelerations |
-| 20 | This doc, course-geometry check (Nov 27) | About 7.4 min and 3.25 kWh loaded on the lane | 7.4 min would need a 75 mph average, above the 72 mph peak. Rough kinematics (25 mph turns of 15 m radius, 72 mph peak, 0.33 g): about 17 s per leg → about 13.7 min loaded, 3.4 min unloaded. At the same 26 kW average: about 6 kWh loaded, 1.5 kWh unloaded | Lane-course energy and motor duty roughly double; battery would be far over budget (see mass budget note); needs a proper mission re-run |
+| 20 | This doc, course-geometry check (Nov 27) | About 7.4 min and 3.25 kWh loaded on the lane | 7.4 min would need a 75 mph average, above the 72 mph peak. Rough kinematics (25 mph turns of 15 m radius, 72 mph peak, 0.33 g): about 17 s per leg → about 13.7 min loaded, 3.4 min unloaded. At the same 26 kW average: about 6 kWh loaded, 1.5 kWh unloaded | Lane-course energy and motor duty roughly double; battery would be far over budget (see mass budget note); needs a proper mission re-run. *Energy figures superseded Dec 2: corrections 25–26* |
 | 21 | This doc, architecture section (Nov 27) | An open rotor about 1.4× larger (about 29 in) matches the 20.5 in duct's hover power | With this doc's FM assumptions (0.80 ducted, open-referenced; 0.72 open): 20.5 × 0.80 / 0.72 ≈ 22.8 in (1.11×). The 1.4–1.5× figure applies only against an ideal duct | Open-rotor case is stronger than stated |
 | 22 | This doc, rules table (Nov 27) | 2028 aircraft weight "55 lb or less, unchanged" | DLC-1 rule 3.1 says "less than 55 pounds"; DARPA's 2028 preview says "55 lbs. or less" | Don't plan on exactly 55.0 lb until the 2028 rules publish |
 | 23 | This doc, "Not verified" note (Nov 27) | DARPA holding the FAA waiver above 55 lb not verified | DLC-1 rule 3.5: DARPA holds the Part 107 waiver and distributed it to selected teams | Verified for 2026 |
 | 24 | Whole doc (Nov 27) | Gross weight 275 lb | Pod studies use 280 lb (225 lb mission payload). FM 0.80 hover at 280 lb, 20.5 in: 38.0 kW shaft, 43.2 kW electrical | +2.7% on hover power if the 225 lb payload is the design point |
+| 25 | This doc, course-geometry check (Dec 2) | Unloaded leg on the lane: "roughly 1.5 kWh at the same average power" (26 kW) | The unloaded aircraft weighs 55 lb: 3.8 kW electrical in hover (FM 0.80), wing-borne above about 30 mph with the 2 m² wing. Speed-profile check (`lane_energy.py`): about 2.5 kW average over 12 legs = 0.15 kWh, about 0.2 kWh with takeoff and landing (0.1–0.3 kWh across the cases run) | Unloaded leg is about 3% of the lane-course energy, not 20% |
+| 26 | This doc, course-geometry check and mass-budget note (Dec 2) | About 6 kWh loaded at a 26 kW average; about 7.5 kWh in total, about 9 kWh with reserve, about 43 kg of battery | 26 kW was the average of the 2,025 ft-leg estimate. On 1,013 ft legs the same assumptions give about 32 kW: 48 legs × 18.1 s × 32.0 kW = 7.7 kWh, about 8 kWh with pop and landing (7–10 kWh across acceleration, peak-speed and turn cases; about 12 kWh with no wing). Total about 8 kWh, about 10 kWh with 20% reserve, about 46 kg at 210 Wh/kg | Conclusion unchanged: on a reused lane energy sizes the battery and the ducted design is far over the cap |
 
 Source: {{vf#corrections-log}}

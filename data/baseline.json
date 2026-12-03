@@ -84,14 +84,14 @@
     {
       "title": "Energy for both legs",
       "link": "mission/energy-for-both-legs",
-      "note": "Straight course sized at 275 lb. No document computes the 1,000 ft corridor itself.",
+      "note": "Straight course sized at 275 lb. Lane figures are a rough speed-profile check at 280 lb (Dec 2) and include takeoff and landing; the 1,000 ft corridor comes out about 2% higher.",
       "columns": ["", "Straight course", "2026 lane reused"],
       "rows": [
-        {"cells": ["Loaded, 8 nm", "climb 0.18 + cruise 0.88 + landing 0.18 kWh", "about 6 kWh"], "src": ["vf#diameter-sweep-power", "audit#corrections"], "assume": ["course", "fm"]},
-        {"cells": ["Unloaded, 2 nm", "0.13 kWh", "about 1.5 kWh"], "src": ["vf#diameter-sweep-power", "audit#corrections"], "assume": ["course", "fm"]},
-        {"cells": ["Mission total", "1.37 kWh", "about 7.5 kWh"], "src": ["vf#diameter-sweep-power", "vf#diameter-sweep-mass-budget=mass budget"], "assume": ["course", "fm"]},
-        {"cells": ["With 20% reserve", "1.65 kWh", "about 9 kWh"], "src": ["vf#diameter-sweep-power", "log#9"], "assume": ["course", "fm"]},
-        {"cells": ["Battery", "7.9 kg", "about 43 kg at 210 Wh/kg"], "src": ["vf#diameter-sweep-mass-budget", "log#9"], "assume": ["course"]}
+        {"cells": ["Loaded, 8 nm", "climb 0.18 + cruise 0.88 + landing 0.18 kWh", "about 8 kWh (7–10)"], "src": ["vf#diameter-sweep-power", "log#12"], "assume": ["course", "fm"]},
+        {"cells": ["Unloaded, 2 nm", "0.13 kWh", "about 0.2 kWh"], "src": ["vf#diameter-sweep-power", "log#12"], "assume": ["course", "fm"]},
+        {"cells": ["Mission total", "1.37 kWh", "about 8 kWh"], "src": ["vf#diameter-sweep-power", "log#12"], "assume": ["course", "fm"]},
+        {"cells": ["With 20% reserve", "1.65 kWh", "about 10 kWh"], "src": ["vf#diameter-sweep-power", "log#12"], "assume": ["course", "fm"]},
+        {"cells": ["Battery", "7.9 kg", "about 46 kg at 210 Wh/kg"], "src": ["vf#diameter-sweep-mass-budget", "log#12"], "assume": ["course"]}
       ]
     }
   ],
@@ -102,7 +102,7 @@
       "link": "motor/bench-decision-gate"
     },
     {
-      "text": "Confirm the 2028 course geometry and re-run the lane-course mission energy.",
+      "text": "Confirm the 2028 course geometry; a full lane-course mission simulation is still open.",
       "src": ["log#9"],
       "link": "open-items/work-to-do"
     },
