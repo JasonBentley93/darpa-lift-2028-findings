@@ -9,7 +9,7 @@
 
 Each leg is one flight without landing, and the vehicle has to meet both. Source: {{brief#mission-requirements}} {{audit#corrections}}
 
-> [conflict] **Unloaded distance.** The project brief says 10 nm unloaded (about 60,800 ft) {{brief#mission-requirements}}. DARPA's 2028 preview gives 10 nm in total: 8 nm loaded plus 2 nm unloaded {{audit#corrections}} {{log#9}} {{motor#6}}. This site uses 2 nm. The 10 nm unloaded figure is superseded {{superseded 2026-11-27}}.
+**Unloaded distance, resolved.** DARPA's 2028 preview gives 10 nm in total: 8 nm loaded plus 2 nm unloaded {{audit#corrections}} {{log#9}} {{motor#6}}. The project brief gave 10 nm unloaded (about 60,800 ft) until Dec 2, 2026; it now gives 2 nm (about 12,150 ft) {{brief#mission-requirements}}. The 10 nm figure is superseded {{superseded 2026-11-27}}.
 
 ## Rules baseline
 
@@ -47,7 +47,7 @@ Source: {{vf#rules-baseline}} {{rules}}
 
 - Corridor about 1,000 ft long × 150 ft high × 100 ft wide. {{brief#course}}
 - Flown back and forth until the distance is covered: about 49 one-way legs loaded, each with a turnaround. {{brief#course}}
-- Unloaded: about 12 legs at 2 nm {{log#9}}. The brief's 61 unloaded legs belong to the superseded 10 nm {{superseded 2026-11-27}}.
+- Unloaded: about 12 legs at 2 nm {{log#9}} {{brief#course}}.
 
 ### 2026 course, for comparison
 

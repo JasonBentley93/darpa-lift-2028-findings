@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-27",
+  "as_of": "2026-12-02",
   "status": {
     "text": "The ducted aircraft does not close: about 74.6 lb with the proposed motors against a 55 lb cap, about 19.6 lb over.",
     "src": ["log#10", "motor#recommendation-hobbywing"],
@@ -12,7 +12,7 @@
       "columns": ["", "Value"],
       "rows": [
         {"cells": ["Loaded leg", "225 lb payload, 8 nm"], "src": ["brief#mission-requirements"]},
-        {"cells": ["Unloaded leg", "0 lb payload, 2 nm"], "note": "10 nm in the project brief is superseded", "src": ["audit#corrections", "log#9"]},
+        {"cells": ["Unloaded leg", "0 lb payload, 2 nm"], "src": ["brief", "log#9"]},
         {"cells": ["Aircraft weight, without payload", "less than 55 lb"], "src": ["rules#3"]},
         {"cells": ["Aircraft mass now", "about 74.6 lb"], "src": ["log#10"], "assume": ["course"]}
       ]

@@ -12,6 +12,7 @@
 | 2026-11-24 | FreeCAD practical-pick top rotor built | {{log#8}} |
 | 2026-11-27 | Verification audit: model results reproduced, 11 corrections, no baseline choice changes | {{audit#corrections}} {{log#11}} |
 | 2026-11-27 | Unloaded leg set to 2 nm per DARPA (8 nm loaded + 2 nm unloaded) | {{log#9}} |
+| 2026-12-02 | Project description updated: unloaded leg 2 nm (about 12,150 ft), about 12 unloaded legs | {{brief#mission-requirements}} |
 
 ## Superseded values
 
