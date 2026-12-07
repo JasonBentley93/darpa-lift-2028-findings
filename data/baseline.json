@@ -104,7 +104,8 @@
         {"cells": ["Motors", "Hobbywing XRotor 2807 1300KV, 6S, both rotors"], "src": ["log#13"]},
         {"cells": ["Loaded-hover equivalent", "26.7 N at about 15,230 rpm"], "src": ["log#13"], "assume": ["fm"]},
         {"cells": ["Configurations", "6 ducts × 25 rotor pairs = 150"], "src": ["log#13"]},
-        {"cells": ["CFD vs BEMT, D0 thrust", "25.6 N vs 26.7 N (−3.9%)"], "src": ["log#13"], "note": "Duct share 0.490 vs 0.481; rotor split differs."}
+        {"cells": ["CFD vs BEMT, D0 thrust", "25.6 N vs 26.7 N (−3.9%)"], "src": ["log#13"], "note": "Duct share 0.490 vs 0.481; rotor split differs."},
+        {"cells": ["CFD, 0.03 D lip (L1)", "+15.8% power at equal thrust (model +5.6%)"], "src": ["log#13"], "note": "Keep the full-size lip at 0.07 D or larger."}
       ]
     }
   ],

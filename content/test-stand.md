@@ -84,22 +84,24 @@ Source: {{log#13}} {{ductvar}}
 
 ## CFD of the nacelle (Dec 6–7)
 
-Steady MRF (frozen rotor), k-ω SST, OpenFOAM 12 through FreeCAD's CfdOF add-on; rotors A over B at the model's loaded-hover-equivalent trim (15,230 / 15,016.8 rpm); 1.8–2.1 M cells. A model-to-model check, not a substitute for the bench. {{log#13}}
+Steady MRF (frozen rotor), k-ω SST, OpenFOAM 12 through FreeCAD's CfdOF add-on; rotors A over B at the model's loaded-hover-equivalent trim (15,230 / 15,016.8 rpm); 1.8–2.1 M cells; D0, G2 and L1 done. A model-to-model check, not a substitute for the bench. {{log#13}}
 
 | Duct | Source | Total thrust | Top rotor | Bottom rotor | Duct | Duct share | Torque top / bottom | Shaft power | Power at D0 thrust vs D0 |
 |---|---|---|---|---|---|---|---|---|---|
 | D0 | CFD | 25.63 N | 7.66 N | 5.43 N | 12.56 N | 0.490 | 0.222 / 0.182 N·m | 640 W | — |
 | D0 | BEMT | 26.66 N | 6.88 N | 6.95 N | 12.83 N | 0.481 | 0.201 / 0.201 N·m | 638 W | — |
-| G2 | CFD | 25.09 N | 7.64 N | 6.00 N | 11.46 N | 0.457 | 0.218 / 0.191 N·m | 647 W | +4.4% |
-| G2 | BEMT | 26.20 N | — | — | — | 0.481 | — | 664 W | +6.8% |
-| L1 | CFD | running | | | | | | | |
-| L1 | BEMT | 26.14 N | — | — | — | 0.451 | — | 654 W | +5.6% |
+| G2 (gap 2% R) | CFD | 25.09 N | 7.64 N | 6.00 N | 11.46 N | 0.457 | 0.218 / 0.191 N·m | 647 W | +4.4% |
+| G2 | BEMT | 26.20 N | 6.64 N | 6.95 N | 12.61 N | 0.481 | 0.206 / 0.213 N·m | 664 W | +6.8% |
+| L1 (lip 0.03 D) | CFD | 24.17 N | 8.14 N | 6.40 N | 9.63 N | 0.399 | 0.229 / 0.199 N·m | 678 W | **+15.8%** |
+| L1 | BEMT | 26.14 N | 7.07 N | 7.29 N | 11.79 N | 0.451 | 0.205 / 0.208 N·m | 654 W | +5.6% |
 
 Source: {{log#13}}
 
-- Total thrust agrees to about 4% (CFD lower) and shaft power to 0.3–2.5%; the D0 duct share agrees (0.490 against 0.481). No change to the FM 0.80 sizing rule. {{log#13}} {{!fm}}
+- For D0 and G2, total thrust agrees to about 4% (CFD lower) and shaft power to 0.3–2.5%; the D0 duct share agrees (0.490 against 0.481). No change to the FM 0.80 sizing rule. {{log#13}} {{!fm}}
 - **The rotor split does not agree:** CFD gives the top rotor 11% more thrust and the bottom rotor 22% less than BEMT, and the top rotor 22% more torque at the model's trim. Torque balance on the stand will need a higher bottom/top rpm ratio than the model's 0.986, roughly 1.05–1.10. {{log#13}}
 - **G2:** both methods rank it worse than D0 (CFD +4.4%, BEMT +6.8% power at equal thrust). In CFD the loss comes from the duct (share 0.490 → 0.457) while the bottom rotor gains; in the BEMT model the duct share does not change with the gap. The 0.57 mm D0 gap is only about two cells across, so treat the G2 penalty as about 4–7%. {{log#13}}
+- **L1, the small lip, is far worse in CFD:** thrust −5.7% against D0 at fixed rpm and **+15.8% power at equal thrust** (BEMT +5.6%). Duct thrust falls 23% (BEMT 8%; share 0.490 → 0.399) while both rotors gain. Likely flow separation at the sharp lip, which the model's one-point lip correction does not capture. {{log#13}}
+- **Design consequence:** keep the full-size lip at 0.07 D or larger and treat the model's lip sensitivity as a lower bound. With CFD, lip ≫ tip gap. L3 (0.13 D) is the next case worth running. On the stand, L1 against D0 should be one of the clearest results. {{log#13}}
 
 > [conflict] **Rotor thrust split.** The BEMT model splits the rotor thrust about evenly (6.88 / 6.95 N) {{log#13}}; CFD gives 7.66 / 5.43 N at the same rpm {{log#13}}. The stand's measured trim ratio is the deciding test.
 

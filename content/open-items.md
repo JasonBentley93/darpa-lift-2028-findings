@@ -16,7 +16,7 @@
 - **Turn thrust on the lane course:** 25 mph turns of 15 m radius need about 1.21× hover thrust; slower turns or more headroom. Feeds the control-margin requirement. {{log#9}} {{!course}} {{!fm}}
 - **Tracker:** check whether the 2028 rules keep the 2.5 lb tracker on the unloaded leg (57.5 lb, not 55 lb). {{log#9}}
 - **Sub-scale stand build** (6 in, [details](#/test-stand)): measure a real XRotor 2807, print the nacelle parts and the v4 rotors, fit inserts, measure each core's bore and tip gap, design the stand frame and bracket, buy the motors and VESC controllers, calibrate the load cells and a single-motor torque bench, add boundary-layer trips. Optional second build with the duct on its own load path. {{log#9}} {{log#13}}
-- **CFD of the nacelle:** finish L1 and compare the three ducts; optionally refine D0's tip-gap mesh and run X0, X2 and L3. {{log#13}}
+- **CFD of the nacelle (optional next cases):** L3 (0.13 D lip), X0 and X2; a refined mesh across D0's tip gap; an unsteady check of L1's lip separation. {{log#13}}
 - **Bench tests** that would confirm the trade study: [list](#/rotor-trade/bench-tests-that-would-confirm-the-results). {{trade#bench-tests}}
 
 ## Not modelled yet
