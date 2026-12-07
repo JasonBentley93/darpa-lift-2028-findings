@@ -1,0 +1,375 @@
+# DLC Lift 2028 - 6 in static test stand rotors (design log section 13, test matrix)
+# Builds designs A-E in both hands (CCW top, CW bottom) = 10 rotors, each with a hub
+# that mates to the Hobbywing XRotor 2807 1300KV (D5 shaft + M5 nut, bell D34 mm).
+# Thrust is toward +Z for every rotor as installed. The top rotor's motor is below it
+# (motor pocket on the -Z face); the bottom rotor's motor is above it (pocket on +Z),
+# because the two motors sit back to back in the centre body.
+# Printer: Bambu Lab P1S (256 mm cube, 0.2 mm stainless nozzle recommended), PETG HF rotor with
+# Support for PLA/PETG (or PLA Basic) as a breakaway support interface from a second AMS slot.
+# Outputs (v4, uniform hub): Documents/DLC_6in_stand/rotors_v4/ -> one .FCStd with all 10 parts; per part a STEP (as installed,
+# thrust +Z) and an STL in print orientation (flat hub face on the bed, motor pocket facing up).
+# Units: mm, degrees. Edit the parameters below and run again to regenerate.
+import math
+import os
+
+# ---------------------------------------------------------------- rotor / duct
+DUCT_D = 152.4                      # 6.00 in duct inner diameter
+TIP_GAP_FRAC = 0.0075               # tip gap / R (baseline 0.75% R)
+R_TIP = DUCT_D / 2 / (1 + TIP_GAP_FRAC)   # 75.63 mm
+HUB_R = 0.26 * R_TIP                # 19.66 mm (stand hub, 0.26 R; baseline aircraft is 0.20 R)
+TC_ROOT, TC_TIP = 0.16, 0.09        # thickness/chord at hub and tip
+CAMBER, CAMBER_POS = 0.04, 0.40     # NACA 44xx-type camber
+STACK = 0.25                        # conventional blades: stacking at quarter chord
+TAPER_ROOT, TAPER_TIP = 1.385, 0.830  # taper 0.6 at equal thrust-weighted solidity (x rect.-equivalent chord)
+N_SECTIONS = 16                     # conventional blade sections
+N_PTS = 40                          # points per airfoil surface
+TOR_STATIONS = 49                   # toroidal loop sections
+TE_FRAC = 0.035                     # FDM: blunt trailing edge 3.5% of chord thick (0.25-0.62 mm; printable with a 0.2 mm nozzle)
+TIP_OVERRUN = 1.0                   # blades are lofted 1 mm past R_TIP, then trimmed by the R_TIP cylinder (tip face follows the duct)
+
+DESIGNS = [
+    # name, kind, blades (conv) / loops (tor), rect.-equivalent chord / R, theta at 0.75 R
+    ("A", "conv", 4, 0.168, 25.5),   # practical-pick top rotor
+    ("B", "conv", 8, 0.112, 22.5),   # practical-pick bottom rotor
+    ("C", "conv", 6, 0.140, 24.0),   # trade-study reference, equal split
+    ("D", "conv", 4, 0.168, 28.5),   # A + 3 deg pitch
+    ("E", "tor", 3, 0.140, 24.0),    # toroidal, 3 closed loops (6 segments), constant chord
+]
+HANDS = [("top", "CCW", -1), ("bottom", "CW", +1)]   # position, rotation seen from above, pocket side (-1 = -Z face)
+
+# ------------------------------------------------- Hobbywing XRotor 2807 1300KV
+BORE_D = 5.20            # D5 shaft; FDM holes print small: drill / ream to a slip fit on the shaft
+POCKET_D = 35.30         # bell D34 + about 0.5 mm radial clearance after FDM shrink; the hub skirt sits over the bell top
+POCKET_MAX = 9.0         # deepest skirt over the bell (check the rotating bell height on your motor)
+WEB_ENGAGE = 7.0         # hub thickness clamped on the shaft; leaves 8 mm of the 15 mm shaft for the M5 nut
+NUT_CB_D = 10.5          # counterbore for an M5 nyloc nut / washer when the hub is thicker than WEB_ENGAGE
+HUB_MARGIN = 1.0         # hub length beyond the blade root, each end
+# v4: one hub for every design so all rotors seat the same way on the 2807 and the rotor planes sit at fixed
+# heights in the nacelle. Envelope of the five roots (D is deepest: -11.3 .. +3.9 mm; E highest: +4.3 mm),
+# plus HUB_MARGIN -> hub z -12.30 .. +5.30 (17.6 mm): pocket 9.0, web 8.6, nut counterbore 1.6 for all rotors.
+HUB_ENVELOPE = (-11.30, 4.30)
+
+DENSITY_G_MM3 = 0.00127  # PETG, for the mass estimate (print solid: 100% infill)
+OUT_DIR = os.path.join(os.path.expanduser("~"), "Documents", "DLC_6in_stand", "rotors_v4")
+
+
+# ---------------------------------------------------------------- geometry (pure Python)
+def yt(x, tc, te=TE_FRAC):
+    """NACA 4-digit half-thickness, closed TE, plus a linear term that gives a te-thick trailing edge (fraction of chord)."""
+    x = min(max(x, 0.0), 1.0)
+    return 5 * tc * (0.2969 * math.sqrt(x) - 0.1260 * x - 0.3516 * x ** 2 + 0.2843 * x ** 3 - 0.1036 * x ** 4) + 0.5 * te * x
+
+
+def yc(x):
+    m, p = CAMBER, CAMBER_POS
+    x = min(max(x, 0.0), 1.0)
+    return m / p ** 2 * (2 * p * x - x ** 2) if x < p else m / (1 - p) ** 2 * ((1 - 2 * p) + 2 * p * x - x ** 2)
+
+
+def naca_loop(tc, n):
+    """Open-TE NACA 4-digit: TE (upper) -> LE -> TE (lower), (x from LE, y)."""
+    up, lo = [], []
+    for i in range(n + 1):
+        b = math.pi * i / n
+        x = 0.5 * (1 - math.cos(b))
+        t = yt(x, tc)
+        if x < CAMBER_POS:
+            dy = 2 * CAMBER / CAMBER_POS ** 2 * (CAMBER_POS - x)
+        else:
+            dy = 2 * CAMBER / (1 - CAMBER_POS) ** 2 * (CAMBER_POS - x)
+        th = math.atan(dy)
+        up.append((x - t * math.sin(th), yc(x) + t * math.cos(th)))
+        lo.append((x + t * math.sin(th), yc(x) - t * math.cos(th)))
+    return list(reversed(up)) + lo[1:]
+
+
+def pitch(r, theta75):
+    return math.atan(math.tan(math.radians(theta75)) * 0.75 * R_TIP / max(r, HUB_R))
+
+
+def tc_at(r):
+    f = min(max((r - HUB_R) / (R_TIP - HUB_R), 0.0), 1.0)
+    return TC_ROOT + (TC_TIP - TC_ROOT) * f
+
+
+def conv_sections(chord_R, theta75, sgn):
+    """Tapered blade along +Y, planar sections at y = r (a loft needs planar end sections); the last section
+    is TIP_OVERRUN past R_TIP and the blade is trimmed by the R_TIP cylinder in FreeCAD.
+    sgn = +1 CCW, -1 CW (seen from +Z). Returns list of point lists [(x, y, z)]."""
+    c_rect = chord_R * R_TIP
+    c_root, c_tip = TAPER_ROOT * c_rect, TAPER_TIP * c_rect
+    x_hub = HUB_R / R_TIP
+    x0 = 0.85 * x_hub
+    out = []
+    x1 = (R_TIP + TIP_OVERRUN) / R_TIP
+    for i in range(N_SECTIONS):
+        xr = x0 + (x1 - x0) * i / (N_SECTIONS - 1)
+        r = xr * R_TIP
+        xe = min(max(xr, x_hub), 1.0)
+        f = (xe - x_hub) / (1 - x_hub)
+        c = c_root + (c_tip - c_root) * f
+        tc = TC_ROOT + (TC_TIP - TC_ROOT) * f
+        th = pitch(xe * R_TIP, theta75)
+        pts = []
+        for (u, v) in naca_loop(tc, N_PTS):
+            s = (u - STACK) * c
+            n = v * c
+            X = sgn * (s * math.cos(th) + n * math.sin(th))
+            Z = -s * math.sin(th) + n * math.cos(th)
+            pts.append((X, r, Z))
+        out.append(pts)
+    return out
+
+
+def tor_sections(chord_R, theta75, loops, sgn, psi_c, r_apex=None):
+    """One closed toroidal loop: a teardrop centre line from the hub at psi_c - D/2 out to an apex at
+    r_apex and back to the hub at psi_c + D/2 (D = 360 / (2 loops)). Sections are normal to the centre
+    line; the cambered NACA section (closed TE) morphs to its chordwise mirror and the pitch goes
+    theta -> 0 -> -theta through a bend over the outer 10% of the loop, so both arms keep the leading
+    edge forward and up. Returns [(upper_pts, lower_pts, r_stack)], r_apex used."""
+    c = chord_R * R_TIP
+    half = math.radians(360.0 / (2 * loops)) / 2
+    r0 = 0.85 * HUB_R
+    if r_apex is None:
+        r_apex = R_TIP - c / 2 - 0.05
+    D = r_apex - r0
+    s_b = (0.90 * r_apex - r0) / D
+    b1 = math.asin(min(max(s_b, 0.0), 1.0))
+
+    def cl(b):
+        r = r0 + D * math.sin(b)
+        p = psi_c - half * math.cos(b)
+        return (r * math.cos(p), r * math.sin(p)), r
+
+    out = []
+    n = N_PTS
+    for k in range(TOR_STATIONS):
+        b = math.pi * k / (TOR_STATIONS - 1)
+        (px, py), r = cl(b)
+        db = 1e-4
+        (ax, ay), _ = cl(max(b - db, 0.0))
+        (bx, by), _ = cl(min(b + db, math.pi))
+        tx, ty = bx - ax, by - ay
+        L = math.hypot(tx, ty)
+        tx, ty = tx / L, ty / L
+        nx, ny = -ty * sgn, tx * sgn           # s * (Z x T), points along rotation on the outgoing arm
+        if b <= b1:
+            w = 0.0
+        elif b >= math.pi - b1:
+            w = 1.0
+        else:
+            w = 0.5 * (1 - math.cos(math.pi * (b - b1) / (math.pi - 2 * b1)))
+        th = pitch(r, theta75)
+        phi = th * (1 - 2 * w)
+        tc = tc_at(r)
+        cph, sph = math.cos(phi), math.sin(phi)
+        up, lo = [], []
+        for j in range(n + 1):
+            a = 0.5 * c * math.cos(math.pi * j / n)          # +c/2 -> -c/2
+            xl = 0.5 - a / c                                 # chord station if the LE is at +a
+            xr_ = 1.0 - xl                                   # chord station if the LE is at -a
+            yu = (1 - w) * (yc(xl) + yt(xl, tc, 0.0)) + w * (yc(xr_) + yt(xr_, tc, 0.0))
+            yl = (1 - w) * (yc(xl) - yt(xl, tc, 0.0)) + w * (yc(xr_) - yt(xr_, tc, 0.0))
+            for (yy, lst) in ((yu, up), (yl, lo)):
+                bb = yy * c
+                # P + a C + bb B,  C = cos(phi) N + sin(phi) Z,  B = -sin(phi) N + cos(phi) Z
+                lst.append((px + (a * cph - bb * sph) * nx,
+                            py + (a * cph - bb * sph) * ny,
+                            a * sph + bb * cph))
+        lo[0], lo[-1] = up[0], up[-1]                        # closed TE: shared end points
+        out.append((up, lo, r))
+    return out, r_apex
+
+
+def tor_loop_fitted(chord_R, theta75, loops, sgn, psi_c):
+    """Pull the apex in until every section point is inside R_TIP - 0.05 mm."""
+    secs, ra = tor_sections(chord_R, theta75, loops, sgn, psi_c)
+    for _ in range(5):
+        rmax = max(math.hypot(p[0], p[1]) for (u, l, _) in secs for p in u + l)
+        excess = rmax - (R_TIP - 0.05)
+        if excess <= 0:
+            break
+        secs, ra = tor_sections(chord_R, theta75, loops, sgn, psi_c, ra - excess - 0.01)
+    return secs, ra
+
+
+def root_z_extent(sections_pts, all_pts=False):
+    zs = [p[2] for pts in sections_pts for p in pts if all_pts or math.hypot(p[0], p[1]) <= HUB_R + 1e-6]
+    return min(zs), max(zs)
+
+
+def hub_plan(z0, z1):
+    """Hub length, pocket depth, web and nut counterbore for the 2807 interface."""
+    H = (z1 - z0) + 2 * HUB_MARGIN
+    pocket = min(POCKET_MAX, max(0.0, H - WEB_ENGAGE))
+    web = H - pocket
+    cb = max(0.0, web - WEB_ENGAGE)
+    return H, pocket, web, cb
+
+
+# ---------------------------------------------------------------- FreeCAD build
+def run():
+    import FreeCAD as App
+    import Part
+    from FreeCAD import Vector
+    try:
+        import FreeCADGui as Gui
+    except Exception:
+        Gui = None
+
+    def V(p):
+        return Vector(p[0], p[1], p[2])
+
+    def wire_conv(pts):
+        """Open B-spline TE(upper) -> LE -> TE(lower) plus a straight blunt trailing edge."""
+        sp = Part.BSplineCurve()
+        sp.interpolate([V(p) for p in pts])
+        te = Part.LineSegment(V(pts[-1]), V(pts[0]))
+        return Part.Wire([sp.toShape(), te.toShape()])
+
+    def wire_tor(up, lo):
+        """Upper and lower B-splines sharing both end points (closed TE)."""
+        a = Part.BSplineCurve()
+        a.interpolate([V(p) for p in up])
+        b = Part.BSplineCurve()
+        b.interpolate([V(p) for p in lo])
+        return Part.Wire(Part.__sortEdges__([a.toShape(), b.toShape()]))
+
+    def chk(s):
+        if s.isValid():
+            return "ok"
+        try:
+            s.check(True)
+        except Exception as e:
+            return "INVALID(" + " ".join(str(e).split())[:90] + ")"
+        return "INVALID"
+
+    def hub_solid(z0, z1, pocket_side):
+        H, pocket, web, cb = hub_plan(z0, z1)
+        zb = z0 - HUB_MARGIN
+        hub = Part.makeCylinder(HUB_R, H, Vector(0, 0, zb))
+        return hub, (H, pocket, web, cb, zb)
+
+    def finish(shape, dims, pocket_side):
+        H, pocket, web, cb, zb = dims
+        zt = zb + H
+        cutters = [Part.makeCylinder(BORE_D / 2, H + 2, Vector(0, 0, zb - 1))]
+        if pocket_side < 0:      # motor below: pocket from the bottom face, nut counterbore on top
+            if pocket > 0:
+                cutters.append(Part.makeCylinder(POCKET_D / 2, pocket + 1, Vector(0, 0, zb - 1)))
+            if cb > 0:
+                cutters.append(Part.makeCylinder(NUT_CB_D / 2, cb + 1, Vector(0, 0, zt - cb)))
+        else:                    # motor above: pocket from the top face, nut counterbore underneath
+            if pocket > 0:
+                cutters.append(Part.makeCylinder(POCKET_D / 2, pocket + 1, Vector(0, 0, zt - pocket)))
+            if cb > 0:
+                cutters.append(Part.makeCylinder(NUT_CB_D / 2, cb + 1, Vector(0, 0, zb - 1)))
+        cut = cutters[0]
+        for cc in cutters[1:]:
+            cut = cut.fuse(cc)
+        out = shape.cut(cut)
+        try:
+            rs = out.removeSplitter()
+            if rs.isValid() or not out.isValid():
+                out = rs
+        except Exception:
+            pass
+        return out
+
+    def build(name, kind, nb, chord_R, theta75, rot, pocket_side):
+        sgn = 1.0 if rot == "CCW" else -1.0
+        if kind == "conv":
+            secs = conv_sections(chord_R, theta75, sgn)
+            blade = Part.makeLoft([wire_conv(p) for p in secs], True, False)
+            blade = blade.common(Part.makeCylinder(R_TIP, 200, Vector(0, 0, -100)))
+            z0, z1 = root_z_extent([s for s in secs if s[0][1] <= HUB_R + 1e-6], all_pts=True)
+            parts = []
+            for k in range(nb):
+                b = blade.copy()
+                b.rotate(Vector(0, 0, 0), Vector(0, 0, 1), 360.0 * k / nb)
+                parts.append(b)
+            extra = ""
+        else:
+            parts, allpts, ra = [], [], None
+            for k in range(nb):
+                psi_c = 90.0 + 360.0 * k / nb
+                secs, ra = tor_loop_fitted(chord_R, theta75, nb, sgn, math.radians(psi_c))
+                parts.append(Part.makeLoft([wire_tor(u, l) for (u, l, _) in secs], True, False))
+                allpts += [u + l for (u, l, _) in secs]
+            z0, z1 = root_z_extent(allpts)
+            extra = ", loop apex r %.1f mm" % ra
+        stages = "blade %s" % chk(parts[0])
+        if z0 < HUB_ENVELOPE[0] - 1e-6 or z1 > HUB_ENVELOPE[1] + 1e-6:
+            raise ValueError("blade root z %.2f..%.2f outside the uniform hub envelope" % (z0, z1))
+        hub, dims = hub_solid(HUB_ENVELOPE[0], HUB_ENVELOPE[1], pocket_side)
+        fused = hub.multiFuse(parts)
+        if not fused.isValid():
+            fused = hub.multiFuse(parts, 1e-3)          # fuzzy boolean
+        stages += ", fuse %s" % chk(fused)
+        shape = finish(fused, dims, pocket_side)
+        if not shape.isValid():
+            fixed = shape.copy()
+            fixed.fix(1e-4, 1e-4, 1e-3)
+            if fixed.isValid():
+                shape = fixed
+                stages += ", repaired"
+        stages += ", final %s" % chk(shape)
+        return shape, dims, extra + "; " + stages
+
+    if not os.path.isdir(OUT_DIR):
+        os.makedirs(OUT_DIR)
+    for dn in list(App.listDocuments()):
+        if dn.startswith("DLC_6in_Rotors"):
+            App.closeDocument(dn)
+    doc = App.newDocument("DLC_6in_Rotors_v4")
+    report = []
+    for col, (name, kind, nb, chord_R, theta75) in enumerate(DESIGNS):
+        for row, (pos, rot, pocket_side) in enumerate(HANDS):
+            label = "%s_%s_%s" % (name, pos, rot)
+            try:
+                shape, dims, extra = build(name, kind, nb, chord_R, theta75, rot, pocket_side)
+                ok = shape.isValid() and shape.ShapeType in ("Solid", "Compound") and len(shape.Solids) == 1
+                shape.exportStep(os.path.join(OUT_DIR, label + ".step"))
+                pr = shape.copy()                       # print orientation: motor pocket up, flat face on the bed
+                if pocket_side < 0:
+                    pr.rotate(Vector(0, 0, 0), Vector(1, 0, 0), 180)
+                pr.translate(Vector(0, 0, -pr.BoundBox.ZMin))
+                stl = os.path.join(OUT_DIR, label + "_print.stl")
+                try:
+                    import MeshPart
+                    msh = MeshPart.meshFromShape(Shape=pr, LinearDeflection=0.01,
+                                                 AngularDeflection=math.radians(5), Relative=False)
+                    msh.write(stl)
+                except Exception:
+                    pr.exportStl(stl)
+                obj = doc.addObject("Part::Feature", label)
+                obj.Shape = shape
+                obj.Placement.Base = Vector(180.0 * col, -180.0 * row, 0)
+                bb = shape.BoundBox
+                rmax = max(math.hypot(v.X, v.Y) for v in shape.Vertexes)
+                H, pocket, web, cb, zb = dims
+                report.append("%-14s valid=%s solids=%d  mass %.1f g PETG  hub L %.1f, pocket %.1f (%s), web %.1f, nut cb %.1f mm,"
+                              " height %.1f mm, max vertex r %.2f mm%s"
+                              % (label, ok, len(shape.Solids), shape.Volume * DENSITY_G_MM3, H, pocket,
+                                 "-Z" if pocket_side < 0 else "+Z", web, cb, bb.ZLength, rmax, extra))
+            except Exception as e:
+                report.append("%-14s FAILED: %s" % (label, e))
+            App.Console.PrintMessage(report[-1] + "\n")
+            if Gui:
+                Gui.updateGui()
+    doc.recompute()
+    doc.saveAs(os.path.join(OUT_DIR, "DLC_6in_Rotors_v4.FCStd"))
+    with open(os.path.join(OUT_DIR, "build_report.txt"), "w") as f:
+        f.write("R_TIP %.3f mm, HUB_R %.3f mm, bore %.2f mm, pocket D %.2f mm, TE %.1f%% chord\n" % (R_TIP, HUB_R, BORE_D, POCKET_D, 100 * TE_FRAC))
+        f.write("\n".join(report) + "\n")
+    if Gui:
+        try:
+            Gui.activeDocument().activeView().viewIsometric()
+            Gui.SendMsgToActiveView("ViewFit")
+        except Exception:
+            pass
+    App.Console.PrintMessage("DLC rotors done -> %s\n" % OUT_DIR)
+
+
+if os.environ.get("DLC_GEOM_TEST") != "1":
+    run()

@@ -9,8 +9,16 @@
 | `motor_req.py` | Motor requirement runs: hover, control and unloaded points, torque split, hub size | {{motorreq}} | [file](sources/code/motor_req.py) |
 | `lane_energy.py` | Rough speed-profile check of lane-course energy for both legs; turn thrust check (Dec 2) | {{lane}} | [file](sources/code/lane_energy.py) |
 | `DuctedFanPropeller.FCMacro` | FreeCAD macro that builds the propeller solid | {{macro}} | [file](sources/code/DuctedFanPropeller.FCMacro) |
+| `subscale.py` | Sub-scale stand sizing: scaled operating points, Reynolds numbers, ranking check (Dec 2) | {{subscale}} | [file](sources/code/subscale.py) |
+| `motor_compare.py` | Stand motor requirement against published motor data (revision 1, 0.561 scale; Dec 2) | {{motorcmp}} | [file](sources/code/motor_compare.py) |
+| `stand_6in.py` | 6 in stand: requirement, hub size, tip-gap sensitivity, motor check (Dec 2) | {{stand}} | [file](sources/code/stand_6in.py) |
+| `testplan_6in.py` | 6 in stand test matrix: 5 designs, 25 pairs, writes a CSV (Dec 2) | {{testplan}} | [file](sources/code/testplan_6in.py) |
+| `duct_variants_6in.py` | 6 in stand duct variants D0, L1, L3, X0, X2, G2 (Dec 6) | {{ductvar}} | [file](sources/code/duct_variants_6in.py) |
+| `DLC_6in_Rotors.FCMacro` | FreeCAD macro: the 10 stand rotors A–E with the v4 uniform hub; STEP and print STL per part (Dec 6) | {{rotormacro}} | [file](sources/code/DLC_6in_Rotors.FCMacro) |
+| `DLC_6in_Nacelle.FCMacro` | FreeCAD macro: split nacelle cores, lips and diffusers, D0 reference assembly (Dec 6) | {{nacellemacro}} | [file](sources/code/DLC_6in_Nacelle.FCMacro) |
 | `coax_duct_cases.csv` | 108 model cases | [chart and table](#/rotor-trade/all-108-cases) | [file](data/coax_duct_cases.csv) |
 | `validation_results.csv` | 18 validation rows | [table](#/rotor-trade/validation) | [file](data/validation_results.csv) |
+| `testplan_6in.csv` | 25 stand rotor pairs at sea level | {{tpcsv}} | [file](data/testplan_6in.csv) |
 
 ## Running them
 
@@ -19,6 +27,10 @@ python3 coax_duct_model.py              # writes coax_duct_cases.csv
 python3 coax_duct_model.py --validate   # writes validation_results.csv
 python3 motor_req.py                    # writes motor_req.json
 python3 lane_energy.py                  # prints lane and corridor energy, sensitivity, turn check
+python3 subscale.py --rank              # scaled operating points and ranking check
+python3 stand_6in.py                    # 6 in stand requirement, hub, tip gap, motor check
+python3 testplan_6in.py 1.225           # 25 pairs at sea level, writes a CSV
+python3 duct_variants_6in.py            # duct variants against D0
 ```
 
 - Change score weights with `--w-thrust 0.5 --w-eff 0.3 --w-unloaded 0.2`. {{trade#files-and-re-running}}
@@ -63,6 +75,10 @@ Variants: best-case top rotor `THETA75 = 22.5`. Practical-pick bottom rotor `N_B
 | Motor requirement runs | Project doc `claude/code/motor_req.py` | Imports `coax_duct_model.py`; hover / control / unloaded points, torque-split sweep, hub-size sweep |
 | Validation suite | Project doc `claude/code/validation.py` | `python3 coax_duct_model.py --validate` |
 | Lane-course energy check | Project doc `claude/code/lane_energy.py` | Dec 2. `python3 lane_energy.py`. Quasi-steady speed-profile estimate of lane and corridor energy for both legs, sensitivity cases, turn thrust check |
+| Sub-scale test stand sizing | Project docs `claude/code/subscale.py`, `claude/code/motor_compare.py` and `claude/code/stand_6in.py` | Dec 2. All import `coax_duct_model.py` unchanged. `python3 subscale.py --rank` (scaled operating points, Reynolds numbers, ranking check); `python3 motor_compare.py <scale>` (requirement vs published motor data, revision 1); `python3 stand_6in.py` (6 in stand: requirement, hub size, tip-gap sensitivity, motor check, revision 2); `python3 testplan_6in.py [rho]` (5 designs × 5 = 25 pairs, writes a CSV). Section 13 |
+| 6 in stand rotors (CAD), v4 uniform hub (current) | FreeCAD macro `DLC_6in_Rotors_v4.FCMacro` in the user's FreeCAD macro folder; copy in project doc `claude/code/DLC_6in_Rotors.FCMacro` (now v4). Outputs on the user's laptop in `DLC_6in_stand\rotors_v4\`: `DLC_6in_Rotors_v4.FCStd` (all 10 parts), per part `<name>.step` (as installed) and `<name>_print.stl` (print orientation), `build_report.txt` | Dec 6. All 10 parts single valid solids, one hub for all designs. *Superseded:* Dec 2 build with per-design hubs, still on the user's laptop in `DLC_6in_rotors\` (macro `DLC_6in_Rotors.FCMacro` in the macro folder); do not print those. Section 13 |
+| 6 in stand nacelle and duct variants (CAD) | FreeCAD macro `DLC_6in_Nacelle.FCMacro` in the user's macro folder; copy in project doc `claude/code/DLC_6in_Nacelle.FCMacro`. Outputs on the user's laptop in `DLC_6in_stand\nacelle\`: `DLC_6in_Nacelle.FCStd` (10 print parts laid out, plus a D0 reference assembly with motor and rotor envelopes), per part `<name>.step` (as installed, z = 0 at the motor mid-plane) and `<name>_print.stl` (print orientation), `build_report.txt` | Dec 6. All 10 parts single valid solids, all fit the P1S; zero interference with the motors, rotor hubs and rotor discs. Model runs for the duct variants: project doc `claude/code/duct_variants_6in.py`. Section 13 |
+| 6 in stand CFD (OpenFOAM via CfdOF) | Scripts on the user's laptop in `DLC_6in_stand\cfd\scripts\` (run from the FreeCAD Python console); cases in `DLC_6in_stand\cfd\cases\` (D0), `cases_G2\`, `cases_L1\`; forces in each case's `postProcessing\forces_*\0\forces.dat` | Dec 6–7. FreeCAD 1.1.4 + CfdOF, OpenFOAM 12 (blueCFD-Core 2024-1), MS-MPI. Section 13, CFD |
 | Reference website (findings by topic) | https://jasonbentley93.github.io/darpa-lift-2028-findings/ | Public, GitHub Pages, live since Nov 27. Home-page baseline, topic pages, assumptions panel, document conflicts (Open Items), decision history with superseded values, changelog. A commit appears on the site within minutes, no rebuild |
 | Website repo | GitHub `JasonBentley93/darpa-lift-2028-findings` (public), https://github.com/JasonBentley93/darpa-lift-2028-findings | Findings in `content/*.md`, home-page numbers in `data/baseline.json`, public copies of the project docs and code in `sources/`. How to add a finding and the commit convention (`finding:` / `decision:` / `supersede:`): `UPDATING.md`. Edits to project docs do not reach the site until committed there. The public copies leave out the Pod Explorer link, local file paths and personal handles |
 | Pod Explorer web app | claude.ai artifact (private link) | 3D pod, sliders, live outputs, sweeps, rank, export. Republished Nov 19 to match the user guide |

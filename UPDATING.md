@@ -15,6 +15,7 @@ This repository is public. Before committing, leave out private links, local fil
 | Rotor pair, hub, duct, blade, loads | `content/pod-baseline.md` |
 | Rotor trade results | `content/rotor-trade.md` |
 | Motor, ESC, torque | `content/motor.md` |
+| Sub-scale test stand, stand rotors, nacelle, CFD | `content/test-stand.md` |
 | Audit or verification results | `content/audit.md` |
 | Models and scripts | `content/code.md` |
 | An open decision or task | `content/open-items.md` |
@@ -50,7 +51,8 @@ Measured hover torque at 70 lbf: 9.8 N·m at 4,600 rpm. {{log#10}}
 | `rules` | DARPA rules |
 | `brief` | Mission and course brief |
 | `model`, `validation`, `motorreq`, `lane`, `macro` | Code files |
-| `csv`, `vcsv` | Data files |
+| `subscale`, `motorcmp`, `stand`, `testplan`, `ductvar`, `rotormacro`, `nacellemacro` | Test-stand code and macros |
+| `csv`, `vcsv`, `tpcsv` | Data files |
 
 - `section` is the heading in lower case with every run of other characters turned into `-`. The start of it is enough: `{{log#10}}` finds "10. Motor selection". Tap the `#` next to a heading in a source document on the site and its name appears in the address bar.
 - To add words to a tag's label, use `=`: `{{vf#diameter-sweep-mass-budget=mass budget}}`.

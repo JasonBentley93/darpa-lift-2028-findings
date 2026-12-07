@@ -15,12 +15,23 @@
 | 2026-12-02 | Project description updated: unloaded leg 2 nm (about 12,150 ft), about 12 unloaded legs | {{brief#mission-requirements}} |
 | 2026-12-02 | Reference website and repo recorded in the design log; open item 7 marked done | {{log#1}} {{log#9}} |
 | 2026-12-02 | Website verification: code, blade study, motor data and DARPA figures reproduced; lane-course energy re-run (unloaded and loaded corrected); no baseline choice changes | {{log#12}} {{audit#re-check}} |
+| 2026-12-02 | Sub-scale test stand, revision 1: 0.561 scale (11.5 in duct), T-Motor AT4130 KV300 at 12S | {{log#13}} |
+| 2026-12-02 | Stand limited to a 6 in duct (revision 2): scale 0.293, Hobbywing XRotor 2807 1300KV at 6S, hub 0.26 R on the stand only | {{log#13}} |
+| 2026-12-02 | Stand is static, one nacelle on a load-cell assembly; load cells built from COTS parts (about $130–150) | {{log#13}} |
+| 2026-12-02 | Test matrix: 5 rotor designs (A–E), 25 top/bottom pairs; 10 rotors built in FreeCAD for printing in PETG HF on the P1S | {{log#13}} |
+| 2026-12-06 | One uniform hub (v4) for all 10 stand rotors | {{log#13}} |
+| 2026-12-06 | Nacelle built in FreeCAD: split core with both motors, 3 lips, 3 diffusers, 2% R tip-gap core; 6 ducts × 25 pairs = 150 configurations | {{log#13}} |
+| 2026-12-07 | CFD (OpenFOAM, MRF) of the nacelle: D0 and G2 done, L1 running; total thrust within about 4% of BEMT, rotor split differs | {{log#13}} |
 | 2026-12-07 | Flight blades: best printable material, resin excluded for now → PPA-CF printed on the P1S with a metal root insert and bonded carbon-rod spar, pending fatigue coupon tests and proof spins | {{log#7}} |
 
 ## Superseded values
 
 | Superseded | Date | Superseded value | Current value | Reason | Source |
 |---|---|---|---|---|---|
+| {{superseded}} | 2026-12-06 | Stand rotor spacing about 0.28–0.30 D | 48.6 mm = 0.32 D | Nacelle CAD: rotor hubs fit over the motor bells | {{log#13}} |
+| {{superseded}} | 2026-12-06 | Stand rotors with per-design hubs (Dec 2 build) | One v4 hub for all designs | Rotor plane must sit at the same height for every pair | {{log#13}} |
+| {{superseded}} | 2026-12-02 | Stand load cells: Tyto Robotics Series 1585 (about $1,075) | COTS load-cell assembly, about $130–150 | Cost | {{log#13}} |
+| {{superseded}} | 2026-12-02 | Stand scale 0.561 (11.5 in duct), AT4130 KV300 at 12S | 6 in duct (0.293), XRotor 2807 1300KV at 6S | Duct limited to 6 in | {{log#13}} |
 | {{superseded}} | 2026-12-07 | Flight blades: moulded carbon/epoxy in resin-printed moulds; "neither resin nor FDM printing is suitable for flight blades" | PPA-CF printed on the P1S, metal root insert and carbon-rod spar, pending fatigue tests (moulded carbon/epoxy is the fallback) | Requirement changed to the best printable material; PPA-CF untwist 0.21° / 0.19° and root stress 8–11% of strength at 10 kW | {{log#7}} |
 | {{superseded}} | 2026-12-02 | Lane course, unloaded leg: about 1.5 kWh | about 0.2 kWh | The loaded leg's 26 kW average was applied to the 55 lb aircraft, which needs about 2.5 kW | {{log#12}} {{lane}} |
 | {{superseded}} | 2026-12-02 | Lane course, loaded leg: about 6 kWh at a 26 kW average | about 8 kWh (7–10 kWh) at about 32 kW | 26 kW came from the 2,025 ft-leg estimate; speed-profile check on 1,013 ft legs | {{log#12}} {{lane}} |

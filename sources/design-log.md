@@ -1,8 +1,8 @@
 # Pod Propulsion Design Log: ducted coaxial fan, rotor, blade, motor and structure decisions
 
-> Public copy of the project document `claude/Pod Propulsion Design Log.md`, updated Dec 2, 2026; section 7 (flight-blade material) and open item 3 updated Dec 7, 2026. Sections on the sub-scale stand are not yet in this copy. Private links, local file paths and personal handles are removed.
+> Public copy of the project document `claude/Pod Propulsion Design Log.md`, updated Dec 7, 2026. Private links, local file paths and personal handles are removed.
 
-Last updated Dec 2, 2026 (website verification, section 12: lane-course energy re-run, open item 8; reference website and repo added to section 1; project description now gives 2 nm unloaded, open item 7). Previous update Nov 27, 2026 (verification audit corrections, section 11). This summarizes the propulsion-pod work done so far so that new chats in this project can carry on from it. Detailed method, validation and the 108-case results are in **"Dual-Rotor Ducted Fan Trade Study (108 cases)"**; baseline sizing assumptions are in **"DARPA Lift 2028 Tilt-Duct Study Verified Findings"**; the motor work is in **"Pod Motor Selection Study"**; the Nov 27 re-check is in **"Trade Study Verification Audit (Nov 27 2026)"**.
+Last updated Dec 7, 2026 (CFD of the 6 in nacelle: D0 and G2 done, L1 running, section 13; earlier the same day: flight-blade material changed to printed PPA-CF on the P1S with a metal root insert and carbon-rod spar, pending fatigue coupon tests and proof spins; moulded carbon/epoxy kept as the superseded fallback; section 7, open item 3). Earlier, Dec 6: 6 in stand nacelle designed and built in FreeCAD: split core with both motors, three lips, three diffusers and a 2% R tip-gap core, giving 6 duct configurations × 25 rotor pairs = 150 test configurations; all rotors given one uniform hub (v4); section 13, open item 11). Earlier, Dec 2: load-cell assembly for the 6 in stand built from COTS parts instead of the Tyto Series 1585, section 13 test setup; open item 11). Earlier the same day: 6 in stand rotors A–E built in FreeCAD for the XRotor 2807 and FDM printing on the user's Bambu Lab P1S + AMS, section 13; open item 11). Earlier the same day: sub-scale stand revision 2: 6 in duct, Hobbywing XRotor 2807 1300KV, hub 0.26 R on the stand, section 13. Earlier Dec 2 updates: sub-scale stand revision 1 (0.561 scale, superseded); website verification, section 12: lane-course energy re-run, open item 8; reference website and repo added to section 1; project description now gives 2 nm unloaded, open item 7. Previous update Nov 27, 2026 (verification audit corrections, section 11). This summarizes the propulsion-pod work done so far so that new chats in this project can carry on from it. Detailed method, validation and the 108-case results are in **"Dual-Rotor Ducted Fan Trade Study (108 cases)"**; baseline sizing assumptions are in **"DARPA Lift 2028 Tilt-Duct Study Verified Findings"**; the motor work is in **"Pod Motor Selection Study"**; the Nov 27 re-check is in **"Trade Study Verification Audit (Nov 27 2026)"**.
 
 ## 1. Where things live
 
@@ -15,6 +15,10 @@ Last updated Dec 2, 2026 (website verification, section 12: lane-course energy r
 | Motor requirement runs | Project doc `claude/code/motor_req.py` | Imports `coax_duct_model.py`; hover / control / unloaded points, torque-split sweep, hub-size sweep |
 | Validation suite | Project doc `claude/code/validation.py` | `python3 coax_duct_model.py --validate` |
 | Lane-course energy check | Project doc `claude/code/lane_energy.py` | Dec 2. `python3 lane_energy.py`. Quasi-steady speed-profile estimate of lane and corridor energy for both legs, sensitivity cases, turn thrust check |
+| Sub-scale test stand sizing | Project docs `claude/code/subscale.py`, `claude/code/motor_compare.py` and `claude/code/stand_6in.py` | Dec 2. All import `coax_duct_model.py` unchanged. `python3 subscale.py --rank` (scaled operating points, Reynolds numbers, ranking check); `python3 motor_compare.py <scale>` (requirement vs published motor data, revision 1); `python3 stand_6in.py` (6 in stand: requirement, hub size, tip-gap sensitivity, motor check, revision 2); `python3 testplan_6in.py [rho]` (5 designs × 5 = 25 pairs, writes a CSV). Section 13 |
+| 6 in stand rotors (CAD), v4 uniform hub (current) | FreeCAD macro `DLC_6in_Rotors_v4.FCMacro` in the user's FreeCAD macro folder; copy in project doc `claude/code/DLC_6in_Rotors.FCMacro` (now v4). Outputs on the user's laptop in `DLC_6in_stand\rotors_v4\`: `DLC_6in_Rotors_v4.FCStd` (all 10 parts), per part `<name>.step` (as installed) and `<name>_print.stl` (print orientation), `build_report.txt` | Dec 6. All 10 parts single valid solids, one hub for all designs. *Superseded:* Dec 2 build with per-design hubs, still on the user's laptop in `DLC_6in_rotors\` (macro `DLC_6in_Rotors.FCMacro` in the macro folder); do not print those. Section 13 |
+| 6 in stand nacelle and duct variants (CAD) | FreeCAD macro `DLC_6in_Nacelle.FCMacro` in the user's macro folder; copy in project doc `claude/code/DLC_6in_Nacelle.FCMacro`. Outputs on the user's laptop in `DLC_6in_stand\nacelle\`: `DLC_6in_Nacelle.FCStd` (10 print parts laid out, plus a D0 reference assembly with motor and rotor envelopes), per part `<name>.step` (as installed, z = 0 at the motor mid-plane) and `<name>_print.stl` (print orientation), `build_report.txt` | Dec 6. All 10 parts single valid solids, all fit the P1S; zero interference with the motors, rotor hubs and rotor discs. Model runs for the duct variants: project doc `claude/code/duct_variants_6in.py`. Section 13 |
+| 6 in stand CFD (OpenFOAM via CfdOF) | Scripts on the user's laptop in `DLC_6in_stand\cfd\scripts\` (run from the FreeCAD Python console); cases in `DLC_6in_stand\cfd\cases\` (D0), `cases_G2\`, `cases_L1\`; forces in each case's `postProcessing\forces_*\0\forces.dat` | Dec 6–7. FreeCAD 1.1.4 + CfdOF, OpenFOAM 12 (blueCFD-Core 2024-1), MS-MPI. Section 13, CFD |
 | Reference website (findings by topic) | https://jasonbentley93.github.io/darpa-lift-2028-findings/ | Public, GitHub Pages, live since Nov 27. Home-page baseline, topic pages, assumptions panel, document conflicts (Open Items), decision history with superseded values, changelog. A commit appears on the site within minutes, no rebuild |
 | Website repo | GitHub `JasonBentley93/darpa-lift-2028-findings` (public), https://github.com/JasonBentley93/darpa-lift-2028-findings | Findings in `content/*.md`, home-page numbers in `data/baseline.json`, public copies of the project docs and code in `sources/`. How to add a finding and the commit convention (`finding:` / `decision:` / `supersede:`): `UPDATING.md`. Edits to project docs do not reach the site until committed there. The public copies leave out the Pod Explorer link, local file paths and personal handles |
 | Pod Explorer web app | claude.ai artifact (private link) | 3D pod, sliders, live outputs, sweeps, rank, export. Republished Nov 19 to match the user guide |
@@ -34,6 +38,8 @@ PDFs and the exe cannot be stored as project docs; upload them to the project on
 - Generic cambered airfoil (NACA 4412 / Clark-Y class); helical twist (constant geometric pitch).
 - **Motor (proposed Nov 24, revision 2, pending bench gate, section 10):** Hobbywing C8030-160KV (Φ89.1 × 69.5 mm, 1,115 g, stock, 12S) on both rotors. Off-the-shelf only; no custom windings.
   - *Superseded:* T-Motor U13 II with a custom ≈ KV95 winding at 24S (custom windings ruled out).
+- **Sub-scale test stand (Dec 2, section 13, revision 2):** 6 in duct (scale 0.293), Hobbywing XRotor 2807 1300KV on both rotors at 6S, hub 0.26 R on the stand only.
+  - *Superseded Dec 2 (user limit: duct no more than 6 in):* 0.561 scale (11.5 in duct), T-Motor AT4130 Long Shaft KV300 at 12S.
 
 ## 3. Key findings from the trade study
 
@@ -133,12 +139,12 @@ Conclusions:
   - Root pull-out with PPA-CF: about 2,190 N (490 lbf) per top blade and 950 N per bottom blade at 10 kW (pull-out stress 4.9 / 4.8 MPa). The 520 lbf design value for the root retention (open item 3) still covers it.
   - Why the insert, spar and tests are conditions, not options: the strength ratios use the along-filament strength; interlayer strength and the fatigue life of printed PPA-CF at about 300,000 cycles per hour (section 5) are not known. The root, where pull-out and flap bending peak, carries load through a metal insert (bonded and mechanically keyed into the blade) rather than through printed threads or bolt holes; a bonded carbon rod runs from the insert toward the tip as a spar. Before flight: fatigue coupons of the printed material and of the root joint, then proof-spin every blade set at 7,200–9,000 rpm (1.5–1.8× the 10 kW speed; section 5) and inspect.
   - Printing on the P1S: hardened steel nozzle and hotend required (carbon-filled); the filament does not go through the AMS (external spool); no 0.2 mm nozzle (use 0.4 mm hardened), so trailing edges print about 0.35–0.4 mm wide; print flat with filaments root to tip.
-  - Not yet done: FEA of the actual printed blade with insert and spar; the blade-to-hub joint design (open item 3).
+  - Not yet done: FEA of the actual printed blade with insert and spar; the blade-to-hub joint design (open item 3); any change to the 6 in stand rotors (still PETG HF, section 13).
 - *Superseded Dec 7:* **Flight blades: moulded carbon/epoxy**, using resin-printed moulds. Remains the fallback if the PPA-CF blades fail the fatigue tests.
-- *Dec 2:* the user prints on a **Bambu Lab P1S with a 4-slot AMS** (FDM, 256 mm cube, 300 °C hotend, 100 °C bed, enclosed; stock 0.4 mm stainless nozzle, 0.2 mm optional; carbon/glass-filled filaments need the hardened hotend and extruder gear and cannot use the 0.2 mm nozzle; TPU does not feed through the AMS). Every part designed for the project must print on it.
+- *Dec 2:* the user prints on a **Bambu Lab P1S with a 4-slot AMS** (FDM, 256 mm cube, 300 °C hotend, 100 °C bed, enclosed; stock 0.4 mm stainless nozzle, 0.2 mm optional; carbon/glass-filled filaments need the hardened hotend and extruder gear and cannot use the 0.2 mm nozzle; TPU does not feed through the AMS). Every part designed for the project must print on it (section 13: 6 in stand rotors).
 - Spin-test safety: shielded, nobody in the rotor plane, proof-test every blade set at 1.2–1.5× the highest RPM it will see, check duct clearance after each run (1.9 mm tip gap).
 - A 3-inch toothpick prop at 40,000 RPM sees about the same pull-out stress (15 MPa) as this rotor at 4,900 RPM, but small printed props do not test bending, fatigue or the size effect of flaws at this scale. (*Nov 27:* 15 MPa holds for carbon-filled nylon, ~1,200 kg/m³; carbon/epoxy at 1,550 kg/m³ gives about 20 MPa.)
-- *Dec 2:* sub-scale blades run at full-size tip speed see the same pull-out and bending stresses as full-size blades (all stresses are unchanged under Mach scaling). Printed rectangular blades are not safe at full tip speed on the stand.
+- *Dec 2 (section 13):* sub-scale blades run at full-size tip speed see the same pull-out and bending stresses as full-size blades (all stresses are unchanged under Mach scaling). Printed rectangular blades are not safe at full tip speed on the stand.
 
 ## 8. FreeCAD model (built Nov 24)
 
@@ -149,13 +155,15 @@ Conclusions:
   - Best-case top rotor: `THETA75 = 22.5`.
   - Practical-pick bottom rotor: `N_BLADES = 8`, `ROOT_CHORD = 40.0`, `TIP_CHORD = 24.0`, `THETA75 = 22.5`, `ROTATION = "CW"`.
   - Best-case bottom rotor: same but `THETA75 = 25.5`.
+  - *Dec 2:* the 6 in stand rotors are built by their own macro `DLC_6in_Rotors.FCMacro` (section 13), not by this one.
+  - *Dec 2, revision 2:* for the 6 in stand (section 13), scale R and chords by 0.2927 (R 75.6 mm; tapered top chord 17.6 → 10.5 mm, bottom 11.7 → 7.0 mm) and use a hub radius of 19.7 mm (0.26 R); angles and t/c are unchanged. The macro has no single scale parameter yet. *Superseded:* 0.561 scale (R 145.0 mm, hub radius 29.0 mm).
 
 ## 9. Open items and next steps
 
 1. Choose best case vs practical pick (motor matching vs 0.6% thrust and lower top-rotor stress). *Nov 24: motor no longer forces this; recommendation is the practical pick.*
 2. ~~Motor and ESC selection: torque ≈ 9.2–10.0 N·m per rotor at 10 kW, ~4,300–5,500 RPM; motor mass scales with torque (verified-findings doc).~~ *Motor proposed Nov 24 (section 10, revision 2: C8030-160KV, 12S), pending the bench gate. ESC still open:* 12S (14S-rated part), ≈ 150 A DC for minutes, ≈ 170–200 A DC for seconds, rpm and current limiting, CAN telemetry. *Nov 27:* size the ESC on phase current too (about 174–190 A at hover torque, section 10). Hobbywing recommends its XRotor Pro H200A 14S. The ESC and wiring mass budget needs redoing at 12S currents. *Superseded:* 24S ESC at ≈ 70 A continuous.
 3. Hub and blade-root retention design for ~450 lbf per top blade (more with overspeed), plus FEA of the actual layup. *Dec 2:* about 520 lbf per top blade with the recommended tapered blade (section 12). *Dec 7:* the flight blades are now printed PPA-CF (section 7): about 490 lbf (2,190 N) pull-out per top blade at 10 kW, inside 520 lbf. The root carries it through a metal insert bonded and keyed into the printed blade, plus a bonded carbon-rod spar; the insert-to-hub retention, its FEA and fatigue coupons of the printed material and root joint are open.
-4. Bench tests in the trade study doc, especially a single 20.5 in ducted rotor to anchor absolute FM and duct thrust share. This test is now also the motor decision gate (section 10).
+4. Bench tests in the trade study doc, especially a single 20.5 in ducted rotor to anchor absolute FM and duct thrust share. This test is now also the motor decision gate (section 10). *Dec 2:* the sub-scale stand (section 13) is for ratio comparisons of blades and ducts; it does not replace this full-size anchor test.
 5. Not modelled yet: forward flight, transition, edgewise flow in turns, crosswind, ground effect, rotor spacing, unsteady blade passage. The course geometry is still an assumption; DARPA calls the 2028 course "a new course design", so reuse of the 2026 lane is less certain.
 6. *New Nov 24:* the control-margin requirement (1.3× thrust assumed) needs a gust and attitude simulation.
 7. ~~*New Nov 24:* unloaded-leg distance conflict: the project description says 10 nm unloaded; the verified-findings rules table reads 2028 as 8 nm loaded + 2 nm unloaded.~~ *Resolved Nov 27:* DARPA's 2028 preview gives 10 nm in total, **8 nm loaded + 2 nm unloaded**. The verified-findings doc is right; the project description (10 nm unloaded, about 61 unloaded legs) needs editing on claude.ai. With 2 nm unloaded and the assumed 1,000 ft corridor that is about 12 unloaded legs. *Done Dec 2:* the project description and instructions now give 2 nm unloaded (about 12,150 ft = 2 × 6,076 ft) and about 12 unloaded legs (12,152 ft ÷ 1,000 ft); the reference website records the conflict as resolved.
@@ -163,6 +171,7 @@ Conclusions:
    - *Superseded Dec 2:* "about 9 kWh with reserve, about 43 kg of battery", which carried 1.5 kWh for the unloaded leg.
 9. *New Dec 2:* **turn thrust on the lane course.** A 25 mph turn of 15 m radius needs about 1.21× hover thrust; the proposed motor gives 1.06–1.16× at FM 0.80 (section 10). Either slower turns (about 16–21 mph) or more thrust headroom. Feeds the control-margin requirement (item 6).
 10. *New Dec 2:* DARPA's 2026 competitor guide has a 2.5 lb government tracker that counts as payload and stays on for the unloaded leg. If 2028 keeps it, unloaded gross is 57.5 lb, not 55 lb (14.4 lbf per pod, +4.5% thrust, about +7% hover power). Not yet in the pod numbers; check the 2028 rules.
+11. *New Dec 2:* **sub-scale stand build (section 13, revision 2: 6 in).** ~~Model the 10 test rotors~~ *done Dec 2 (CAD and print files, section 13); Dec 6: rebuilt with one uniform hub (v4), print the v4 files, not the Dec 2 ones*; ~~design the nacelle~~ *done Dec 6: split core holding both motors, 3 lips, 3 diffusers, 2% R tip-gap core, 6 duct configurations × 25 pairs = 150 (section 13); next: measure a real 2807 (height, base, lead exit, screw depth), print the 10 nacelle parts in PETG, fit heat-set inserts, measure each core's bore at both rotor planes, design the stand bracket that bolts to the joint flange*; print them on the P1S (0.2 mm nozzle, PETG HF + Support for PLA/PETG interface), ream the bores, check the pocket on the motor bell, measure tip diameters and balance, proof-test; buy 4–6 × Hobbywing XRotor 2807 1300KV and 2 VESC-type FOC controllers (6S); make the rotor-plane duct ring machined or turned so the 0.57 mm tip gap holds to about ±0.05 mm, and measure it on every build; ~~choose the load-cell assembly~~ *Dec 2: built from COTS parts (10 kg thrust bar cell, 2 × 780 g torque cells, 3 × HX711, about $130–150; section 13 test setup); design the stand frame and nacelle adapter, then calibrate. Superseded: Tyto Series 1585 (cost)* and a single-motor torque bench to calibrate each motor's torque per amp; optionally a second build with the duct on its own load path; choose a blade material safe at full tip speed (about 15,000–19,000 rpm) or run at reduced tip speed; add boundary-layer trips. *Superseded:* 4 × AT4130 KV300 and 12S controllers for the 0.561-scale stand.
 
 ## 10. Motor selection (Nov 24, 2026; corrected Nov 27)
 
@@ -312,3 +321,250 @@ Calculation (`claude/code/lane_energy.py`; quasi-steady point mass; 280 lb loade
 - **Root retention with the tapered blade.** The recommended taper 0.6, 16% → 9% blade has lower stress but a higher root pull-out force than the rectangular blade: 2,305 N (518 lbf) per top blade at 10 kW against 2,030 N (456 lbf). Use about 520 lbf, not 450 lbf, for the retention design in open item 3.
 
 **Not re-checked:** T-Motor published data, the Cameron / Li / Eng / NASA source figures, the transition schedule, the climb and landing columns of the diameter sweep, and duct, ESC and wiring masses.
+
+## 13. Sub-scale test stand: scale and motor (Dec 2, 2026)
+
+Purpose: a cheaper dual-rotor ducted stand for **ratio comparisons** of blade geometries and duct designs (A against B on the same stand). It does not give absolute full-size FM; open item 4's full-size 20.5 in test still anchors that.
+
+### Revision 2 (current): 6 in duct
+
+**Constraint from the user:** duct no more than 6 in diameter. Scale s = 6 / 20.5 = 0.2927, Mach scaling as in revision 1 (same tip speed and disk loading; thrust and power ∝ s², rpm ∝ 1/s, torque ∝ s³; blade stresses same as full size). R = 75.6 mm, tip gap 0.75% R = 0.57 mm. Runs: `claude/code/stand_6in.py` (and `subscale.py --rank`).
+
+**Per-rotor requirement** (practical pick, torque balanced, hub 0.26 R; FM 0.80 band: torque ×1.20–1.31, rpm ×1.00–1.095):
+
+| Point | Model | FM 0.80 sizing | Shaft power per rotor (model) | Re75 top / bottom |
+|---|---|---|---|---|
+| Loaded hover (70 lbf-equivalent, 26.7 N per pod) | 0.201 N·m @ 15,230 rpm | 0.242–0.265 N·m @ 15,230–16,680 rpm | 321 W (about 420 W at FM 0.80) | 83k / 55k |
+| 10 kW-equivalent (858 W per pod) | 0.245 N·m @ 16,780 rpm | — | 429 W | 92k / 61k |
+| 1.21× turn (open item 9; lane course assumed) | 0.244 N·m @ 16,720 rpm | 0.292–0.320 N·m @ up to 18,310 rpm | 427 W | — |
+| 1.3× control | 0.262 N·m @ 17,320 rpm | 0.314–0.344 N·m @ up to 18,960 rpm | 475 W | 95k / 63k |
+| Unloaded hover (13.75 lbf-equivalent) | 0.040 N·m @ 6,800 rpm | 0.048–0.052 N·m @ up to 7,450 rpm | 28 W | 37k / 24k |
+
+**Hub: 0.26 R (39.3 mm) on the stand, not the baseline 0.20 R (30.3 mm).** A 0.20 R hub takes a motor of at most about 26 mm (at the full-size 0.862 motor-to-hub ratio). The motors that size or a little larger (22xx/23xx FPV class) reach about 0.18–0.20 N·m at their rated peaks (Velox V2306 V3 1750KV: 34.9 A for 60 s; F60 Pro V 1750KV: 40.5 A for 10 s; torque per amp 0.92 × 9.549 / KV), short of the 0.24–0.27 N·m hover requirement. Model cost of 0.26 R: +1.1% hover power (638 vs 631 W per pod), the same for every geometry, so ratio comparisons are not affected; hub crowding of the 8-blade bottom rotor is eased.
+
+**Motor: Hobbywing XRotor 2807 1300KV, both rotors, 6S.**
+- Φ34 × 20.5 mm, 59 g, 12N14P, 53.8 mΩ, 4–6S, D5 + M5 shaft, Φ19 mm 4 × M3 mount. Maximum 56.7 A / 1,361 W at 6S (20,611 rpm on HQ7×4×3), with full-load runs limited to about 9–14 s; rated continuous output 190 W (Hobbywing datasheet, checked Dec 2). About $25 each.
+- Hobbywing gives no torque column. Estimated torque per amp 0.92 × 9.549 / 1300 = 0.0068 N·m/A (0.92 is the measured-to-theory ratio of both the C8030 and the AT4130), so maximum ≈ 0.38 N·m at 56.7 A.
+- Headroom: 1.45–1.59× at FM 0.80, 1.90× at model FM (flight motor: 1.06–1.16× / 1.39×). Hover needs about 36–39 A phase. Flight-motor cap to emulate in the controller: 11.0 × s³ = 0.276 N·m, about 41 A.
+- Speed: 28,900 rpm no-load at 22.2 V; Hobbywing's data reach 18,360 rpm at 80% throttle and 20,610 rpm at 100% on a 7 in prop, which covers the 18,960 rpm control point.
+- Analog of the C8030-160KV: same maker, outrunner, stock winding, 12N14P class; KV × V scaled (160 KV at 12S ↔ 547 KV at 12S ↔ about 1,090 KV at 6S; the 2812 1100KV is the exact match but slower at full load). Two 20.5 mm motors back to back plus a bulkhead put the rotors about 0.28–0.30 D apart (D = 151 mm), close to full size (0.28 D). *Superseded Dec 6 by the nacelle CAD:* the rotor hubs fit over the motor bells, so the rotor planes sit 48.6 mm apart = 0.32 D (section 13, nacelle). Motor-to-hub ratio 34 / 39.3 = 0.865 (full size 0.862).
+- **Weak point: heat.** Hover shaft power (about 420 W) is about 2.2× the 190 W continuous rating. Run test points of about 10–20 s with cool-downs and log motor temperature. The 15-minute thermal question stays with the full-size bench. If heat limits testing, the XRotor 2812 1100KV (same Φ34 frame, longer stator, 43.6 mΩ) is the next step; it was not checked against test data.
+- Rejected at 6 in: 22xx/23xx FPV motors (above), and anything larger than about Φ34 (needs a hub above about 0.26 R).
+
+**Controller:** VESC-based FOC controller as in revision 1 (Flipsky 75100 works at 6S; 150,000 ERPM limit = 21,400 rpm with 7 pole pairs, above the 18,960 rpm control point). About 570 W electrical per rotor in hover at an assumed 0.75 motor-plus-controller efficiency, about 1.2 kW per stand: a 24 V, 60 A supply or a 6S pack.
+
+**Test setup (user, Dec 2): one nacelle fixed to a strain-gauge (load-cell) assembly; static only, no hovering or translation.**
+- The aerodynamic operating points are unchanged (a static stand is the hover condition). "Loaded hover", "unloaded hover", "10 kW-equivalent", "1.21× turn" and "1.3× control" are thrust set points on the stand, not flight requirements. Control and turn headroom are no longer needed for the stand to work; they remain optional test points.
+- The motor choice and the 0.26 R hub stand: the hover-equivalent torque alone (0.24–0.27 N·m) rules out the 22xx/23xx class, and the 2807's margin (≈ 0.38 N·m) covers the FM uncertainty (bench gate) and lets the stand reach the 1.3× point. Mass no longer matters; diameter does. Run time per point is set by motor heat (10–20 s points).
+- Load ranges for the load-cell assembly (estimates): thrust 26.7 N (6.0 lbf) at the loaded-hover equivalent, 32.5 N at the 10 kW equivalent, up to 39–42 N at the motor's torque limit at FM 0.80 and about 51 N (11.4 lbf) at model FM (T ∝ Q at fixed pitch: 26.7 × 0.383 / Q_hover). Per-rotor torque up to about 0.38 N·m; net reaction torque about 0 when trimmed, but ±0.38 N·m if one motor runs alone (start-up, fault). Resolution: 1% of hover thrust is 0.27 N and 1% of rotor torque is about 2.5 mN·m.
+- Torque trim on the stand: the net yaw torque on the load cell is Q_top − Q_bottom, so trim the rpm ratio to zero net torque (the stand analogue of the full-size torque balance). Per-rotor torque then follows from shaft power: Q = P_shaft / (Ω_top + Ω_bottom), with P_shaft from controller current and a torque-per-amp calibration of each motor on a separate single-motor torque bench.
+- **Load-cell assembly (Dec 2, revision 2, current): built from individual COTS parts, about US$130–150** (the user ruled out about $1,000 for a turnkey stand).
+  - Thrust: 1 × SparkFun TAL220 straight-bar load cell, 10 kg (SEN-13329), mounted upright and cantilevered from the base so horizontal thrust bends it while the nacelle weight runs along its length. Repeatability 0.05% FS = 0.049 N (0.18% of the 26.7 N hover-equivalent; 0.9% of the 5.2 N unloaded-equivalent). Range 98 N against at most 51 N.
+  - Torque: 2 × Phidgets CZL611CD micro load cells, 780 g (repeatability ±0.39 g), placed above and below the thrust axis at ±50 mm with their sensing direction tangential, so the nacelle weight does not load their sensing axis. One rotor alone (0.38 N·m) gives 3.8 N (387 g) per cell; net-torque repeatability about √2 × 3.8 mN × 0.05 m ≈ 0.27 mN·m.
+  - Electronics: 3 × HX711 amplifier boards (SparkFun SEN-13879 or Adafruit 5974; 24-bit, 10 or 80 samples/s; use 10 for mean loads), one Arduino-class board streaming to a laptop; motor current, voltage, power and rpm from the VESC logs (no stand power channel needed).
+  - Frame: 2020 aluminium extrusion base and P1S-printed PETG plates and nacelle adapter (100% infill); load cells clamped only at their ends with spacers; mechanical over-travel stops to protect the cells.
+  - Calibration: hang known weights over a pulley for thrust and from a lever arm for torque; fit a 2 × 3 matrix (thrust, torque from the three cells) to remove cross-talk; tare every session.
+  - Dynamics: with a 0.6 kg nacelle and adapter, the thrust-axis mode is roughly 120–145 Hz (bar-cell deflection assumed 0.2–0.3 mm at 10 kg). Loaded-hover points (1/rev 254–278 Hz) sit well above it; unloaded-equivalent points (1/rev about 113 Hz) are near it. Tap-test, balance the rotors, and do not dwell near the mode.
+  - *Superseded Dec 2 (cost):* revision 1 below, Tyto Series 1585.
+- *Revision 1 (superseded Dec 2, cost):* **Tyto Robotics Series 1585** (COTS, thrust ±5 kgf = ±49 N and torque ±2 N·m, each to 0.5% of reading ± 0.001 kgf / ± 0.001 N·m; 50 V, 55 A continuous / 60 A burst on one power channel; electrical RPM to 190k eRPM plus an optical probe to 30,000 rpm; load sampling 50–80 Hz; bundle listed at US$1,075 but shown sold out, so get a quote).
+  - Fit to our loads: hover-equivalent 26.7 N (±0.14 N, 0.5%), 10 kW-equivalent 32.5 N, motor limit at FM 0.80 39–42 N, all inside 49 N. Only the motor-limit point at model FM (about 51 N) exceeds it: set a 45 N (4.6 kgf) software cut-off. Net torque near zero is read to about ±1 mN·m, which is what the torque trim needs; one rotor alone (±0.38 N·m) is well inside 2 N·m.
+  - Electrical: route one motor's supply through the stand's power channel (about 26 A DC per motor in hover; both together would exceed 55 A at the higher points) and log both motors from the VESC controllers (current, power, rpm). Optical probe on one rotor as an rpm cross-check.
+  - Mounting: the stand takes motors on a plate (M2–M4 screws, up to 56 mm spacing), so the nacelle needs an adapter that holds it by the duct or centre body, keeps the inlet and exit clear, and puts its centre of gravity close to the load cells (nacelle roughly 0.4 kg; with the thrust axis horizontal its weight bends the load path). Tare every session.
+  - 50–80 Hz sampling gives mean loads only, as planned; 1/rev and blade-passing loads are not resolved.
+  - **Precision alternative: ATI Mini40, SI-20-1 calibration** (6-axis: Fz ±60 N at 1/100 N, Tz ±1 N·m at 1/8,000 N·m, Fx/Fy ±20 N, Tx/Ty ±1 N·m; 40 mm × 12.2 mm, 50 g; resonance 3,200 Hz Fx/Fy/Tz and 4,900 Hz Fz/Tx/Ty unloaded). About 10× finer resolution and side-load/imbalance data, but quote-only, needs a separate DAQ and has no power or rpm measurement. Keep the nacelle weight moment well under its 1 N·m Tx/Ty range.
+  - Rejected: Tyto Flight Stand 15 (±15 kgf; the Standard version's ±0.15 kgf = ±1.5 N is 5.5% of the hover-equivalent thrust; the Pro is 0.5% of reading but far over-ranged and costly) and Series 1780 (75 kgf). Their coaxial kits put each motor on its own stand, which does not fit back-to-back motors inside one duct.
+- Thrust split: one load path measures total thrust only. Measuring the duct's share (model: 48%) needs the duct and the centre body on separate load paths; worth a second build because it anchors the model's duct-thrust share.
+- Excitation: 1/rev 113 Hz (unloaded-equivalent, 6,800 rpm) to 316 Hz (1.3×, 18,960 rpm); hover-equivalent 1/rev 254–278 Hz, top-rotor blade passing (4/rev) about 1,000–1,110 Hz, bottom (8/rev) about 2,000–2,200 Hz. Find the mounted stand's natural frequencies by tap test, keep test points out of ±10% of them, and average over many revolutions (mean loads only).
+- Installation: aim the thrust axis horizontally (or keep the exit at least 5 D, 0.76 m, from the floor) with about 10 D (1.5 m) of clear path behind the exit and about 5 D around the inlet, so room recirculation and ground effect do not bias the results; keep the setup identical between geometries.
+
+**Test matrix (Dec 2): 5 rotor designs, 5 × 5 = 25 top/bottom pairs** (`claude/code/testplan_6in.py`; hub 0.26 R, tip gap 0.75% R, sea level; conventional designs run with the rectangular-equivalent chord of the tapered blade).
+
+Each design is built in both hands (CCW for top, CW for bottom): 10 rotors plus spares. Conventional blades use the recommended taper 0.6, 16% → 9% thickness, helical twist, NACA 4-digit 4% camber, same thrust-weighted solidity as the listed chord (root 1.385 c, tip 0.830 c). R = 75.6 mm, hub radius 19.7 mm.
+
+| Design | Blades | θ75 | Chord (rect.-equivalent) | Tapered root → tip | Tests |
+|---|---|---|---|---|---|
+| A | 4 | 25.5° | 0.168 R = 12.7 mm | 17.6 → 10.5 mm | Practical-pick top rotor (baseline) |
+| B | 8 | 22.5° | 0.112 R = 8.5 mm | 11.7 → 7.0 mm | Practical-pick bottom rotor (baseline) |
+| C | 6 | 24.0° | 0.140 R = 10.6 mm | 14.7 → 8.8 mm | Trade-study reference ("equal" split) |
+| D | 4 | 28.5° | 0.168 R = 12.7 mm | 17.6 → 10.5 mm | High pitch / lower tip speed (A + 3°); bottom-rotor stall |
+| E | 3 closed loops (6 segments) | 24.0° | 0.140 R = 10.6 mm, constant | — | Toroidal in a duct (model −1% to −15%) |
+
+Model results at the loaded-hover equivalent (26.7 N per nacelle) and the 10 kW equivalent (858 W), reference pair A/B:
+- All 25 pairs trim within the motor: top rpm 13,900–16,100 (≤ 17,600 with the FM 0.80 rpm factor, limit about 21,000), torque per rotor 0.200–0.220 N·m model and ≤ 0.289 N·m at FM 0.80 (limit ≈ 0.383 N·m).
+- Trimmed bottom/top rpm ratio k 0.81–1.09 (D on top 1.04–1.09; D on the bottom 0.81–0.85). This 30% spread is large and directly measurable (trim to zero net torque, read both rpm): the main model check the stand can deliver.
+- Thrust at equal power for conventional pairs within −1.1% to +1.1% of A/B; hover power −1.3% to +1.8%. These are below the model's resolution and, at 6 in, below what the stand can resolve with confidence (Reynolds number, ≈ 1% per 0.1 mm of tip gap). Do not rank conventional pairs on thrust alone.
+- D on the bottom stalls 22–25% of the bottom span in the model (D/D also 14% of the top span); A on the bottom 11–14%. Measured thrust and torque at these pairs show whether the low-Reynolds stall model holds.
+- Toroidal E: −0.6% to −2.6% nominal, band +0.5% to −6% when paired, −0.7% to −15.6% for E/E. Large enough to measure.
+- Duct share 0.48 for every pair (one load path cannot measure it; section 13 test setup).
+
+Per pair: trim to zero net torque at (1) the unloaded-hover equivalent (5.2 N), (2) the loaded-hover equivalent (26.7 N), (3) the 10 kW equivalent (858 W shaft); optional 1.21× and 1.3× bursts; on A/B, C/C and the D pairs also a k sweep (±10%) at the loaded-hover equivalent. Points of 10–20 s (motor heat). Repeat A/B after every 5 pairs (≈ 30 runs) and normalize each pair to the bracketing A/B runs. Set points by tip speed and thrust coefficient, so tests at altitude (5,000 ft: ρ ≈ 1.056 kg/m³) keep the same rpm, with thrust and Reynolds number about 14% lower.
+
+**Rotor CAD and printing (Dec 2; hubs superseded Dec 6 by v4 below).** All 10 rotors (A–E, CCW top and CW bottom) are modelled by `DLC_6in_Rotors.FCMacro` and were built and checked in FreeCAD 1.1.4 on the user's laptop: every part is one valid solid.
+
+| Part | Mass (PETG, solid) | Hub length | Motor pocket depth | Web on shaft | Nut counterbore |
+|---|---|---|---|---|---|
+| A top / bottom | 20.4 / 20.2 g | 16.6 mm | 9.0 mm | 7.6 mm | 0.6 mm |
+| B top / bottom | 17.4 / 17.5 g | 11.2 mm | 4.2 mm | 7.0 mm | — |
+| C top / bottom | 19.5 / 19.0 g | 13.9 mm | 6.9 mm | 7.0 mm | — |
+| D top / bottom | 20.9 / 21.3 g | 17.1 mm | 9.0 mm | 8.1 mm | 1.1 mm |
+| E top / bottom | 16.4 / 16.4 g | 10.4 mm | 3.4 mm | 7.0 mm | — |
+
+- Geometry: tip radius 75.63 mm (0.57 mm gap in the 6.00 in duct); blades lofted 1 mm past the tip and trimmed by the tip cylinder, so the tip face follows the duct wall; hub 0.26 R (39.3 mm). Toroid E: three teardrop loops, sections normal to the loop centre line, the cambered section morphing to its mirror and the pitch going θ → 0 → −θ over the outer 10% of the loop (apex at r = 70.3 mm), so both arms keep the leading edge forward and up.
+- XRotor 2807 interface: 5.20 mm bore (ream to a slip fit on the D5 shaft); Φ35.3 mm motor pocket over the Φ34 bell (about 0.5 mm radial clearance after FDM shrink), at most 9 mm deep; 7 mm of hub clamped on the shaft, leaving 8 mm of the 15 mm shaft for an M5 nyloc nut, with a Φ10.5 mm counterbore where the hub is thicker. The top rotor's pocket faces −Z (motor below), the bottom rotor's faces +Z (motor above); thrust is +Z for both. Check the rotating bell height against the 9 mm skirt and the bell-top shape on the actual motor.
+- FDM rules (P1S): blunt trailing edge 3.5% of chord (0.25 mm at the B tip to 0.61 mm at the A/D root) on the conventional blades; the toroid keeps a sharp (closed) trailing edge, which the slicer prints at its minimum line width. Thinnest section: B tip, 0.71 mm. Built for a **0.2 mm nozzle** (Bambu's optional stainless 0.2 mm hotend; PLA, PETG, ABS and ASA only). With the stock 0.4 mm nozzle the trailing edges print about 0.35–0.4 mm wide (Arachne), thicker than designed on B, C and E.
+- Materials and AMS slots: rotor in **PETG HF**, solid (100% infill); **Support for PLA/PETG** (or PLA Basic) as the support **interface only**, from a second AMS slot (Bambu's documented PETG HF pairing; PETG and PLA do not bond, so the blade undersides come off clean). Third slot optional: a second PETG colour to mark top and bottom sets. Do not mix structural materials within a rotor: the blade root carries the highest stress and dissimilar filaments bond poorly. If the motor bell runs above about 70 °C, reprint the hubs' worst cases in ASA. Carbon-filled filaments do not suit these blades (no 0.2 mm nozzle, hardened hotend needed); keep them for stiff stand parts later.
+- Print files: STLs come out in print orientation, flat hub face on the bed and the motor pocket facing up (no bridge over the pocket); blades need tree supports underneath with the interface material.
+- Blade stress in PETG at the 10 kW-equivalent point (tip speed about 133 m/s, same as full size): pull-out about 4.7 MPa (the 5.8 / 5.6 MPa carbon values × 1,270 / 1,550 density), aerodynamic bending 8.2 MPa top-position and 13 MPa bottom-position designs (section 6, tapered thick-root), about 18 MPa combined on the bottom blades, rising about 30% at the 1.3× point. That is a large fraction of typical printed PETG strength, and fatigue at 250–320 Hz is the real limit: shield the stand, proof-test every rotor at 1.2× its highest test rpm, inspect roots between sessions, and start at reduced rpm. Toroid E stresses have not been estimated.
+- After printing: ream the bore, check the pocket on the bell, measure the tip diameter (target 151.27 mm; record the actual tip gap, about 1% power per 0.1 mm), and balance statically (16–21 g rotors at up to about 19,000 rpm).
+
+**Rotor hub v4 (Dec 6, current): one hub for every design.** The Dec 2 hubs followed each blade root, so hub length (10.4–17.1 mm), pocket depth (3.4–9 mm) and nut counterbore varied by design, and each design would have put its rotor plane at a different height in the duct. v4 gives all ten rotors the envelope of the five roots (D deepest at −11.3 mm, E highest at +4.3 mm) plus 1 mm each end:
+- Hub z −12.30 to +5.30 mm about the rotor plane (17.6 mm long), Φ39.3 mm; motor pocket Φ35.3 × 9.0 mm; web on the shaft 8.6 mm; Φ10.5 nut counterbore 1.6 mm deep. Bore 5.20 mm (ream to fit).
+- The rotor planes now sit at the same place in the nacelle for every pair, so a duct or rotor swap changes only that factor.
+- Built Dec 6 (`DLC_6in_Rotors_v4.FCMacro`, FreeCAD 1.1.4 on the user's laptop): all 10 parts single valid solids. Mass (PETG, solid): A 21.7 g, B 21.1–21.2 g, C 21.9–22.4 g, D 21.6–22.0 g, E 20.3 g (about 1–4 g more than Dec 2 from the longer hubs). Toroid loop apex unchanged at r = 70.3 mm.
+- *Superseded:* the Dec 2 per-design hub table above (do not print the Dec 2 files).
+
+**Nacelle (Dec 6): two motors back to back in a split, modular duct** (`DLC_6in_Nacelle.FCMacro`; built and checked in FreeCAD 1.1.4 on the user's laptop). z = 0 is the joint between the two motor bases; thrust is +z.
+
+Axial stack (mm), from the joint outward on each side: 4.0 motor plate + 20.5 motor (base to bell top) + rotor hub seated on the bell (pocket floor 3.30 mm below the top rotor plane, 3.70 mm below the bottom one, because the hub is not symmetric about the rotor plane):
+- Top rotor plane z = 4.0 + 20.5 + 3.30 = **+27.80**; bottom rotor plane z = −(4.0 + 20.5 − 3.70) = **−20.80**. Spacing **48.6 mm = 0.32 D** (full size 0.28 D; spacing is not in the model, section 9 item 5).
+- Rotor hubs span z +15.5 to +33.1 and −15.5 to −33.1. The static centre-body shell (Φ39.3 / Φ36.0, 1 mm radial clearance to the Φ34 bell) stops at |z| = 15.0: 0.5 mm axial gap to each spinning hub.
+- Struts span |z| ≤ 11; the nearest blade-root point is at |z| = 16.5, so 5.5 mm clearance on both sides.
+- D0 reference assembly check in FreeCAD: interference volume 0.00 mm³ with both motor envelopes (Φ34 × 20.5), both rotor-hub envelopes and both rotor discs (r = 75.63 mm at the rotor planes). Overall height 158.4 mm, OD 195.1 mm with the D0 lip.
+
+Core (one per half, split at z = 0; printed joint face down):
+- Duct wall: bore Φ152.4 (tip gap 0.57 mm, 0.75% R), wall 4.0 mm (OD 160.4). Runs 15 mm past each rotor plane: top half 0 to +42.8, bottom half 0 to −35.8, then a 2 × 2 mm tongue (rabbet) that keeps the bore continuous into the lip or diffuser.
+- Motor plate Φ39.3 × 4.0 mm: 8 × Φ3.4 holes on Φ19 at 45° steps with 90° countersinks on the joint face (M3 countersunk screws go in from the joint side before the halves are joined), so the motor can be clocked in 45° steps to put its leads at the wire strut; Φ10 centre hole for the shaft end.
+- Three elliptical struts at 0°, 120°, 240°: 22 mm axial chord (11 mm per half) × 7 mm thick, r 18.5 to 79.7 mm, no camber (stators between counter-rotating rotors).
+- Wiring: each motor's three 18 AWG leads leave the motor base through a 16 mm wide × 12 mm tall window in the shell (top half at 0°, bottom half at 120°; covers ±26° of lead position) and run outward in a 3 × 8 mm channel in that strut, cut half into each joint face (3 × Φ2.2 mm silicone leads stacked), out through the duct wall and joint flange at r = 94 mm. In the half with the window, that strut is open at its root, so each centre-body half hangs on two full struts plus the joint.
+- Joint flange Φ188 × 6 mm per half: 6 × Φ4.4 bolt holes on r = 88 mm at 30° + 60° k (M4 through bolts; the same bolts hold the stand bracket), 3 × Φ3.05 × 5 mm dowel holes at 60°, 180°, 300°.
+- End flange Φ180 × 6 mm with a 45° chamfer underneath (no supports): 6 × Φ3.4 holes on r = 85 mm at 60° k, Φ6.5 × 12 mm screw-head seats from below (M3 × 12 socket heads driven from the core side with an L-key).
+- **G2 core (tip-gap variant):** same as baseline except the bore is Φ154.29 (gap 1.51 mm = 2% R) from the joint to 6 mm past each rotor plane, tapering back to Φ152.4 at the core ends over 9 mm (about 6°), so the lips and diffusers fit both cores. Changing to G2 means moving both motors to the second core.
+
+Lips (bolt on top of the top core; printed mating face down): semicircular nose of radius r on a 7 mm flange (Φ180, recess for the tongue, 6 × M3 heat-set inserts Φ4.0 × 6.5 mm). Wall thickness under the nose = 2r.
+
+| Lip | r / D | r (mm) | OD (mm) | Height (mm) | Mass, solid PETG |
+|---|---|---|---|---|---|
+| L1 | 0.03 | 4.57 | 180 | 11.6 | 82 g |
+| **D0 (baseline)** | 0.07 | 10.67 | 195.1 | 17.7 | 224 g |
+| L3 | 0.13 | 19.81 | 231.6 | 26.8 | 681 g |
+
+Diffusers (bolt under the bottom core; printed mating face down, flaring upward): 60 mm cone from the core end, 2.5 mm wall, same flange and inserts as the lips. Exit diameter = 152.4 × √σ; half-angle = atan((R_exit − 76.2) / 60).
+
+| Diffuser | σ (exit / duct area) | Exit Φ (mm) | Half-angle | Mass, solid PETG |
+|---|---|---|---|---|
+| X0 | 1.00 (straight extension) | 152.4 | 0° | 188 g |
+| **D0 (baseline)** | 1.10 | 159.8 | 3.5° | 185 g |
+| X2 | 1.25 | 170.4 | 8.5° | 182 g |
+
+Print parts: 4 core halves (Φ188 × 45 / 38 mm, 219–254 g solid each), 3 lips, 3 diffusers: 10 parts, all inside 256 mm (largest L3, Φ232 × 27 mm). PETG (Basic or HF), 0.4 mm nozzle, one material, no supports: every part prints with its mating face on the bed (countersinks, dowel holes, insert holes and wire channels open onto the bed; the end flange has a 45° chamfer). Slicer masses with sparse infill will be well below the solid figures. Printed bores will not hold the ±0.05 mm tip-gap tolerance asked for above: measure each core's bore at both rotor planes, record the actual gap for every run (about 1% power per 0.1 mm), and sand or replace a core that is out of round; comparisons within one core are unaffected.
+
+Hardware (per nacelle): 6 × M4 × 20 socket head + nuts and washers (longer where the stand bracket is clamped in), 3 × Φ3 × 10 mm steel dowels, 8 × M3 × 8 countersunk (ISO 10642; 4 per motor, about 4 mm into the motor: check the motor's maximum screw depth), 12 × M3 × 12 socket head, 36 × M3 heat-set inserts (6 per module × 6 modules), 2 × M5 nyloc nuts for the rotors.
+
+**Measure on a real XRotor 2807 before printing the cores:** motor height (20.5 mm assumed), height of the stationary base (the shell covers the motor up to 11 mm above the plate; the rotor skirt covers the top 9 mm of the bell), lead exit height and angle relative to the mount holes (window assumed at 0–12 mm above the plate), mount screw depth.
+
+**Duct variants (Dec 6): one change at a time from the practical baseline D0** (lip 0.07 D, σ 1.10, gap 0.75% R). Model: `claude/code/duct_variants_6in.py` (coax_duct_model.py unchanged; diffuser efficiency 0.85, friction K 0.02; rotor tip radius fixed at 75.63 mm because the rotors are shared). Changes relative to D0 for 6 pairs (A/B, C/C, D/B, A/D, B/A, E/E); hover power at the loaded-hover equivalent (26.7 N), thrust at the 10 kW equivalent (858 W):
+
+| Duct | What changes | Hover power vs D0 | Thrust at 858 W vs D0 | Duct share (A/B; D0 0.481) |
+|---|---|---|---|---|
+| L1 | lip 0.03 D | +5.6% to +6.6% | −3.6% to −4.0% | 0.451 |
+| L3 | lip 0.13 D | −3.3% to −3.5% | +2.3% to +2.7% | 0.500 |
+| X0 | no diffusion (σ 1.00) | −0.4% to +1.2% | −0.8% to +0.3% | 0.460 |
+| X2 | σ 1.25 | +0.1% to +1.5% | −1.0% to −0.1% | 0.506 |
+| G2 | tip gap 2% R | +6.5% to +7.0% | −4.1% to −4.4% | 0.481 |
+
+D0 hover power 631–664 W per nacelle (E/E highest). Notes:
+- Lip and tip-gap effects (3–7%) are well above the stand's resolution. The model's diffuser effects are within about ±1.5%, near the model's resolution and the stand's, and slightly against diffusion with fixed-pitch rotors: in the model a diffuser moves thrust from the rotors to the duct (share 0.46 → 0.51) rather than adding total thrust. They are tested anyway because the model's diffuser treatment is the crudest part of the duct model (constant 0.85 efficiency, no separation), so the bench is the real check; measuring the duct share itself needs the split load path (section 13 test setup).
+- σ 1.35 (11.6° half-angle) was run but not built: +1.1% to +3.0% hover power, with a risk of separation over 60 mm. Add it only if X2 shows a measurable trend.
+- All changes are within one duct module except G2 (second core; motors move).
+
+**Test count: 6 ducts × 25 rotor pairs = 150 configurations**, plus A/B repeats after every 5 pairs (about 30 more runs, 180 in all), 3 trim points each (unloaded-hover, loaded-hover and 10 kW equivalents, 10–20 s each). Suggested order: all 25 pairs on D0 first; then lip and diffuser swaps (6 screws each) with the rotor pair held, so each swap is a short series; G2 last, since it needs both motors moved. Normalize every run to the bracketing A/B runs on the same core.
+
+**What a 6 in stand costs in fidelity (all stated with the model's limits):**
+- **Reynolds number:** 83k / 55k in loaded hover (full size 285k / 187k). Model ranking check: Spearman 0.888 against full size (0.958 at 0.561 scale), largest change in thrust ratio to the practical pick 0.60 points. The model has no laminar separation bubble, so the real effect is larger, mainly on airfoil section and thickness comparisons; planform, pitch, blade-count and duct comparisons hold up better. Add boundary-layer trips near the leading edge and re-check any result that will drive a full-size decision at a larger scale or at full size.
+- **Tip gap:** 0.57 mm. In the model, 0.57 → 0.99 mm raises hover power by 4.1% (about 1% per 0.1 mm), more than the 1.4% thrust spread between the 27 conventional rotor pairs. Hold the gap to about ±0.05 mm (machined or turned rotor-plane ring) and measure it on every build.
+- **Blades:** tapered top chord 17.6 → 10.5 mm, bottom 11.7 → 7.0 mm (tip about 0.6 mm thick at 9%). At full tip speed (about 15,000–19,000 rpm) they see full-size stresses (tapered thick-root: 5.8 MPa pull-out, 13 MPa bending). Shield the stand, proof-test every set, or run at reduced tip speed (stress and Re both fall).
+- **Unloaded leg:** Re 37k / 24k, so unloaded-leg results from the stand are qualitative only. The motor has no problem at 0.05 N·m.
+- **Turns and transitions:** the 1.21× turn point (0.29–0.32 N·m) is inside the motor's maximum, in short bursts; it depends on the assumed lane course. A static stand does not test tilt, transition or edgewise flow.
+
+**CFD of the 6 in nacelle (Dec 6–7, 2026).** Purpose: an independent check of the BEMT model's duct thrust share, rotor thrust split and duct-variant deltas before printing. It is a model-to-model check at fixed rpm; it does not replace the bench, and absolute power for sizing stays on FM 0.80.
+
+- Tools: FreeCAD 1.1.4 + CfdOF driving OpenFOAM 12 (blueCFD-Core 2024-1, `foamRun -solver incompressibleFluid`), MS-MPI, 12 cores on the user's laptop.
+- Geometry: the nacelle macro's assembly (core, lip, σ 1.10 diffuser, three struts, static centre body Φ39.3 × 31 mm) with rotor A on top (CCW) and B on the bottom (CW), hubs filled; no fastener holes, wire channels or windows. Farfield cylinder r 0.6 m, z −1.0 to +0.6 m, total-pressure opening. Air ρ 1.225 kg/m³, sea level.
+- Rotors: steady multiple reference frame (MRF, frozen rotor), cylindrical zones r 75.9 mm around each rotor (z +15.3 to +34.5 and −34.5 to −15.3 mm), top 15,230 rpm and bottom 15,016.8 rpm (the model's torque-balanced loaded-hover-equivalent trim, k = 0.986), counter-rotating.
+- Turbulence k-ω SST (fully turbulent: the 55–83k Reynolds numbers mean real laminar regions and separation bubbles are not captured). Mesh: snappyHexMesh, 1.84 M cells (D0), 2.13 M (G2, wider tip refinement band), 1.83 M (L1); 0.31 mm cells on the blades and in the tip bands, so the 0.57 mm D0 tip gap is only about two cells across (G2's 1.51 mm about five). No mesh-independence study.
+- Convergence: forces averaged over the last 150 iterations of 1,200–1,300; drift between successive 100-iteration windows under 0.02%.
+
+| Duct | Source | Total thrust | Top rotor A | Bottom rotor B | Duct (incl. struts, lip, diffuser) | Duct share | Torque top / bottom | Shaft power | Power at D0 thrust vs D0 |
+|---|---|---|---|---|---|---|---|---|---|
+| D0 | CFD | 25.63 N | 7.66 N | 5.43 N | 12.56 N | 0.490 | 0.222 / 0.182 N·m | 640 W | — |
+| D0 | BEMT | 26.66 N | 6.88 N | 6.95 N | 12.83 N | 0.481 | 0.201 / 0.201 N·m | 638 W | — |
+| G2 (gap 2% R) | CFD | 25.09 N | 7.64 N | 6.00 N | 11.46 N | 0.457 | 0.218 / 0.191 N·m | 647 W | **+4.4%** |
+| G2 | BEMT | 26.20 N | — | — | — | 0.481 | — | 664 W | +6.8% |
+| L1 (lip 0.03 D) | CFD | running (Dec 7, finish about 08:30 MST) | | | | | | | |
+| L1 | BEMT | 26.14 N | — | — | — | 0.451 | — | 654 W | +5.6% |
+
+Centre body ≈ −0.01 N in both CFD cases. Equal-thrust power = P × (T_D0 / T)^1.5 at fixed rpm; for G2 CFD 647.4 × (25.632 / 25.094)^1.5 = 668 W. BEMT rows from `coax_duct_model.py` at the same fixed rpm.
+
+What it shows (D0 and G2; L1 to follow):
+- **Total thrust and power agree to about 4%:** CFD thrust 3.9% (D0) and 4.2% (G2) below BEMT at the same rpm, shaft power within 0.3% (D0) and 2.5% (G2). Both are inside what either method can claim at this Reynolds number; no change to the FM 0.80 sizing rule.
+- **Duct share agrees on D0** (0.490 against 0.481).
+- **The rotor split does not.** CFD gives the top rotor 11% more thrust than BEMT and the bottom rotor 22% less, and the top rotor 22% more torque than the bottom at the model's trim. On the stand, torque balance will need a higher bottom/top rpm ratio than the model's 0.986: roughly 1.05–1.10 (rough: torque ∝ rpm², interaction ignored). The stand's measured k is the direct check (section 13 test matrix).
+- **G2 costs less in CFD than in BEMT, for a different reason.** Both rank G2 worse than D0 (CFD +4.4%, BEMT +6.8% power at equal thrust; thrust −2.1% against −1.7% at fixed rpm). In BEMT the loss is in the rotors and the duct share stays at 0.481; in CFD the duct share falls to 0.457 (duct thrust −8.7%) while the bottom rotor gains 10%. In the BEMT model the duct share does not change with the tip gap. Because D0's gap is only about two cells across, CFD may understate D0's advantage; treat the G2 penalty as about 4–7%.
+- Not shown by steady MRF: blade-passing unsteadiness, tip-vortex/gap flow detail, transition.
+
+Next: L1 result and the three-way comparison; optional mesh refinement on D0's tip gap; cases for X0, X2 and L3 if wanted.
+
+### Revision 1 (superseded Dec 2: duct larger than the user's 6 in limit)
+
+Runs: `claude/code/subscale.py`, `claude/code/motor_compare.py` (both use `coax_duct_model.py` unchanged; full scale reproduces 86.87 lbf at 4,904 / 4,839 rpm).
+
+**Scaling rule: Mach scaling.** Every length × s (duct, R, chords, tip gap, hub; all fractions unchanged); same disk loading and tip speed as full size. Then thrust and power ∝ s², rpm ∝ 1/s, torque ∝ s³, tip Mach unchanged, chord Reynolds number ∝ s. Blade stresses (pull-out and bending) are the same as full size.
+
+**Scale: s = 0.561, an 11.5 in duct (R 145.0 mm, hub 58.0 mm).**
+- Chosen so that a Φ50 mm motor sits in the hub with the same diameter ratio as the C8030 in the full-size hub (50 / 58.0 = 0.862; full size 89.1 / 103.4 = 0.862), about 4 mm radial room.
+- Reynolds number at 0.75 R in loaded hover: 160k top / 105k bottom (full size 285k / 187k). Keeping the bottom rotor's chord Reynolds number at about 10⁵ or more is the reason not to go smaller. At s = 0.5 it is 94k; at 0.4, 75k.
+- Model ranking check (27 conventional cases, 10 kW-equivalent point): Spearman 0.958 against full size; largest change in any case's thrust ratio to the practical pick 0.29 points; thrust at s² scaling 0.47% lower than full size. The model's Reynolds correction is mild (cd ∝ Re^−0.2) and has no laminar separation bubble, so treat differences under about 2% on the stand as unproven for full size until a few geometries are also run at full size.
+- Reynolds sweep: running each geometry at several rpm gives the Reynolds trend of its ratio to the reference blade.
+
+**Per-rotor requirement at s = 0.561** (practical pick, torque balanced; FM 0.80 band as in section 10: torque ×1.20–1.31, rpm ×1.00–1.095):
+
+| Point | Model | FM 0.80 sizing | Thrust per pod | Re75 top / bottom |
+|---|---|---|---|---|
+| 10 kW-equivalent (3.15 kW per pod) | 1.73 N·m @ 8,730 rpm, 1.59 kW | — | 121 N (27.2 lbf) | 177k / 117k |
+| Loaded hover (70 lbf-equivalent) | 1.40 N·m @ 7,870 rpm, 1.16 kW | 1.68–1.84 N·m @ 7,870–8,610 rpm, 1.52 kW | 98.0 N (22.0 lbf) | 160k / 105k |
+| 1.3× control | 1.83 N·m @ 8,950 rpm | 2.19–2.40 N·m @ 8,950–9,800 rpm | 127 N | 182k / 120k |
+| Unloaded hover (13.75 lbf-equivalent) | 0.28 N·m @ 3,510 rpm | 0.33–0.36 N·m @ 3,510–3,850 rpm | 19.2 N | 71k / 47k |
+
+**Motor: T-Motor AT4130 Long Shaft KV300, both rotors, 12S.**
+- Φ50 × 79 mm (length includes the long shaft), 405 g, 12N14P, 6 mm shaft, 32 mΩ, 6–12S, 75 A and 3,200 W for 180 s (T-Motor page, checked Dec 2).
+- Highest published point at 12S: 2.171 N·m at 10,572 rpm, 43.1 V, 72.3 A, 3.12 kW input (APC 15×8, 100% throttle; 85 °C surface after 10 min at 100%).
+- Torque per amp from the 100% points: 2.171 / 72.26 ≈ 0.030 N·m/A (theory 9.549 / 300 = 0.0318; ratio 0.94, close to the C8030's 0.92).
+- Full-load speed ≈ 0.817 × KV × V, so about 10,300 rpm at 42 V: covers the 9,800 rpm control point.
+- About $120 each (T-Motor shop $119.90; US distributor stock).
+
+| Motor at s = 0.561 | Fits hub | Max torque | Headroom at FM 0.80 / model | Verdict |
+|---|---|---|---|---|
+| **AT4130 KV300, 12S** | +4.0 mm | 2.17 N·m | **1.18–1.29× / 1.55×** | **Selected** |
+| C8030-160KV scaled by s³ (reference) | — | 1.94 N·m | 1.05–1.15× / 1.38× | The flight motor's limits, for emulation |
+| AT4130 KV230, 12S | +4.0 mm | 2.10 N·m at 7,891 rpm | 1.14–1.25× / 1.50× | Too slow: about 7,600 rpm at full load at 42 V |
+| AT4125 KV250, 12S | +4.0 mm | 1.72 N·m at 8,831 rpm | 0.93–1.02× / 1.23× | Not enough torque |
+| AT3520 / AT3530 (Φ43), 4–6S | would suit s = 0.5 | about 1.1–1.2 N·m (1.1–1.4 kW for 180 s) | below the s = 0.5 hover requirement (1.19–1.31 N·m) | Too weak |
+
+Why this is a good analog of the C8030-160KV:
+- Same type (outrunner, stock winding), same 12S bus, and KV × s matches: 300 × 0.561 = 168 against 160.
+- Slightly more torque headroom than the flight motor, so the stand is not motor-limited. The flight motor's limit can be imposed in the controller: a motor current limit of about 65 A gives 1.94 N·m (11.0 × s³).
+- Same hub-to-motor diameter ratio.
+
+**Controller:** a VESC-based 12S FOC controller (for example Flipsky 75100: 14–84 V, 100 A continuous, FOC, USB/CAN/UART, configurable rpm and current limits). Current (torque) and rpm control modes let the stand hold an exact bottom/top rpm ratio for trim and torque-split runs. Log phase current, rpm and temperature.
+
+**Power:** about 1.8 kW electrical per rotor in FM 0.80 hover, about 3.6 kW per stand; about 61 A phase and about 41 A DC per motor at 1.84 N·m. Seconds near the 2.17 N·m maximum take about 72 A per motor.
+
+**Both legs:**
+- Loaded leg: hover, the 10 kW-equivalent point and turn bursts are all inside the motor. The 1.21× turn-thrust point (open item 9; depends on the assumed lane course) needs 2.03–2.23 N·m at FM 0.80, at or just above the 2.17 N·m maximum: run only in short bursts.
+- Unloaded leg: 0.33–0.36 N·m is about 16% of maximum torque; no motor issue. Its Reynolds numbers (71k / 47k) are well below full size (127k / 83k), so treat unloaded-leg comparisons from the stand as qualitative.
+- Transitions and turnarounds (edgewise flow, tilt) are not tested by a static stand.
+
+**Cautions:**
+- Blades at full tip speed see full-size stresses (section 5): up to 13 MPa pull-out and 73 MPa bending for rectangular bottom blades. Printed rectangular blades are unsafe; use the tapered thick-root blade (5.8 / 13 MPa) or moulded blades, or run at reduced tip speed.
+- Back-to-back AT4130s probably put the rotors about 0.3 D apart; check the body length on T-Motor's drawing.
+- T-Motor's 10-minute temperature is in open-prop airflow; inside the centre body, monitor temperature.

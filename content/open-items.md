@@ -15,6 +15,8 @@
 - **Lane-course mission simulation.** A rough speed-profile check is done (Dec 2): about 8 kWh for both legs, about 10 kWh with reserve, about 46 kg of battery against 7.9 kg budgeted {{log#12}}. Still open: a full simulation with tilt and transition dynamics and edgewise duct losses. {{log#9}} {{!course}}
 - **Turn thrust on the lane course:** 25 mph turns of 15 m radius need about 1.21× hover thrust; slower turns or more headroom. Feeds the control-margin requirement. {{log#9}} {{!course}} {{!fm}}
 - **Tracker:** check whether the 2028 rules keep the 2.5 lb tracker on the unloaded leg (57.5 lb, not 55 lb). {{log#9}}
+- **Sub-scale stand build** (6 in, [details](#/test-stand)): measure a real XRotor 2807, print the nacelle parts and the v4 rotors, fit inserts, measure each core's bore and tip gap, design the stand frame and bracket, buy the motors and VESC controllers, calibrate the load cells and a single-motor torque bench, add boundary-layer trips. Optional second build with the duct on its own load path. {{log#9}} {{log#13}}
+- **CFD of the nacelle:** finish L1 and compare the three ducts; optionally refine D0's tip-gap mesh and run X0, X2 and L3. {{log#13}}
 - **Bench tests** that would confirm the trade study: [list](#/rotor-trade/bench-tests-that-would-confirm-the-results). {{trade#bench-tests}}
 
 ## Not modelled yet
@@ -50,6 +52,7 @@ Source: {{audit#not-re-checked}}
 | 12 | U13 II KV65 full-load speed | 4,397 rpm | 4,654 rpm | [Motor](#/motor/other-frames-checked) |
 | 13 | Toroidal spread | 4.2% (current) | 4.4% (as first reported) | [Rotor trade](#/rotor-trade/bottom-line) |
 | 14 | Turn thrust | about 1.21× hover thrust (25 mph, 15 m lane turn) | 1.06–1.16× motor headroom at FM 0.80 | [Mission](#/mission/reused-2026-lane) |
+| 15 | Rotor thrust split on the stand | about even, 6.88 / 6.95 N (BEMT) | 7.66 / 5.43 N (CFD) at the same rpm | [Test stand](#/test-stand/cfd-of-the-nacelle-dec-6-7) |
 
 ## Resolved
 

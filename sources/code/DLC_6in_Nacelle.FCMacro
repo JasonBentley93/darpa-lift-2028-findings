@@ -1,0 +1,350 @@
+# DLC Lift 2028 - 6 in static test stand: modular coaxial ducted nacelle (design log section 13)
+# Two Hobbywing XRotor 2807 motors back to back, one rotor each (rotors from DLC_6in_Rotors.FCMacro v4,
+# uniform hub z -12.30..+5.30 mm, pocket 9 mm). The duct is split into modules so one factor can be
+# changed at a time on the bench:
+#   core      two halves split at the motor mid-plane (z = 0). Each half = duct wall + one motor plate +
+#             centre-body shell + three half-struts. Baseline bore D152.4 (tip gap 0.75% R) and a G2 core
+#             with a 2% R tip gap over the rotor tips (bore D154.29, tapering back to D152.4 at the ends).
+#   lip       bolts on top of the core: semicircular nose radius 0.03 D (L1), 0.07 D (D0 baseline), 0.13 D (L3).
+#   diffuser  bolts under the core: 60 mm long, exit area ratio 1.00 (X0), 1.10 (D0 baseline), 1.25 (X2).
+# Duct configurations tested: D0, L1, L3, X0, X2, G2 (one change from D0 each) -> 6 ducts x 25 rotor pairs.
+# Printer: Bambu Lab P1S (256 mm cube). PETG (PETG HF / PETG Basic), 0.4 mm nozzle, no supports needed:
+# every part prints with its mating face on the bed.
+# Outputs: Documents/DLC_6in_stand/nacelle/ -> DLC_6in_Nacelle.FCStd, a STEP per part (as installed,
+# z = 0 at the motor mid-plane, thrust +Z) and an STL per part in print orientation, build_report.txt.
+# Units: mm, degrees. Edit the parameters below and run again to regenerate.
+import math
+import os
+
+# ---------------------------------------------------------------- duct and rotors
+DUCT_D = 152.4                     # baseline duct bore at the rotors (6.00 in)
+RI = DUCT_D / 2                    # 76.20
+R_TIP = RI / 1.0075                # 75.63, fixed by the printed rotors (tip gap 0.75% R)
+HUB_R = 0.26 * R_TIP               # 19.66, rotor hub = centre-body radius
+G2_GAP = 0.020                     # G2 core: tip gap / R
+RI_G2 = R_TIP * (1 + G2_GAP)       # 77.14 (bore D154.29)
+WALL = 4.0                         # core duct wall
+RO = RI + WALL                     # 80.20
+
+# ---------------------------------------------------------------- motor stack (XRotor 2807; measure your motor)
+T_PLATE = 4.0                      # motor plate per half (the two plates meet at z = 0)
+H_MOTOR = 20.5                     # base face to bell top
+HUB_ZB, HUB_ZT, POCKET = -12.30, 5.30, 9.0      # rotor v4 hub, rotor-local z (rotor plane z = 0)
+ZR_TOP = T_PLATE + H_MOTOR - (HUB_ZB + POCKET)  # 27.80: top rotor plane above the joint
+ZR_BOT = T_PLATE + H_MOTOR - (POCKET - HUB_ZT)  # 20.80: bottom rotor plane below the joint
+CORE_EXT = 15.0                    # core runs 15 mm past each rotor plane, then the lip / diffuser module
+SHELL_RI = 18.0                    # centre-body shell bore (motor D34 + 1 mm radial clearance to the bell)
+SHELL_GAP = 0.5                    # axial gap between the static shell and the spinning rotor hub
+MOUNT_R = 9.5                      # motor screws: 4 x M3 on D19; 8 holes at 45 deg so the motor can be clocked
+MOUNT_N = 8
+CSK_D = 6.6                        # 90 deg countersink for M3 countersunk screws (ISO 10642), inserted from the joint face
+CENTRE_HOLE_D = 10.0               # clearance for the shaft end / circlip under each motor base
+
+# ---------------------------------------------------------------- struts and wiring
+STRUT_ANG = (0.0, 120.0, 240.0)
+STRUT_CHORD = 22.0                 # axial, centred on z = 0 (each half carries 11 mm)
+STRUT_T = 7.0                      # tangential thickness (elliptical section)
+CH_W, CH_H = 3.0, 4.0              # lead channel per half on the joint face; both halves -> 3 x 8 mm (3 x 18 AWG stacked)
+CH_ANG = (0.0, 120.0)              # strut 0 carries the top motor's leads, strut 120 the bottom motor's
+WIN_W, WIN_H = 16.0, 12.0          # window in the shell where the motor leads leave the base (+-26 deg of clocking)
+WIN_R = (15.5, 21.5)
+
+# ---------------------------------------------------------------- flanges and fasteners
+JF_R, JF_T = 94.0, 6.0             # joint flange (halves bolt together here; the stand bracket bolts here too)
+JB_R, JB_D = 88.0, 4.4             # 6 x M4 through bolts at 30 + 60k deg
+DW_D, DW_DEPTH = 3.05, 5.0         # 3 x D3 x 10 steel dowels at 60 / 180 / 300 deg
+EF_R, EF_T = 90.0, 6.0             # end flange (lip on top half, diffuser on bottom half)
+EB_R, EB_D, EB_CB = 85.0, 3.4, 6.5 # 6 x M3 x 12 SHCS from the core side, counterbored under the end flange
+EB_ANG = [60.0 * k for k in range(6)]   # clear of the joint bolts (30 + 60k) so the seats never reach the joint flange
+EB_CB_DEPTH = 12.0
+TONGUE_W, TONGUE_H = 2.0, 2.0      # rabbet at the core ends keeps the bore continuous into the modules
+REC_W, REC_H = 2.2, 2.2            # matching recess in the modules
+MOD_FL_T = 7.0                     # module flange (holds M3 x 5.7 heat-set inserts, hole D4.0 x 6.5)
+INS_D, INS_DEPTH = 4.0, 6.5
+
+LIPS = {"L1": 0.03, "D0": 0.07, "L3": 0.13}              # nose radius / D
+DIFFS = {"X0": 1.00, "D0": 1.10, "X2": 1.25}             # exit area / duct area
+DIFF_L, DIFF_WALL = 60.0, 2.5
+
+DENSITY_G_MM3 = 1.27e-3            # PETG, solid (slicer estimate will be lower with sparse infill)
+BED = 256.0
+OUT_DIR = os.path.join(os.path.expanduser("~"), "Documents", "DLC_6in_stand", "nacelle")
+
+
+# ---------------------------------------------------------------- 2D profiles (R, z), pure Python
+def core_len(top):
+    return (ZR_TOP if top else ZR_BOT) + CORE_EXT
+
+
+def core_profile(top, g2):
+    """Duct wall + joint flange + end flange + tongue, local z (joint face z = 0, core end z = L)."""
+    L = core_len(top)
+    zr = ZR_TOP if top else ZR_BOT
+    ch = EF_R - RO                                     # 45 deg chamfer under the end flange
+    outer = [(RI if not g2 else RI_G2, 0.0), (JF_R, 0.0), (JF_R, JF_T), (RO, JF_T),
+             (RO, L - EF_T - ch), (EF_R, L - EF_T), (EF_R, L), (RI + TONGUE_W, L),
+             (RI + TONGUE_W, L + TONGUE_H), (RI, L + TONGUE_H), (RI, L)]
+    if g2:
+        outer += [(RI_G2, zr + 6.0)]                   # 2% R gap over the tip (+-4 mm axial blade extent) and between rotors
+    return outer
+
+
+def lip_profile(k):
+    r = k * DUCT_D
+    ro = max(EF_R, RI + 2 * r)
+    pts = [(RI + REC_W, 0.0), (ro, 0.0), (ro, MOD_FL_T)]
+    if RI + 2 * r < ro - 1e-9:
+        pts.append((RI + 2 * r, MOD_FL_T))
+    arc = (RI + 2 * r, MOD_FL_T), (RI + r, MOD_FL_T + r), (RI, MOD_FL_T)
+    tail = [(RI, REC_H), (RI + REC_W, REC_H)]
+    return pts, arc, tail, r
+
+
+def diffuser_profile(sig):
+    re = RI * math.sqrt(sig)
+    z0, z1 = REC_H, REC_H + DIFF_L
+    ro = lambda z: RI + DIFF_WALL + (re - RI) * (z - z0) / DIFF_L
+    lo, hi = MOD_FL_T, z1                              # chamfer from (EF_R, MOD_FL_T) at 45 deg down-and-in to the cone
+    for _ in range(60):
+        zm = 0.5 * (lo + hi)
+        if EF_R - (zm - MOD_FL_T) > ro(zm):
+            lo = zm
+        else:
+            hi = zm
+    zc = 0.5 * (lo + hi)
+    pts = [(RI + REC_W, 0.0), (EF_R, 0.0), (EF_R, MOD_FL_T), (ro(zc), zc), (re + DIFF_WALL, z1), (re, z1), (RI, z0),
+           (RI + REC_W, z0)]
+    half_angle = math.degrees(math.atan((re - RI) / DIFF_L))
+    return pts, re, half_angle
+
+
+def poly_ok(pts):
+    """Simple polygon check (no self intersections) and positive area."""
+    n = len(pts)
+
+    def inter(a, b, c, d):
+        def o(p, q, r):
+            v = (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+            return 0 if abs(v) < 1e-12 else (1 if v > 0 else -1)
+        return o(a, b, c) * o(a, b, d) < 0 and o(c, d, a) * o(c, d, b) < 0
+    for i in range(n):
+        for j in range(i + 2, n):
+            if i == 0 and j == n - 1:
+                continue
+            if inter(pts[i], pts[(i + 1) % n], pts[j], pts[(j + 1) % n]):
+                return False
+    area = 0.5 * sum(pts[i][0] * pts[(i + 1) % n][1] - pts[(i + 1) % n][0] * pts[i][1] for i in range(n))
+    return abs(area) > 1.0
+
+
+def summary():
+    rows = ["rotor planes: top z %+.2f, bottom z %+.2f, spacing %.2f mm (%.3f D)" % (ZR_TOP, -ZR_BOT, ZR_TOP + ZR_BOT, (ZR_TOP + ZR_BOT) / DUCT_D),
+            "core halves: top 0..%.2f, bottom -%.2f..0 mm; shell |z| <= %.2f; strut |z| <= %.1f" % (core_len(True), core_len(False), 15.5 - SHELL_GAP, STRUT_CHORD / 2),
+            "tip gaps: baseline %.3f mm (%.2f%% R), G2 %.3f mm (%.2f%% R)" % (RI - R_TIP, 100 * (RI / R_TIP - 1), RI_G2 - R_TIP, 100 * G2_GAP)]
+    for k, v in LIPS.items():
+        _, _, _, r = lip_profile(v)
+        rows.append("lip %s: nose r %.2f mm, OD %.1f mm, height %.1f mm" % (k, r, 2 * max(EF_R, RI + 2 * r), MOD_FL_T + r))
+    for k, v in DIFFS.items():
+        pts, re, ha = diffuser_profile(v)
+        rows.append("diffuser %s: exit D %.1f mm, half-angle %.1f deg, polygon ok %s" % (k, 2 * re, ha, poly_ok(pts)))
+    for top in (True, False):
+        for g2 in (False, True):
+            rows.append("core %s %s profile ok %s" % ("top" if top else "bottom", "G2" if g2 else "base", poly_ok(core_profile(top, g2))))
+    return rows
+
+
+# ---------------------------------------------------------------- FreeCAD build
+def run():
+    import FreeCAD as App
+    import Part
+    from FreeCAD import Vector
+    try:
+        import FreeCADGui as Gui
+    except Exception:
+        Gui = None
+    Z = Vector(0, 0, 1)
+    O = Vector(0, 0, 0)
+
+    def P(rz):
+        return Vector(rz[0], 0, rz[1])
+
+    def revolve_poly(pts):
+        w = Part.makePolygon([P(p) for p in pts] + [P(pts[0])])
+        return Part.Face(w).revolve(O, Z, 360)
+
+    def revolve_edges(edges):
+        return Part.Face(Part.Wire(edges)).revolve(O, Z, 360)
+
+    def ring_of(shape, r, angles):
+        out = []
+        for a in angles:
+            s = shape.copy()
+            s.translate(Vector(r, 0, 0))
+            s.rotate(O, Z, a)
+            out.append(s)
+        return out
+
+    def cyl(d, h, z0):
+        return Part.makeCylinder(d / 2, h, Vector(0, 0, z0))
+
+    def union(shapes):
+        s = shapes[0]
+        return s.multiFuse(shapes[1:]) if len(shapes) > 1 else s
+
+    def clean(s):
+        try:
+            r = s.removeSplitter()
+            if r.isValid():
+                s = r
+        except Exception:
+            pass
+        if not s.isValid():
+            f = s.copy()
+            f.fix(1e-4, 1e-4, 1e-3)
+            if f.isValid():
+                s = f
+        return s
+
+    def chk(s):
+        return "ok" if s.isValid() else "INVALID"
+
+    def core_half(top, g2):
+        L = core_len(top)
+        parts = [revolve_poly(core_profile(top, g2))]
+        parts.append(cyl(2 * HUB_R, T_PLATE, 0))                               # motor plate
+        parts.append(cyl(2 * HUB_R, 15.5 - SHELL_GAP, 0).cut(cyl(2 * SHELL_RI, 20, -1)))   # centre-body shell
+        e = Part.Ellipse(O, STRUT_CHORD / 2, STRUT_T / 2)                      # major along X, minor along Y
+        sf = Part.Face(Part.Wire(e.toShape()))
+        sf.rotate(O, Vector(0, 1, 0), 90)                                      # major -> Z
+        sf.translate(Vector(SHELL_RI + 0.5, 0, 0))
+        strut = sf.extrude(Vector((RO - 0.5) - (SHELL_RI + 0.5), 0, 0))
+        strut = strut.common(Part.makeBox(200, 50, STRUT_CHORD / 2, Vector(0, -25, 0)))
+        parts += ring_of(strut, 0, STRUT_ANG)
+        body = union(parts)
+        cut = [cyl(CENTRE_HOLE_D, T_PLATE + 2, -1)]
+        hole = Part.makeCylinder(1.7, T_PLATE + 2, Vector(0, 0, -1))
+        csk = Part.makeCone(CSK_D / 2, 0.01, CSK_D / 2 - 0.01, Vector(0, 0, -0.001))
+        cut += ring_of(hole.fuse(csk), MOUNT_R, [22.5 + 45 * k for k in range(MOUNT_N)])
+        cut += ring_of(cyl(JB_D, JF_T + 2, -1), JB_R, [30 + 60 * k for k in range(6)])
+        cut += ring_of(cyl(DW_D, DW_DEPTH + 1, -1), JB_R, [60, 180, 300])      # blind from the joint face
+        cut += ring_of(cyl(EB_D, EF_T + 4, L - EF_T - 2), EB_R, EB_ANG)
+        cut += ring_of(cyl(EB_CB, EB_CB_DEPTH, L - EF_T - EB_CB_DEPTH), EB_R, EB_ANG)   # screw-head seat under the flange
+        chan = Part.makeBox(95 - 13, CH_W, CH_H + 1, Vector(13, -CH_W / 2, -1))
+        cut += ring_of(chan, 0, CH_ANG)
+        win = Part.makeBox(WIN_R[1] - WIN_R[0], WIN_W, WIN_H + 1, Vector(WIN_R[0], -WIN_W / 2, -1))
+        cut += ring_of(win, 0, [CH_ANG[0] if top else CH_ANG[1]])
+        return clean(body.cut(union(cut)))
+
+    def lip(k):
+        pts, arc, tail, r = lip_profile(k)
+        seq = pts + [arc[0]] if pts[-1] != arc[0] else pts
+        edges = [Part.LineSegment(P(seq[i]), P(seq[i + 1])).toShape() for i in range(len(seq) - 1)]
+        edges.append(Part.Arc(P(arc[0]), P(arc[1]), P(arc[2])).toShape())
+        seq2 = [arc[2]] + tail + [pts[0]]
+        edges += [Part.LineSegment(P(seq2[i]), P(seq2[i + 1])).toShape() for i in range(len(seq2) - 1)]
+        body = revolve_edges(edges)
+        cut = ring_of(cyl(INS_D, INS_DEPTH + 1, -1), EB_R, EB_ANG)
+        return clean(body.cut(union(cut)))
+
+    def diffuser(sig):
+        pts, re, ha = diffuser_profile(sig)
+        body = revolve_poly(pts)
+        cut = ring_of(cyl(INS_D, INS_DEPTH + 1, -1), EB_R, EB_ANG)
+        return clean(body.cut(union(cut)))
+
+    def mirror_z(s):
+        return s.mirror(O, Z)
+
+    if not os.path.isdir(OUT_DIR):
+        os.makedirs(OUT_DIR)
+    for dn in list(App.listDocuments()):
+        if dn.startswith("DLC_6in_Nacelle"):
+            App.closeDocument(dn)
+    doc = App.newDocument("DLC_6in_Nacelle")
+
+    # (label, print shape in local coords, installed placement function)
+    items = []
+    for g2 in (False, True):
+        tag = "G2" if g2 else "base"
+        items.append(("core_%s_top" % tag, core_half(True, g2), lambda s: s))
+        items.append(("core_%s_bottom" % tag, core_half(False, g2), mirror_z))
+    for name, k in LIPS.items():
+        items.append(("lip_%s_r%02d" % (name, round(100 * k)), lip(k), lambda s, L=core_len(True): s.translated(Vector(0, 0, L))))
+    for name, sig in DIFFS.items():
+        items.append(("diffuser_%s_s%03d" % (name, round(100 * sig)), diffuser(sig),
+                      lambda s, L=core_len(False): mirror_z(s).translated(Vector(0, 0, -L))))
+
+    report = summary()
+    installed = {}
+    for i, (label, shape, place) in enumerate(items):
+        try:
+            bb = shape.BoundBox
+            ok = shape.isValid() and len(shape.Solids) == 1
+            fits = bb.XLength <= BED and bb.YLength <= BED and bb.ZLength <= BED
+            inst = place(shape)
+            installed[label] = inst
+            inst.exportStep(os.path.join(OUT_DIR, label + ".step"))
+            pr = shape.copy()
+            pr.translate(Vector(0, 0, -bb.ZMin))
+            stl = os.path.join(OUT_DIR, label + "_print.stl")
+            try:
+                import MeshPart
+                MeshPart.meshFromShape(Shape=pr, LinearDeflection=0.02, AngularDeflection=math.radians(4),
+                                       Relative=False).write(stl)
+            except Exception:
+                pr.exportStl(stl)
+            obj = doc.addObject("Part::Feature", label)
+            obj.Shape = shape
+            obj.Placement.Base = Vector(260.0 * (i % 5), -260.0 * (i // 5), 0)
+            report.append("%-22s valid=%s solids=%d fits_P1S=%s  %.0f x %.0f x %.1f mm  %.0f g solid PETG"
+                          % (label, ok, len(shape.Solids), fits, bb.XLength, bb.YLength, bb.ZLength, shape.Volume * DENSITY_G_MM3))
+        except Exception as e:
+            report.append("%-22s FAILED: %s" % (label, e))
+        App.Console.PrintMessage(report[-1] + "\n")
+        if Gui:
+            Gui.updateGui()
+
+    # reference assembly of the baseline duct D0 with motor and rotor-hub envelopes (not exported for printing)
+    try:
+        asm = [installed["core_base_top"], installed["core_base_bottom"], installed["lip_D0_r07"], installed["diffuser_D0_s110"]]
+        mot_t = cyl(34, H_MOTOR, T_PLATE)
+        mot_b = cyl(34, H_MOTOR, -T_PLATE - H_MOTOR)
+        hub_t = cyl(2 * HUB_R, HUB_ZT - HUB_ZB, ZR_TOP + HUB_ZB)
+        hub_b = cyl(2 * HUB_R, HUB_ZT - HUB_ZB, -ZR_BOT + HUB_ZB)
+        disk_t = cyl(2 * R_TIP, 0.5, ZR_TOP - 0.25)
+        disk_b = cyl(2 * R_TIP, 0.5, -ZR_BOT - 0.25)
+        x0 = Vector(-300, 0, 0)
+        for nm, s in [("asm_duct_D0", Part.makeCompound(asm)), ("asm_motors", Part.makeCompound([mot_t, mot_b])),
+                      ("asm_rotor_hubs", Part.makeCompound([hub_t, hub_b])), ("asm_rotor_planes", Part.makeCompound([disk_t, disk_b]))]:
+            o = doc.addObject("Part::Feature", nm)
+            o.Shape = s
+            o.Placement.Base = x0
+            if Gui and nm != "asm_duct_D0":
+                o.ViewObject.Transparency = 60
+        duct = Part.makeCompound(asm)
+        clash_m = max(duct.common(mot_t).Volume, duct.common(mot_b).Volume)
+        clash_h = max(duct.common(hub_t).Volume, duct.common(hub_b).Volume)
+        clash_r = max(duct.common(disk_t).Volume, duct.common(disk_b).Volume)
+        report.append("assembly D0 interference volumes (mm^3): motors %.2f, rotor hubs %.2f, rotor discs %.2f" % (clash_m, clash_h, clash_r))
+        report.append("assembly D0 overall height %.1f mm, OD %.1f mm" % (duct.BoundBox.ZLength, duct.BoundBox.XLength))
+    except Exception as e:
+        report.append("assembly check FAILED: %s" % e)
+    App.Console.PrintMessage(report[-1] + "\n")
+
+    doc.recompute()
+    doc.saveAs(os.path.join(OUT_DIR, "DLC_6in_Nacelle.FCStd"))
+    with open(os.path.join(OUT_DIR, "build_report.txt"), "w") as f:
+        f.write("\n".join(report) + "\n")
+    if Gui:
+        try:
+            Gui.activeDocument().activeView().viewIsometric()
+            Gui.SendMsgToActiveView("ViewFit")
+        except Exception:
+            pass
+    App.Console.PrintMessage("DLC nacelle done -> %s\n" % OUT_DIR)
+
+
+if os.environ.get("DLC_GEOM_TEST") == "1":
+    print("\n".join(summary()))
+else:
+    run()
