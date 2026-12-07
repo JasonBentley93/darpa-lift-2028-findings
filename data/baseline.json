@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-07",
   "status": {
     "text": "The ducted aircraft does not close: about 74.6 lb with the proposed motors against a 55 lb cap, about 19.6 lb over.",
     "src": ["log#10", "motor#recommendation-hobbywing"],
@@ -56,7 +56,7 @@
         {"cells": ["Blade shape", "taper about 0.6; 15–16% thick at root, 9–10% at tip"], "src": ["log#6"], "assume": ["res"]},
         {"cells": ["Top blade chord", "60.1 mm root, 36.0 mm tip"], "src": ["log#6"]},
         {"cells": ["Bottom blade chord", "40.0 mm root, 24.0 mm tip"], "src": ["log#6"]},
-        {"cells": ["Material", "moulded carbon/epoxy"], "src": ["log#7"]}
+        {"cells": ["Material", "printed PPA-CF, metal root insert and carbon-rod spar"], "src": ["log#7"], "note": "Dec 7; pending fatigue coupon tests and proof spins. Was moulded carbon/epoxy."}
       ]
     },
     {

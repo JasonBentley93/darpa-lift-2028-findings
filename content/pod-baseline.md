@@ -135,10 +135,27 @@ Source: {{log#6}}. This table was not rerun in the Nov 27 audit {{audit#not-re-c
 
 ## Manufacturing
 
-- Neither resin nor FDM printing is suitable for flight blades at this size and RPM.
+- **Flight blades (Dec 7): Bambu PPA-CF (carbon-filled polyphthalamide), FDM-printed on the team's Bambu Lab P1S, each blade with a metal root insert and a bonded carbon-rod spar.** Conditional on fatigue coupon tests of the printed material and the root joint, and a proof spin of every blade set at 7,200–9,000 rpm. Requirement: the best *printable* material, not the best overall; resin printing is not being explored for now. {{log#7}}
+- Basis: practical pick, recommended tapered thick-root blade (taper 0.6, 16% → 9%), 10 kW per pod (about 4,900 rpm, tip speed about 133 m/s), solid section printed flat with filaments root to tip; spar and insert not included. Untwist is the centrifugal twisting moment against torsional stiffness; tip growth is ∫N/(EA) dr. Strength ratios use the along-filament strength. {{log#7}}
+
+| Printable option | Where | Untwist top / bottom | Tip growth | Combined root stress / strength at 10 kW | At 9,000 rpm proof spin | Blades per aircraft (48) |
+|---|---|---|---|---|---|---|
+| **PPA-CF** | Bambu P1S (in-house) | **0.21° / 0.19°** | 0.06 mm | 0.08 / 0.11 | 0.26 / 0.37 | 1.76 kg |
+| PET-CF | P1S | 0.55° / 0.49° | 0.15 mm | 0.18 / 0.24 | 0.60 / 0.84 | 1.82 kg |
+| PETG HF (reference) | P1S | 1.42° / 1.27° | 0.40 mm | 0.39 / 0.53 | 1.31 / 1.82 (fails) | 1.80 kg |
+| Continuous carbon in Onyx | Markforged (outside service) | 0.41° / 0.37° | 0.02 mm | 0.02 / 0.03 | 0.07 / 0.09 | 1.97 kg |
+| Windform XT 2.0 (SLS CF-polyamide) | Service bureau | 0.25° / 0.22° | 0.07 mm | 0.15 / 0.21 | 0.50 / 0.71 | 1.55 kg |
+| AlSi10Mg (laser powder bed) | Service bureau | 0.08° / 0.07° | 0.02 mm | 0.06 / 0.08 | 0.21 / 0.27 | 3.76 kg |
+| Ti-6Al-4V (laser powder bed) | Service bureau | 0.07° / 0.07° | 0.02 mm | 0.03 / 0.03 | 0.10 / 0.12 | 6.24 kg |
+| *Moulded carbon/epoxy, UD spar + ±45° skins (superseded choice)* | Moulded | 0.07° / 0.06° | 0.01 mm | — | — | 2.18 kg |
+
+- Why PPA-CF: stiffest non-metal printable option (tip growth 0.06 mm is about 3% of the 1.9 mm tip gap), comfortable strength margins at 10 kW and at the proof spin, lighter than moulded carbon/epoxy (1.76 vs 2.18 kg of blades per aircraft), and printable in-house. Metal powder-bed blades are stiffer but 2–3.5× heavier; continuous carbon has the largest strength margin but twice the untwist. {{log#7}}
+- Root pull-out with PPA-CF: about 2,190 N (490 lbf) per top blade and 950 N per bottom blade at 10 kW, inside the 520 lbf retention design value. {{log#7}} {{log#9}}
+- Interlayer strength and fatigue life of printed PPA-CF at about 300,000 cycles per hour are not known, which is why the insert, spar, coupon tests and proof spins are conditions. Printing needs a hardened nozzle and hotend, an external spool (not the AMS) and a 0.4 mm nozzle. {{log#7}}
+- {{superseded 2026-12-07}} Neither resin nor FDM printing is suitable for flight blades at this size and RPM.
 - Resin (SLA/MSLA): best airfoil accuracy and surface; brittle, creeps, poor fatigue. Use for fit checks, low-speed aero tests, duct lips, fixtures, and for **printing moulds or master patterns**.
 - FDM: anisotropic (weak between layers). Print blades flat so filaments run root to tip. Continuous carbon-fibre printing is the strongest printed option; carbon-filled nylon is acceptable for expendable full-RPM spin tests.
-- **Flight blades: moulded carbon/epoxy**, using resin-printed moulds.
+- {{superseded 2026-12-07}} **Flight blades: moulded carbon/epoxy**, using resin-printed moulds. Kept as the fallback if the PPA-CF blades fail the fatigue tests. {{log#7}}
 - Spin-test safety: shielded, nobody in the rotor plane, proof-test every blade set at 1.2–1.5× the highest RPM it will see, check duct clearance after each run (1.9 mm tip gap).
 - A 3-inch toothpick prop at 40,000 RPM sees about the same pull-out stress (15 MPa) as this rotor at 4,900 RPM, but small printed props do not test bending, fatigue or the size effect of flaws at this scale. (*Nov 27:* 15 MPa holds for carbon-filled nylon, ~1,200 kg/m³; carbon/epoxy at 1,550 kg/m³ gives about 20 MPa.)
 

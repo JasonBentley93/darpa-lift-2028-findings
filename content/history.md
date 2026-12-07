@@ -15,11 +15,13 @@
 | 2026-12-02 | Project description updated: unloaded leg 2 nm (about 12,150 ft), about 12 unloaded legs | {{brief#mission-requirements}} |
 | 2026-12-02 | Reference website and repo recorded in the design log; open item 7 marked done | {{log#1}} {{log#9}} |
 | 2026-12-02 | Website verification: code, blade study, motor data and DARPA figures reproduced; lane-course energy re-run (unloaded and loaded corrected); no baseline choice changes | {{log#12}} {{audit#re-check}} |
+| 2026-12-07 | Flight blades: best printable material, resin excluded for now → PPA-CF printed on the P1S with a metal root insert and bonded carbon-rod spar, pending fatigue coupon tests and proof spins | {{log#7}} |
 
 ## Superseded values
 
 | Superseded | Date | Superseded value | Current value | Reason | Source |
 |---|---|---|---|---|---|
+| {{superseded}} | 2026-12-07 | Flight blades: moulded carbon/epoxy in resin-printed moulds; "neither resin nor FDM printing is suitable for flight blades" | PPA-CF printed on the P1S, metal root insert and carbon-rod spar, pending fatigue tests (moulded carbon/epoxy is the fallback) | Requirement changed to the best printable material; PPA-CF untwist 0.21° / 0.19° and root stress 8–11% of strength at 10 kW | {{log#7}} |
 | {{superseded}} | 2026-12-02 | Lane course, unloaded leg: about 1.5 kWh | about 0.2 kWh | The loaded leg's 26 kW average was applied to the 55 lb aircraft, which needs about 2.5 kW | {{log#12}} {{lane}} |
 | {{superseded}} | 2026-12-02 | Lane course, loaded leg: about 6 kWh at a 26 kW average | about 8 kWh (7–10 kWh) at about 32 kW | 26 kW came from the 2,025 ft-leg estimate; speed-profile check on 1,013 ft legs | {{log#12}} {{lane}} |
 | {{superseded}} | 2026-12-02 | Lane course total about 7.5 kWh; about 9 kWh with reserve; about 43 kg of battery | about 8 kWh; about 10 kWh; about 46 kg | Sum of the two rows above | {{log#12}} |

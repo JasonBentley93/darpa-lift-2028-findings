@@ -11,7 +11,7 @@
 
 - **Motor bench gate:** single 20.5 in ducted rotor; measure hover torque at 70 lbf; 20 s, 3 min and 15 min runs; log phase current and coil temperature. {{motor#bench-decision-gate}} {{log#9}}
 - **ESC:** choose a 12S part and redo ESC and wiring mass. {{log#9}}
-- **Hub and blade-root retention** for about 450 lbf per top blade with rectangular blades, about 520 lbf with the recommended tapered blade (more with overspeed), plus FEA of the actual layup. {{log#9}} {{log#12}}
+- **Hub and blade-root retention** for about 450 lbf per top blade with rectangular blades, about 520 lbf with the recommended tapered blade (more with overspeed), plus FEA of the actual layup. {{log#9}} {{log#12}} With printed PPA-CF blades (Dec 7): about 490 lbf (2,190 N) per top blade at 10 kW, carried through a metal insert bonded and keyed into the blade plus a carbon-rod spar; the insert-to-hub joint, its FEA, and fatigue coupons of the printed material and root joint are open. {{log#7}}
 - **Lane-course mission simulation.** A rough speed-profile check is done (Dec 2): about 8 kWh for both legs, about 10 kWh with reserve, about 46 kg of battery against 7.9 kg budgeted {{log#12}}. Still open: a full simulation with tilt and transition dynamics and edgewise duct losses. {{log#9}} {{!course}}
 - **Turn thrust on the lane course:** 25 mph turns of 15 m radius need about 1.21× hover thrust; slower turns or more headroom. Feeds the control-margin requirement. {{log#9}} {{!course}} {{!fm}}
 - **Tracker:** check whether the 2028 rules keep the 2.5 lb tracker on the unloaded leg (57.5 lb, not 55 lb). {{log#9}}
