@@ -42,6 +42,8 @@ The later rounds corrected the course and the rules. A 2026 lap is out and back,
 
 | Date | Item | Earlier value | Current value | Why it changed |
 |---|---|---|---|---|
+| Dec 7 | Stand rotor stress | about 18 MPa combined on the bottom blades (hand estimate) | blades 8–16 MPa; blade-root/hub corner up to 31 MPa at hover and 38 MPa at 10 kW on the bottom rotor (FEA) | the hand estimate left out the hub junction {{log#13}} |
+| Dec 7 | Stand proof spin | 1.2 × the 1.3× control speed, about 22,750 rpm | 1.2 × the highest speed actually run | 22,750 rpm exceeds PETG HF strength on both rotors {{log#13}} |
 | Dec 7 | Flight blades | moulded carbon/epoxy | printed PPA-CF with root insert and spar | requirement changed to the best printable material {{log#7}} |
 | Dec 6 | Stand rotor spacing | about 0.28–0.30 D | 0.32 D | rotor hubs must clear the motors {{log#13}} |
 | Dec 6 | Stand rotor hubs | one per design | one common hub | rotor plane must sit at the same height {{log#13}} |

@@ -28,6 +28,8 @@ The fourth is the open-rotor alternative. Four unducted rotors of 32–40 in clo
 
 **Building the sub-scale stand.** The 6 in stand needs its motors and controllers bought and measured, its nacelle and rotors printed, each duct's tip gap measured, its frame designed and its load cells calibrated.{{log#9}}{{log#13}}{{>test-stand}}
 
+**Stand rotor hubs.** The structural analysis found the blade-root corner of the bottom rotor at about the PETG HF strength at loaded hover, and the planned 22,750 rpm proof spin above the strength of both rotors. The rotors need root fillets and a stiffer pocket wall on the bottom rotor, then a repeat of the analysis, before they are printed and spun.{{log#13}}{{>test-stand#structural-analysis-dec-7}}
+
 **Further CFD.** Useful next cases are the large lip L3, the two exit variants, a finer mesh across the baseline's tip gap and an unsteady check of the lip separation seen on L1.{{log#13}}{{>test-stand#cfd-of-the-nacelle-dec-6-7}}
 
 **Bench tests of the trade study.** The rotor trade study lists the measurements that would confirm or overturn its ranking.{{trade#bench-tests}}{{>rotor-trade#bench-tests-that-would-confirm-the-results}}
