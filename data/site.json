@@ -4,7 +4,8 @@
   "repo": "",
   "branch": "main",
   "pages": [
-    {"id": "home", "title": "Home", "file": "data/baseline.json"},
+    {"id": "home", "title": "Quad tilt-duct heavy-lift drone", "menuTitle": "Main page", "file": "content/article.md"},
+    {"id": "baseline", "title": "Baseline data", "file": "data/baseline.json"},
     {"id": "mission", "title": "Mission & Requirements", "file": "content/mission.md"},
     {"id": "vehicle", "title": "Vehicle Concept", "file": "content/vehicle.md"},
     {"id": "pod-baseline", "title": "Pod Propulsion Baseline", "file": "content/pod-baseline.md"},
@@ -16,7 +17,9 @@
     {"id": "open-items", "title": "Open Items", "file": "content/open-items.md"},
     {"id": "history", "title": "Decision History", "file": "content/history.md"},
     {"id": "changelog", "title": "Changelog"},
-    {"id": "sources", "title": "Sources"}
+    {"id": "sources", "title": "Sources"},
+    {"id": "about", "title": "About Lift 2028", "file": "content/about.md", "menu": false},
+    {"id": "disclaimers", "title": "Disclaimers", "file": "content/disclaimers.md", "menu": false}
   ],
   "sources": {
     "log": {"title": "Pod Propulsion Design Log", "short": "log", "file": "sources/design-log.md", "numbered": true},
@@ -48,9 +51,9 @@
     "vcsv": {"title": "validation_results.csv", "short": "validation data", "file": "data/validation_results.csv", "code": true}
   },
   "assumptions": {
-    "fm": {"label": "FM 0.80", "text": "Depends on the hover figure of merit 0.80 sizing assumption (open-rotor referenced)."},
-    "course": {"label": "course", "text": "Depends on the course geometry, which is provisional (1,000 × 150 × 100 ft corridor)."},
-    "res": {"label": "±1%", "text": "Thrust differences under about 1% are below the model's resolution."},
-    "gross": {"label": "gross wt", "text": "Depends on gross weight: 280 lb (pod studies) or 275 lb (verified findings)."}
+    "fm": {"label": "FM 0.80", "text": "Hover power and motor torque use a figure of merit of 0.80, referenced to an ideal open rotor."},
+    "course": {"label": "course", "text": "Uses the assumed course: a corridor about 1,000 ft long, 150 ft high and 100 ft wide, flown back and forth."},
+    "res": {"label": "±1%", "text": "Thrust differences under about 1% are within the rotor model's resolution."},
+    "gross": {"label": "gross wt", "text": "Gross weight 280 lb (225 lb payload plus 55 lb aircraft); the earlier sizing study uses 275 lb."}
   }
 }

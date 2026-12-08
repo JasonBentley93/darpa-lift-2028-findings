@@ -10,6 +10,8 @@ This repository is public. Before committing, leave out private links, local fil
 
 | What changed | Edit |
 |---|---|
+| The main article (home page): a short, encyclopedia-style summary | `content/article.md` |
+| Disclaimers and caveats (footer link only; keep them out of the article) | `content/disclaimers.md` |
 | Mission, rules, course | `content/mission.md` |
 | Aircraft layout, mass, sizing, transition | `content/vehicle.md` |
 | Rotor pair, hub, duct, blade, loads | `content/pod-baseline.md` |
@@ -20,7 +22,7 @@ This repository is public. Before committing, leave out private links, local fil
 | Models and scripts | `content/code.md` |
 | An open decision or task | `content/open-items.md` |
 | A decision made, or a value replaced | `content/history.md` |
-| A headline number | `data/baseline.json` |
+| A headline number | `data/baseline.json` (the Baseline data page) and, if it is in the article's infobox, the `infobox` block at the top of `content/article.md` |
 | An assumption | `content/assumptions.md` and `data/site.json` |
 
 The design log is the source of truth. Where another document disagrees with it, the log wins.
@@ -39,7 +41,9 @@ Measured hover torque at 70 lbf: 9.8 N·m at 4,600 rpm. {{log#10}}
 
 ### Source tags
 
-`{{alias#section}}` links to a passage in a source document.
+Every tag becomes a numbered footnote, `[1]`, and is listed under **References** at the bottom of the page with a link to the passage it cites. Put the tag straight after the sentence or number it supports. Don't use a tag as a word in a sentence; name the file or document in the text and cite it after.
+
+`{{alias#section}}` cites a passage in a source document. `{{>page#section}}` cites a section of another page on the site, for example `{{>rotor-trade#cfd-check}}`; the main article cites the topic pages this way, so each statement links to its derivation.
 
 | Alias | Document |
 |---|---|
@@ -55,12 +59,11 @@ Measured hover torque at 70 lbf: 9.8 N·m at 4,600 rpm. {{log#10}}
 | `cfdgeom`, `cfdcase`, `cfdsolve`, `pvcompare`, `pvsave` | CFD scripts (FreeCAD/CfdOF/OpenFOAM, ParaView) |
 | `csv`, `vcsv`, `tpcsv` | Data files |
 
-- `section` is the heading in lower case with every run of other characters turned into `-`. The start of it is enough: `{{log#10}}` finds "10. Motor selection". Tap the `#` next to a heading in a source document on the site and its name appears in the address bar.
-- To add words to a tag's label, use `=`: `{{vf#diameter-sweep-mass-budget=mass budget}}`.
+- `section` is the heading in lower case with every run of other characters turned into `-`. The start of it is enough: `{{log#10}}` finds "10. Motor selection". Click a heading in the Contents list on the site and its name appears in the address bar.
 
 ### Assumption tags
 
-Put these next to any result that depends on one.
+Put these next to any result that depends on one. They become lettered notes, `[a]`, listed under **Notes**.
 
 | Tag | Meaning |
 |---|---|
@@ -71,7 +74,7 @@ Put these next to any result that depends on one.
 
 ### Conflicts
 
-When two documents disagree, show both values and flag it:
+When two documents disagree, show both values and flag it (it renders as a message box):
 
 ```
 > [conflict] **Rotor spacing.** The baseline is 0.20 D {{trade#baseline}}; the motor packaging gives about 0.28 D {{log#10}}.

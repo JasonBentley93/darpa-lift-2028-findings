@@ -107,7 +107,7 @@ Source: {{log#13}}
 
 ### CFD images (Dec 7)
 
-Sections through the nacelle axis at iteration 1,000, D0 | G2 | L1 left to right. Flow enters at the top and leaves downward through the duct. Rendered in ParaView 5.11 by {{pvcompare}} and {{pvsave}}.
+Sections through the nacelle axis at iteration 1,000, D0 | G2 | L1 left to right. Flow enters at the top and leaves downward through the duct. Rendered in ParaView 5.11 by the scripts `compare.py` and `save2.py`.{{pvcompare}}{{pvsave}}
 
 ![Inlet lip close-up, axial velocity, D0 G2 L1](assets/img/cfd/lip_axial_velocity_D0_G2_L1.png)
 
@@ -123,7 +123,7 @@ Whole duct, speed. The rotor zones look uniformly fast because the solver's velo
 
 ### Running and viewing the CFD (practicalities)
 
-- Pipeline: FreeCAD 1.1.4 with the CfdOF add-on writes the OpenFOAM case; OpenFOAM 12 (blueCFD-Core 2024-1, MS-MPI) meshes and solves on 12 cores, about 2–2.5 h per case. Scripts: {{cfdgeom}}, {{cfdcase}}, {{cfdsolve}} (MRF zones, rotor wall conditions, force output). {{log#13}}
+- Pipeline: FreeCAD 1.1.4 with the CfdOF add-on writes the OpenFOAM case; OpenFOAM 12 (blueCFD-Core 2024-1, MS-MPI) meshes and solves on 12 cores, about 2–2.5 h per case. The scripts `cfd_geometry.py`, `cfd_case.py` and `cfd_solve.py` set up the geometry, the case, and the rotor zones, wall conditions and force output.{{cfdgeom}}{{cfdcase}}{{cfdsolve}} {{log#13}}
 - Fields were written every 500 iterations, so the last saved fields are iteration 1,000 (forces come from every iteration). Next time set the write interval to the end time. {{log#13}}
 - A laptop restart killed the first L1 run at iteration 60; nothing restarts a run automatically. {{log#13}}
 - ParaView: open the case's `pv.foam`, set Case Type to **Decomposed Case** and click Apply before ticking arrays; the reader selects no arrays by default, so the list looks empty at first. With all three cases loaded ParaView needs about 13 GB of memory. `p` is pressure ÷ density (multiply by 1.225 for Pa). {{log#13}}

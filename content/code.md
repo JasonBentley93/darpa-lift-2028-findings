@@ -4,24 +4,24 @@
 
 | File | What it does | View | Download |
 |---|---|---|---|
-| `coax_duct_model.py` | BEMT model of the ducted coaxial pod; runs the 108-case study | {{model}} | [file](sources/code/coax_duct_model.py) |
-| `validation.py` | Calibration and validation suite | {{validation}} | [file](sources/code/validation.py) |
-| `motor_req.py` | Motor requirement runs: hover, control and unloaded points, torque split, hub size | {{motorreq}} | [file](sources/code/motor_req.py) |
-| `lane_energy.py` | Rough speed-profile check of lane-course energy for both legs; turn thrust check (Dec 2) | {{lane}} | [file](sources/code/lane_energy.py) |
-| `DuctedFanPropeller.FCMacro` | FreeCAD macro that builds the propeller solid | {{macro}} | [file](sources/code/DuctedFanPropeller.FCMacro) |
-| `subscale.py` | Sub-scale stand sizing: scaled operating points, Reynolds numbers, ranking check (Dec 2) | {{subscale}} | [file](sources/code/subscale.py) |
-| `motor_compare.py` | Stand motor requirement against published motor data (revision 1, 0.561 scale; Dec 2) | {{motorcmp}} | [file](sources/code/motor_compare.py) |
-| `stand_6in.py` | 6 in stand: requirement, hub size, tip-gap sensitivity, motor check (Dec 2) | {{stand}} | [file](sources/code/stand_6in.py) |
-| `testplan_6in.py` | 6 in stand test matrix: 5 designs, 25 pairs, writes a CSV (Dec 2) | {{testplan}} | [file](sources/code/testplan_6in.py) |
-| `duct_variants_6in.py` | 6 in stand duct variants D0, L1, L3, X0, X2, G2 (Dec 6) | {{ductvar}} | [file](sources/code/duct_variants_6in.py) |
-| `DLC_6in_Rotors.FCMacro` | FreeCAD macro: the 10 stand rotors A–E with the v4 uniform hub; STEP and print STL per part (Dec 6) | {{rotormacro}} | [file](sources/code/DLC_6in_Rotors.FCMacro) |
-| `DLC_6in_Nacelle.FCMacro` | FreeCAD macro: split nacelle cores, lips and diffusers, D0 reference assembly (Dec 6) | {{nacellemacro}} | [file](sources/code/DLC_6in_Nacelle.FCMacro) |
-| `cfd/cfd_geometry.py`, `cfd_case.py`, `cfd_mesh.py`, `cfd_solve.py`, `variant_setup.py` | CFD of the 6 in nacelle: geometry, CfdOF case, mesh, MRF solve setup, one-call duct variant (run from FreeCAD's Python console; Dec 6) | {{cfdgeom}} {{cfdcase}} {{cfdsolve}} | [folder](https://github.com/JasonBentley93/darpa-lift-2028-findings/tree/main/sources/code/cfd) |
+| `coax_duct_model.py` | BEMT model of the ducted coaxial pod; runs the 108-case study | [view](#/source/model) | [file](sources/code/coax_duct_model.py) |
+| `validation.py` | Calibration and validation suite | [view](#/source/validation) | [file](sources/code/validation.py) |
+| `motor_req.py` | Motor requirement runs: hover, control and unloaded points, torque split, hub size | [view](#/source/motorreq) | [file](sources/code/motor_req.py) |
+| `lane_energy.py` | Rough speed-profile check of lane-course energy for both legs; turn thrust check (Dec 2) | [view](#/source/lane) | [file](sources/code/lane_energy.py) |
+| `DuctedFanPropeller.FCMacro` | FreeCAD macro that builds the propeller solid | [view](#/source/macro) | [file](sources/code/DuctedFanPropeller.FCMacro) |
+| `subscale.py` | Sub-scale stand sizing: scaled operating points, Reynolds numbers, ranking check (Dec 2) | [view](#/source/subscale) | [file](sources/code/subscale.py) |
+| `motor_compare.py` | Stand motor requirement against published motor data (revision 1, 0.561 scale; Dec 2) | [view](#/source/motorcmp) | [file](sources/code/motor_compare.py) |
+| `stand_6in.py` | 6 in stand: requirement, hub size, tip-gap sensitivity, motor check (Dec 2) | [view](#/source/stand) | [file](sources/code/stand_6in.py) |
+| `testplan_6in.py` | 6 in stand test matrix: 5 designs, 25 pairs, writes a CSV (Dec 2) | [view](#/source/testplan) | [file](sources/code/testplan_6in.py) |
+| `duct_variants_6in.py` | 6 in stand duct variants D0, L1, L3, X0, X2, G2 (Dec 6) | [view](#/source/ductvar) | [file](sources/code/duct_variants_6in.py) |
+| `DLC_6in_Rotors.FCMacro` | FreeCAD macro: the 10 stand rotors A–E with the v4 uniform hub; STEP and print STL per part (Dec 6) | [view](#/source/rotormacro) | [file](sources/code/DLC_6in_Rotors.FCMacro) |
+| `DLC_6in_Nacelle.FCMacro` | FreeCAD macro: split nacelle cores, lips and diffusers, D0 reference assembly (Dec 6) | [view](#/source/nacellemacro) | [file](sources/code/DLC_6in_Nacelle.FCMacro) |
+| `cfd/cfd_geometry.py`, `cfd_case.py`, `cfd_mesh.py`, `cfd_solve.py`, `variant_setup.py` | CFD of the 6 in nacelle: geometry, CfdOF case, mesh, MRF solve setup, one-call duct variant (run from FreeCAD's Python console; Dec 6) | [geometry](#/source/cfdgeom), [case](#/source/cfdcase), [solve](#/source/cfdsolve) | [folder](https://github.com/JasonBentley93/darpa-lift-2028-findings/tree/main/sources/code/cfd) |
 | `cfd/bg.py`, `queue.py`, `mpi_env.py`, `ps_check.py` | Run helpers: background launch of the OpenFOAM scripts, the G2/L1 queue, MS-MPI path, process check (Dec 6) | — | [folder](https://github.com/JasonBentley93/darpa-lift-2028-findings/tree/main/sources/code/cfd) |
-| `cfd/pv/compare.py`, `save2.py`, `axial.py`, `mag.py`, `lip.py`, `view.py` | ParaView 5.11 Python: load D0, G2, L1 side by side, switch colouring, zoom to the lip, save the images (Dec 7) | {{pvcompare}} {{pvsave}} | [folder](https://github.com/JasonBentley93/darpa-lift-2028-findings/tree/main/sources/code/cfd/pv) |
+| `cfd/pv/compare.py`, `save2.py`, `axial.py`, `mag.py`, `lip.py`, `view.py` | ParaView 5.11 Python: load D0, G2, L1 side by side, switch colouring, zoom to the lip, save the images (Dec 7) | [compare](#/source/pvcompare), [save](#/source/pvsave) | [folder](https://github.com/JasonBentley93/darpa-lift-2028-findings/tree/main/sources/code/cfd/pv) |
 | `coax_duct_cases.csv` | 108 model cases | [chart and table](#/rotor-trade/all-108-cases) | [file](data/coax_duct_cases.csv) |
 | `validation_results.csv` | 18 validation rows | [table](#/rotor-trade/validation) | [file](data/validation_results.csv) |
-| `testplan_6in.csv` | 25 stand rotor pairs at sea level | {{tpcsv}} | [file](data/testplan_6in.csv) |
+| `testplan_6in.csv` | 25 stand rotor pairs at sea level | [view](#/source/tpcsv) | [file](data/testplan_6in.csv) |
 
 ## Running them
 
@@ -86,7 +86,7 @@ Variants: best-case top rotor `THETA75 = 22.5`. Practical-pick bottom rotor `N_B
 | 6 in stand nacelle and duct variants (CAD) | FreeCAD macro `DLC_6in_Nacelle.FCMacro` in the user's macro folder; copy in project doc `claude/code/DLC_6in_Nacelle.FCMacro`. Outputs on the user's laptop in `DLC_6in_stand\nacelle\`: `DLC_6in_Nacelle.FCStd` (10 print parts laid out, plus a D0 reference assembly with motor and rotor envelopes), per part `<name>.step` (as installed, z = 0 at the motor mid-plane) and `<name>_print.stl` (print orientation), `build_report.txt` | Dec 6. All 10 parts single valid solids, all fit the P1S; zero interference with the motors, rotor hubs and rotor discs. Model runs for the duct variants: project doc `claude/code/duct_variants_6in.py`. Section 13 |
 | 6 in stand CFD (OpenFOAM via CfdOF) | Scripts on the user's laptop in `DLC_6in_stand\cfd\scripts\` (run from the FreeCAD Python console); cases in `...\cfd\cases\` (D0), `cases_G2\`, `cases_L1\`; forces in each case's `postProcessing\forces_*\0\forces.dat`; copies of the main scripts in project docs `claude/code/cfd/` (paths made user-independent) | Dec 6–7. FreeCAD 1.1.4 + CfdOF, OpenFOAM 12 (blueCFD-Core 2024-1), MS-MPI. Section 13, CFD |
 | 6 in stand CFD images and ParaView scripts | Images on the user's laptop in `DLC_6in_stand\cfd\images\` (`lip_axial_velocity_D0_G2_L1.png`, `duct_axial_velocity_D0_G2_L1.png`, `duct_velocity_magnitude_D0_G2_L1.png`); ParaView scripts in `...\cfd\scripts\pv\` (`compare.py` loads all three cases side by side, `save2.py` re-saves the images; run from ParaView 5.11's View → Python Shell); copies in project docs `claude/code/cfd/pv/` | Dec 7. Section 13, CFD |
-| Reference website (findings by topic) | https://jasonbentley93.github.io/darpa-lift-2028-findings/ | Public, GitHub Pages, live since Nov 27. Home-page baseline, topic pages, assumptions panel, document conflicts (Open Items), decision history with superseded values, changelog. A commit appears on the site within minutes, no rebuild |
+| Reference website (findings by topic) | https://jasonbentley93.github.io/darpa-lift-2028-findings/ | Public, GitHub Pages, live since Nov 27. *Dec 7:* restyled as an encyclopedia article: a short main article (`content/article.md`) with an infobox, every statement footnoted to the topic page or source passage that justifies it (References and Notes at the bottom of each page), caveats moved to a Disclaimers page in the footer. Also a Baseline data page, the topic pages, document conflicts (Open Items), decision history with superseded values, changelog. A commit appears on the site within minutes, no rebuild |
 | Website repo | GitHub `JasonBentley93/darpa-lift-2028-findings` (public), https://github.com/JasonBentley93/darpa-lift-2028-findings | Findings in `content/*.md`, home-page numbers in `data/baseline.json`, public copies of the project docs and code in `sources/`. How to add a finding and the commit convention (`finding:` / `decision:` / `supersede:`): `UPDATING.md`. Edits to project docs do not reach the site until committed there. The public copies leave out the Pod Explorer link, local file paths and personal handles |
 | Pod Explorer web app | claude.ai artifact (private link) | 3D pod, sliders, live outputs, sweeps, rank, export. Republished Nov 19 to match the user guide |
 | Pod Explorer Windows app | `PodExplorer_1_0_0_portable` (rename to .exe), held by the user | Rebuilt Nov 19, unsigned |
