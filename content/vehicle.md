@@ -99,7 +99,7 @@ The sizing studies checked their component assumptions against manufacturers' da
 The sizing study's recommendations follow from these results:{{vf#recommendations}}
 
 1. **Find out the 2028 course first**, because it decides whether a wing is worth carrying at all. On a narrow lane, a slow, low-disk-loading aircraft like the 2026 winner is the better shape.
-2. **If the course has long straights, consider open tilt rotors of about 32–40 in** or a single rotor per duct, since the four-pod ducted design is about 14 lb over.
+2. **If the course has long straights, consider open tilt rotors of about 32–40 in** or a single rotor per duct, since the four-pod ducted design is about 14.5 lb over with the budgeted motors and about 19.6 lb over with the chosen ones.
 3. **Size the wing at about 2.0–2.5 m²** and cruise at 75–80 mph.
 4. **Fair the payload**, which saves more battery than the fairing weighs.
 5. **Use high-power cells** at about 200–210 Wh/kg on a straight course.

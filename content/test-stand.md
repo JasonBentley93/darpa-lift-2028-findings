@@ -110,6 +110,10 @@ The whole duct, coloured by total speed. The rotor zones look uniformly fast bec
 
 Cutaway of the baseline nacelle, with the front half of the duct removed. The cut face is coloured by flow speed and the rotors by surface pressure. The upper surfaces of the blades are blue because they are the low-pressure suction side that produces the lift; the lowest pressure, about −26 kPa, sits along the leading edges, beyond the colour scale's ±8 kPa.{{log#13}}
 
+![Streamlines through the D0 nacelle](assets/img/cfd/3d/D0_streamlines.png)
+
+Paths of the air through the baseline nacelle, coloured by speed, with the duct drawn see-through. The air speeds up as it is drawn in over the lip, passes through both rotors and leaves as a jet below the duct; the paths start on a ring 0.10 m above the nacelle.{{pv3d}}
+
 ![Near-wall flow below the inlet lip, D0 and L1](assets/img/cfd/3d/lip_closeup_D0_L1.png)
 
 Flow along the inside of the duct between the inlet lip and the top rotor, D0 on the left and L1 on the right, coloured by axial speed. In D0 the air follows the wall straight down into the rotor. In L1 a number of the paths slow down, wander sideways and turn back up toward the lip, shown in red, because the flow cannot stay attached around the sharp lip. This is the separation that costs L1 almost a quarter of its duct thrust.{{log#13}}

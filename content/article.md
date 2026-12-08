@@ -3,8 +3,8 @@
 ```infobox
 {
   "title": "Quad tilt-duct heavy-lift drone",
-  "image": "assets/img/cfd/duct_velocity_magnitude_D0_G2_L1.png",
-  "caption": "CFD sections through three versions of the 6 in sub-scale propulsion pod",
+  "image": "assets/img/cfd/3d/D0_cutaway.png",
+  "caption": "Cutaway of the 6 in sub-scale propulsion pod from the CFD simulation: flow speed on the cut, rotors coloured by surface pressure",
   "sections": [
     {"head": "General", "rows": [
       ["Role", "Heavy-lift eVTOL drone"],
@@ -26,7 +26,7 @@
       ["Blades", "Printed PPA-CF, metal root insert"]
     ]},
     {"head": "Estimates", "rows": [
-      ["Aircraft weight", "About 69.5 lb (31.5 kg)"],
+      ["Aircraft weight", "About 74.6 lb (33.8 kg)"],
       ["Mission energy", "1.37 kWh straight course; about 8 kWh on the 2026 lane"]
     ]}
   ]
@@ -35,7 +35,7 @@
 
 The **quad tilt-duct heavy-lift drone** is a design for an entry in the DARPA Lift Challenge 2028. The competition rewards whichever aircraft can carry the most payload for its own weight, so every part of the design is judged on how much it adds to the empty aircraft.{{>mission#scoring-and-other-dlc-1-rules}} To score at all, the aircraft has to carry a 225 lb payload for 8 nautical miles and then fly another 2 nautical miles empty, while itself weighing no more than 55 lb, which means lifting about four times its own weight.{{>mission#the-two-legs}}
 
-The concept combines the hovering ability of a quadcopter with the efficiency of a fixed-wing aircraft. It takes off on four ducted fans pointing upward, then tilts them forward so that its wing-shaped pylons can carry the weight in cruise.{{>vehicle#layout}} The design is currently at the analysis and sub-scale testing stage. On current estimates it comes out at about 69.5 lb, roughly 14 lb over the limit, mainly because the ducts, motors and battery needed to hover at 280 lb add up to more than the weight allowance.{{>vehicle#does-it-close-under-55-lb}} How much energy it needs depends heavily on the shape of the 2028 course, which DARPA has not yet published.{{>mission#course}}
+The concept combines the hovering ability of a quadcopter with the efficiency of a fixed-wing aircraft. It takes off on four ducted fans pointing upward, then tilts them forward so that its wing-shaped pylons can carry the weight in cruise.{{>vehicle#layout}} The design is currently at the analysis and sub-scale testing stage. On current estimates it comes out at about 74.6 lb, roughly 20 lb over the limit, mainly because the ducts, motors and battery needed to hover at 280 lb add up to more than the weight allowance.{{>vehicle#does-it-close-under-55-lb}} How much energy it needs depends heavily on the shape of the 2028 course, which DARPA has not yet published.{{>mission#course}}
 
 ## Background
 
@@ -91,9 +91,15 @@ Because building and testing a full-size pod is expensive, the team designed a 6
 
 Before printing the test parts, the team simulated the airflow through the 6 in pod using computational fluid dynamics (CFD). For the baseline duct the simulation agreed with the rotor model's total thrust to within 4%, which suggests the model handles the overall balance of forces well.{{>test-stand#cfd-of-the-nacelle-dec-6-7}} It also revealed two things the model misses. A sharp inlet lip costs about three times as much as the model predicts, 15.8% more power against 5.6%, because of the flow separation described above. And the top rotor carries a larger share of the load than the model expects, which will affect how the two motors are balanced.{{>rotor-trade#cfd-check-dec-7}}
 
-![Flow at the inlet lip of three duct versions](assets/img/cfd/lip_axial_velocity_D0_G2_L1.png)
+![Streamlines through the baseline pod](assets/img/cfd/3d/D0_streamlines.png)
 
-Airflow at the inlet lip of the baseline duct (left), a duct with a wider tip gap (centre) and a duct with a sharp lip (right). Blue shows air flowing down into the duct; the red streak along the sharp lip shows air turning back up, where the flow has separated from the wall.{{>test-stand#cfd-images-dec-7}}
+Paths of the air through the baseline pod, coloured by speed, with the duct drawn see-through. The air speeds up as it is drawn in over the lip, passes through both rotors and leaves as a fast jet below the duct.{{>test-stand#cfd-in-3d-dec-7}}
+
+The simulation results were also drawn in three dimensions, which shows the separation at a sharp lip more clearly than a flat section does. Along the inside wall of the baseline duct the air runs straight down into the top rotor. Below the sharp lip, many of the flow paths slow down, wander sideways and turn back up toward the lip, and the share of the pod's thrust carried by the duct falls from 49% to 40%.{{>test-stand#cfd-in-3d-dec-7}}{{>test-stand#cfd-of-the-nacelle-dec-6-7}} An interactive version of the baseline scene can be [turned and zoomed in a web browser](assets/cfd3d/index.html).
+
+![Near-wall flow below the inlet lip, baseline and sharp lip](assets/img/cfd/3d/lip_closeup_D0_L1.png)
+
+Flow along the inside of the duct just below the inlet lip, for the baseline lip (left) and the sharp lip (right), coloured by vertical speed. Blue paths run down into the duct; the red ones below the sharp lip are turning back up, where the flow has separated from the wall.{{>test-stand#cfd-in-3d-dec-7}}
 
 ## Open questions
 
