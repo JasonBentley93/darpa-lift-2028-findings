@@ -2,13 +2,14 @@
 
 > Public copy of the project document `DARPA Lift 2028 Tilt-Duct Study Verified Findings.md`, updated Dec 7, 2026. Private links, local file paths and personal handles are removed.
 
-Nov 15, 2026 · *Corrections added Nov 27, 2026 from "Trade Study Verification Audit (Nov 27 2026)" (corrections 19–24 below; changed values marked, originals kept as superseded). Corrections 25–26 added Dec 2, 2026 from the website verification (design log section 12). Dec 7, 2026: CFD note on the lip radius (duct and nozzle geometry table).*
+Nov 15, 2026 · *Corrections added Nov 27, 2026 from "Trade Study Verification Audit (Nov 27 2026)" (corrections 19–24 below; changed values marked, originals kept as superseded). Corrections 25–26 added Dec 2, 2026 from the website verification (design log section 12). Dec 7, 2026: CFD note on the lip radius (duct and nozzle geometry table); aircraft weight with the proposed motors noted in the summary, mass budget, closure scenarios and recommendations.*
 
 This doc combines the chat conversation (Turns 1–9) and the agentic conversation (Turns 1–14). I checked the rule claims against DARPA's pages and the NASA slides, checked component claims against manufacturer pages, and reran every sizing figure in one consistent first-order model. Everything below is a first-order estimate, not test data.
 
 ## Summary
 
-**The concept doesn't close as configured.** With corrected numbers, the four-pod ducted coaxial tilt-duct comes out at about 69–70 lb at its best diameters (17–20.5 in), against a 55 lb limit. That's about 14 lb over. Even on the conversations' own numbers it's about 9 lb over. The agentic conversation's 47 lb for pods plus battery left 8 lb for the rest of the aircraft, but the chat conversation had already estimated that the wing, frame, tilt system, payload mount and avionics need about 16.8 lb.
+**The concept doesn't close as configured.** With corrected numbers, the four-pod ducted coaxial tilt-duct comes out at about 69–70 lb at its best diameters (17–20.5 in), against a 55 lb limit. That's about 14 lb over. Even on the conversations' own numbers it's about 9 lb over.
+- *Dec 7 (design log section 10):* these totals use the budgeted 6.6 kg of motors. With the proposed stock motors (8 × Hobbywing C8030-160KV = 8.92 kg, +2.3 kg = +5.1 lb) the 20.5 in design comes to about 74.6 lb, about 19.6 lb over. This is the current estimate; the budget table below is kept as the like-for-like comparison across diameters. The agentic conversation's 47 lb for pods plus battery left 8 lb for the rest of the aircraft, but the chat conversation had already estimated that the wing, frame, tilt system, payload mount and avionics need about 16.8 lb. The agentic conversation's 47 lb for pods plus battery left 8 lb for the rest of the aircraft, but the chat conversation had already estimated that the wing, frame, tilt system, payload mount and avionics need about 16.8 lb.
 
 **The course geometry may matter more than anything else.** The 2026 course wasn't a single climb and descent, as Turn 1 said. It was 12 loaded laps plus 3 unloaded laps in a lane 100 ft wide and 1,100 ft long. Each lap was about 2,025 ft, i.e. out and back. If 2028 reuses that lane for 8 nm, the aircraft makes about 48 loaded 180° turns inside 100 ft (24 laps) and never reaches wing-borne cruise. Loaded energy then rises from about 0.9 kWh to roughly 8 kWh (rough speed-profile check, correction 26), which would need several times the battery in the mass budget. The 2028 rules aren't out yet, and DARPA describes the 2028 course as "a new course design", so confirm this first.
 - *Superseded Nov 27:* "about 24 loaded 180° turns … Loaded energy then rises from about 0.9 kWh to about 3.3 kWh."
@@ -205,7 +206,8 @@ Motors: torque-scaled at 12 N·m/kg (U15 II data is about 10.3 N·m/kg at its 18
 | 22 in | 7.9 / 7.2 | 7.9 | 6.6 | 2.2 | 1.0 | 7.3 | 25.0 | 71.5 lb | **−16.5 lb** |
 | 24 in | 8.0 / 6.6 | 8.0 | 6.6 | 2.2 | 1.0 | 8.6 | 26.4 | 74.5 lb | **−19.5 lb** |
 
-- **Best ducted range: 17–20 in**, where it is flat at about 69 lb. Below about 17 in, battery power sets pack size and grows fast. Above about 21 in, duct mass grows fast.
+- **With the proposed motors (Dec 7, design log section 10):** 8 × C8030-160KV = 8.92 kg instead of 6.6 kg, so every row is about 2.3 kg (5.1 lb) heavier: 20.5 in comes to about 74.6 lb (−19.6 lb). 69.5 + (8.92 − 6.6) × 2.2046 = 69.5 + 5.1 = 74.6 lb.
+- **Best ducted range: 17–20 in**, where it is flat at about 69 lb (about 74 lb with the proposed motors). Below about 17 in, battery power sets pack size and grows fast. Above about 21 in, duct mass grows fast.
 - **Hard floor near 14 in** stands, now set by battery power and wiring current rather than motor mass.
 - **Comparison:** the agentic T13 had 47.0 lb for pods plus battery at 20.5 in. This model gives 53.1 lb, mostly from thicker ducts, ESC and wiring.
 - **This budget assumes the straight course (Nov 27; lane figures revised Dec 2).** On the reused lane, the rough speed-profile check (correction 26) gives about 8 kWh before reserve and about 10 kWh with the 20% reserve. At 210 Wh/kg that is about 46 kg of battery, against 7.9 kg here. Even the original 24-leg estimate (3.25 kWh loaded) implied over 20 kg. The check is quasi-steady (no transition dynamics, no edgewise duct losses), so run a proper mission simulation before drawing a final conclusion. On this estimate, though, no ducted tilt-duct closes on a reused lane, and energy rather than peak power sizes the battery.
@@ -217,6 +219,7 @@ Motors: torque-scaled at 12 N·m/kg (U15 II data is about 10.3 N·m/kg at its 18
 | --- | --- | --- |
 | Conversations' own figures (agentic T13 pods + battery 47.0 lb, plus chat T9 rest-of-aircraft 16.8 lb) | 63.8 lb | −8.8 lb |
 | Corrected baseline (above) | 69.5 lb | −14.5 lb |
+| Corrected baseline with the proposed motors (8 × C8030-160KV, 8.92 kg; Dec 7) | 74.6 lb | −19.6 lb |
 | Bare plates, no fairing | 72.0 lb | −17.0 lb |
 | Silicon-anode pack, 300 Wh/kg at 3 kW/kg (power-limited) | 86.2 lb | −31.2 lb |
 | Silicon-anode pack, 375 Wh/kg at 3.75 kW/kg | 79.4 lb | −24.4 lb |
@@ -255,7 +258,7 @@ A wing-borne aircraft at 80 mph needs a turn radius of about 75 m even at 60° o
 ## Recommendations
 
 1. **Get the 2028 course geometry first.** Lane width and lap structure decide whether a wing helps at all. If the 100 ft lane carries over, drop wing-borne cruise and optimize for low disk loading and efficient flight at 30–50 mph, as the 2026 winner did. On that course the loaded leg is about 48 turns and roughly 8 kWh, so energy, not peak power, sizes the battery, and the ducted design is far over the cap on this estimate.
-2. **If the course allows long straights, re-baseline to open tilt rotors (about 32–40 in, four rotors)** or a single-rotor-plus-stator duct, and run a component-level mass budget. The four-pod ducted coaxial design is about 14 lb over.
+2. **If the course allows long straights, re-baseline to open tilt rotors (about 32–40 in, four rotors)** or a single-rotor-plus-stator duct, and run a component-level mass budget. The four-pod ducted coaxial design is about 14.5 lb over with the budgeted motors and about 19.6 lb over with the proposed C8030-160KV motors (74.6 lb).
 3. **Size the wing at about 2.0–2.5 m²**, cruise at 75–80 mph, and budget 3–4 kg for it.
 4. **Fair the payload.** About 0.4 kg of fairing saves about 1.5 kg of battery.
 5. **Battery choice:** high-power tabless cells at about 200–210 Wh/kg beat high-energy cells on the straight course. Ask suppliers for 20–30 s pulse data at the peak hover current.

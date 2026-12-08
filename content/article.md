@@ -79,7 +79,7 @@ How much energy the mission needs depends almost entirely on the shape of the co
 
 ### Weight
 
-Adding up the ducts, motors, battery and about 7.5 kg for the rest of the aircraft, such as the wing, frame and electronics, gives a total of about 69.5 lb with 20.5 in ducts. With the heavier motors chosen since then, the estimate rises to 74.6 lb.{{>vehicle#duct-diameter-mass-budget}}{{>motor#packaging-and-mass}} Changing the duct size does not solve the problem. Smaller ducts need more power and therefore a heavier battery, while larger ducts weigh more themselves, so the total stays near 69 lb between 17 and 20 in.{{>vehicle#duct-diameter-mass-budget}} By comparison, four open tilting rotors of 32–40 in, without ducts, would come to about 54 lb, just under the limit, because they avoid the weight of the ducts and need less power for their larger area.{{>vehicle#does-it-close-under-55-lb}}
+Adding up the ducts, motors, battery and about 7.5 kg for the rest of the aircraft, such as the wing, frame and electronics, gives a total of about 74.6 lb with 20.5 in ducts, about 19.6 lb over the limit. The original budget gave 69.5 lb, but the motors chosen since then weigh 2.3 kg more than it allowed.{{>vehicle#does-it-close-under-55-lb}}{{>motor#packaging-and-mass}} Changing the duct size does not solve the problem. Smaller ducts need more power and therefore a heavier battery, while larger ducts weigh more themselves, so the total barely changes between 17 and 20 in.{{>vehicle#duct-diameter-mass-budget}} By comparison, four open tilting rotors of 32–40 in, without ducts, would come to about 54 lb, just under the limit, because they avoid the weight of the ducts and need less power for their larger area.{{>vehicle#does-it-close-under-55-lb}}
 
 ## Testing
 

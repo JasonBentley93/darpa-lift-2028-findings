@@ -12,7 +12,7 @@ Each pod is a 20.5 in duct containing two counter-rotating rotors, each turned b
 
 ## Does it close under 55 lb?
 
-The central question for the concept is whether the aircraft can be built within the 55 lb limit. On current estimates it cannot: the ducted design comes to about 69.5 lb with 20.5 in ducts, about 14.5 lb over.{{vf#diameter-sweep-mass-budget}} With the stronger motors chosen later, the total rises to about 74.6 lb.{{motor#revision-2}}{{log#10}}{{!course}}
+The central question for the concept is whether the aircraft can be built within the 55 lb limit. On current estimates it cannot: with 20.5 in ducts and the chosen motors the ducted design comes to about 74.6 lb, about 19.6 lb over.{{log#10}}{{!course}} The original mass budget, made before the motors were chosen, gave 69.5 lb; the difference is the motors, which weigh 8.92 kg against the 6.6 kg budgeted, adding about 5.1 lb.{{vf#diameter-sweep-mass-budget}}{{motor#revision-2}}
 
 The overrun comes mainly from the cost of hovering at 280 lb. The ducts, motors, controllers and battery needed to hold that weight in the air take up most of the allowance, which leaves too little for the wing, frame, tilt mechanism, payload mount and electronics, which together need about 7.5 kg.{{vf#summary}}
 
@@ -37,7 +37,7 @@ At the chosen 20.5 in the aircraft needs about 42.1 kW from its battery to hover
 
 ## Duct diameter: mass budget
 
-Adding up every component for each duct size shows a broad minimum. Below about 17 in the battery must grow to deliver the extra hover power, and the weight rises quickly; above about 21 in the ducts themselves become the heaviest item. Between 17 and 20 in the total is almost flat at about 69 lb, still about 14 lb over the limit.{{vf#diameter-sweep-mass-budget}}
+Adding up every component for each duct size shows a broad minimum. Below about 17 in the battery must grow to deliver the extra hover power, and the weight rises quickly; above about 21 in the ducts themselves become the heaviest item. Between 17 and 20 in the total is almost flat at about 69 lb, still about 14 lb over the limit.{{vf#diameter-sweep-mass-budget}} These totals use the budgeted 6.6 kg of motors so that the sizes can be compared on the same basis; with the chosen motors every size is about 5.1 lb heavier, which puts the 20.5 in design at about 74.6 lb.{{log#10}}
 
 ```chart
 {"type":"line","title":"Aircraft weight by duct diameter","x":{"column":"Dia.","label":"Duct diameter (in)"},"y":{"label":"Aircraft weight (lb)","unit":"lb","min":50},"series":[{"column":"Aircraft total","name":"Aircraft total"}],"ref":{"value":55,"label":"55 lb limit"},"table":"next"}
