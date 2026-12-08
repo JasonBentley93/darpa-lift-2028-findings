@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nacelle CFD in 3D (D0 baseline) - Lift 2028</title>
+<style>
+  html, body { margin: 0; height: 100%; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #202122; }
+  #view { position: fixed; inset: 0; background: #fff; }
+  .panel { position: fixed; top: 12px; left: 12px; z-index: 2; max-width: 330px; background: rgba(248, 249, 250, 0.94);
+           border: 1px solid #a2a9b1; padding: 10px 14px; font-size: 14px; line-height: 1.45; }
+  .panel h1 { font-family: "Linux Libertine", Georgia, Times, serif; font-weight: normal; font-size: 21px; margin: 0 0 6px; }
+  .panel p { margin: 6px 0; }
+  .panel label { display: block; margin: 2px 0; cursor: pointer; }
+  .panel button { margin-top: 6px; font-size: 13px; padding: 3px 10px; cursor: pointer; }
+  .panel a { color: #3366cc; text-decoration: none; }
+  .bar { margin: 8px 0 2px; font-size: 12px; }
+  .grad { height: 12px; border: 1px solid #a2a9b1; }
+  .ticks { display: flex; justify-content: space-between; font-size: 11px; color: #54595d; }
+  #status { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 2; font-size: 14px; color: #54595d; }
+  @media (max-width: 600px) { .panel { max-width: none; right: 12px; font-size: 13px; } }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/vtk.js@38.2.13/vtk.js"></script>
+</head>
+<body>
+<div id="view"></div>
+<div class="panel">
+  <h1>Nacelle CFD in 3D</h1>
+  <p>Baseline duct D0 of the 6&nbsp;in test stand at the loaded-hover trim, from the December 7 simulation. Drag to rotate, scroll to zoom, shift-drag to pan.</p>
+  <label><input type="checkbox" data-part="streamlines" checked> Streamlines, coloured by flow speed</label>
+  <label><input type="checkbox" data-part="rotors" checked> Rotors, coloured by surface pressure</label>
+  <label><input type="checkbox" data-part="duct" checked> Duct and centre body (see-through)</label>
+  <button id="reset">Reset view</button>
+  <div class="bar">Flow speed (m/s)</div>
+  <div class="grad" style="background: linear-gradient(to right,#30123b,#4662d7,#36aaf9,#1ae4b6,#72fe5e,#c8ef34,#faba39,#f66b19,#ca2a04,#7a0403)"></div>
+  <div class="ticks"><span>0</span><span>25</span><span>50</span></div>
+  <div class="bar">Blade surface pressure (Pa)</div>
+  <div class="grad" style="background: linear-gradient(to right,#3b4cc0,#dddddd,#b40426)"></div>
+  <div class="ticks"><span>&minus;8,000</span><span>0</span><span>+8,000</span></div>
+  <p><a href="../../#/test-stand/cfd-of-the-nacelle-dec-6-7">&larr; Back to the test stand page</a></p>
+</div>
+<div id="status">Loading the scene (about 6 MB)&hellip;</div>
+<script>
+(function () {
+  var status = document.getElementById('status');
+  var fsrw = vtk.Rendering.Misc.vtkFullScreenRenderWindow.newInstance({
+    rootContainer: document.getElementById('view'),
+    containerStyle: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
+    background: [1, 1, 1]
+  });
+  var renderer = fsrw.getRenderer();
+  var rw = fsrw.getRenderWindow();
+  var home = { focalPoint: [0, 0, -0.07], position: [0.42, -0.30, 0.18], viewUp: [0, 0, 1] };
+  function resetView() {
+    var c = renderer.getActiveCamera();
+    c.setFocalPoint.apply(c, home.focalPoint); c.setPosition.apply(c, home.position); c.setViewUp.apply(c, home.viewUp);
+    c.setViewAngle(30); renderer.resetCameraClippingRange(); rw.render();
+  }
+  var parts = {};
+  function partOf(item) {
+    var n = (item.name || '').toLowerCase(), m = item.actor.getMapper && item.actor.getMapper();
+    var arr = m && m.getColorByArrayName ? m.getColorByArrayName() : '';
+    if (arr === 'U' || n.indexOf('stream') >= 0) return 'streamlines';
+    if (arr === 'p_Pa') return 'rotors';
+    return 'duct';
+  }
+  fetch('D0_scene.vtkjs').then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.arrayBuffer();
+  }).then(function (buf) {
+    var helper = vtk.IO.Core.DataAccessHelper.get('zip', {
+      zipContent: buf,
+      callback: function () {
+        var loader = vtk.IO.Core.vtkHttpSceneLoader.newInstance({ renderer: renderer, dataAccessHelper: helper });
+        loader.setUrl('index.json');
+        loader.onReady(function () {
+          loader.getScene().forEach(function (item) {
+            var p = partOf(item);
+            (parts[p] = parts[p] || []).push(item.actor);
+            var m = item.actor.getMapper(), prop = item.actor.getProperty();
+            if (p === 'streamlines') {
+              prop.setLineWidth(2);
+              var lut = m.getLookupTable();
+              if (lut && lut.setVectorModeToMagnitude) lut.setVectorModeToMagnitude();
+            } else if (p === 'duct') {
+              m.setScalarVisibility(false);
+              prop.setColor(0.78, 0.79, 0.82); prop.setOpacity(0.25);
+            }
+          });
+          resetView();
+          status.textContent = '';
+        });
+      }
+    });
+  }).catch(function (e) { status.textContent = 'Could not load the scene: ' + e.message; });
+  Array.prototype.forEach.call(document.querySelectorAll('input[data-part]'), function (box) {
+    box.addEventListener('change', function () {
+      (parts[box.dataset.part] || []).forEach(function (a) { a.setVisibility(box.checked); });
+      rw.render();
+    });
+  });
+  document.getElementById('reset').addEventListener('click', resetView);
+})();
+</script>
+</body>
+</html>

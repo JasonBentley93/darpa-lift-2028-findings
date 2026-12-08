@@ -104,6 +104,20 @@ The whole duct, coloured by the speed along the axis. All three ducts have a slo
 
 The whole duct, coloured by total speed. The rotor zones look uniformly fast because the solver reports the speed there including the swirl from the rotors; the jet leaves the duct at about 40 m/s.{{log#13}}
 
+### CFD in 3D (Dec 7)
+
+![Cutaway of the D0 nacelle](assets/img/cfd/3d/D0_cutaway.png)
+
+Cutaway of the baseline nacelle, with the front half of the duct removed. The cut face is coloured by flow speed and the rotors by surface pressure. The upper surfaces of the blades are blue because they are the low-pressure suction side that produces the lift; the lowest pressure, about −26 kPa, sits along the leading edges, beyond the colour scale's ±8 kPa.{{log#13}}
+
+![Near-wall flow below the inlet lip, D0 and L1](assets/img/cfd/3d/lip_closeup_D0_L1.png)
+
+Flow along the inside of the duct between the inlet lip and the top rotor, D0 on the left and L1 on the right, coloured by axial speed. In D0 the air follows the wall straight down into the rotor. In L1 a number of the paths slow down, wander sideways and turn back up toward the lip, shown in red, because the flow cannot stay attached around the sharp lip. This is the separation that costs L1 almost a quarter of its duct thrust.{{log#13}}
+
+The same results were also drawn in three dimensions, which makes the rotors and the flow through the duct easier to picture than a flat section does. The views were made in ParaView for the baseline duct D0 and the small-lip duct L1, with the same colour scales for both.{{pv3d}}{{log#13}} An [interactive version of the D0 scene](assets/cfd3d/index.html) can be turned and zoomed in a web browser.{{pvexport3d}}
+
+The streamlines in the interactive view show the job the two rotors share. Air drawn in over the lip is set spinning by the top rotor, and because the bottom rotor turns the other way it takes most of that spin back out, recovering energy that a single rotor would leave in its wake. That is one of the reasons a counter-rotating pair suits a duct.{{trade#part-1-physics-background}}
+
 ### Running and viewing the CFD
 
 Each case takes about 2–2.5 hours on 12 processor cores. The project's scripts build the geometry, set up the case and add the rotor zones, wall conditions and force output.{{cfdgeom}}{{cfdcase}}{{cfdsolve}}{{log#13}} To view the results in ParaView, the case has to be opened as a decomposed case, and the data fields only appear after the first Apply, since the reader selects none by default.{{log#13}}
