@@ -33,72 +33,74 @@
 }
 ```
 
-The **quad tilt-duct heavy-lift drone** is a design for an entry in the DARPA Lift Challenge 2028, a competition scored on the ratio of payload to aircraft weight.{{>mission#scoring-and-other-dlc-1-rules}} The aircraft must carry a 225 lb payload over 8 nautical miles and then fly 2 nautical miles empty, while weighing 55 lb or less.{{>mission#the-two-legs}} It lifts off on four ducted fans pointing upward, tilts them forward for cruise, and uses its pylons as wings.{{>vehicle#layout}}
+The **quad tilt-duct heavy-lift drone** is a design for an entry in the DARPA Lift Challenge 2028. The competition rewards whichever aircraft can carry the most payload for its own weight, so every part of the design is judged on how much it adds to the empty aircraft.{{>mission#scoring-and-other-dlc-1-rules}} To score at all, the aircraft has to carry a 225 lb payload for 8 nautical miles and then fly another 2 nautical miles empty, while itself weighing no more than 55 lb, which means lifting about four times its own weight.{{>mission#the-two-legs}}
 
-The design is at the analysis and sub-scale testing stage. Its estimated weight is about 69.5 lb, roughly 14 lb over the limit,{{>vehicle#does-it-close-under-55-lb}} and its energy need depends on the 2028 course, which DARPA has not yet published.{{>mission#course}}
+The concept combines the hovering ability of a quadcopter with the efficiency of a fixed-wing aircraft. It takes off on four ducted fans pointing upward, then tilts them forward so that its wing-shaped pylons can carry the weight in cruise.{{>vehicle#layout}} The design is currently at the analysis and sub-scale testing stage. On current estimates it comes out at about 69.5 lb, roughly 14 lb over the limit, mainly because the ducts, motors and battery needed to hover at 280 lb add up to more than the weight allowance.{{>vehicle#does-it-close-under-55-lb}} How much energy it needs depends heavily on the shape of the 2028 course, which DARPA has not yet published.{{>mission#course}}
 
 ## Background
 
-DARPA's Lift Challenge rewards the highest payload-to-weight ratio over a set distance.{{>mission#scoring-and-other-dlc-1-rules}} The 2026 event was won by a conventional electric helicopter carrying 112.4 lb on a 29.3 lb airframe, a ratio of 3.84:1; no team reached 4:1.{{>mission#2026-results}} The 2028 event doubles the minimum payload to 220 lb and extends the course to 10 nautical miles, 8 loaded and 2 unloaded.{{>mission#rules-baseline}}
+DARPA's Lift Challenge scores each aircraft on its payload divided by its own weight, which pushes teams toward very light airframes rather than fast ones.{{>mission#scoring-and-other-dlc-1-rules}} In the 2026 event the winner was a conventional electric helicopter that carried 112.4 lb on a 29.3 lb airframe, a ratio of 3.84 to 1. No team reached 4 to 1, the ratio that a 55 lb aircraft now needs.{{>mission#2026-results}} The 2028 event raises the bar further: it doubles the minimum payload to 220 lb and stretches the course to 10 nautical miles, 8 of them loaded.{{>mission#rules-baseline}}
 
-The team's design point is a 225 lb payload, for a gross weight of 280 lb and a hover thrust of 70 lbf (311 N) per pod.{{>mission#design-load-and-gross-weight}}{{!gross}}
+The team sizes the aircraft for a 225 lb payload, slightly above the minimum. Together with the 55 lb aircraft that gives a gross weight of 280 lb, so each of the four pods has to produce about 70 lbf (311 N) of thrust to hover.{{>mission#design-load-and-gross-weight}}{{!gross}}
 
 ## Design
 
 ### Layout
 
-Four propulsion pods sit at the corners of a quadcopter layout. For takeoff and landing they point upward; in cruise they rotate 90° so their thrust points forward, and the airfoil-shaped pylons carry part of the weight.{{>vehicle#layout}} A wing of about 2.0–2.5 m² is needed to cruise at 75–80 mph.{{>vehicle#wing-and-cruise}}
+The aircraft uses four propulsion pods arranged like a quadcopter. During takeoff and landing they point straight up, and the aircraft is controlled by varying the thrust of each pod. Once it is moving, the pods rotate forward by 90° so that their thrust drives the aircraft ahead, and the pylons that hold them, shaped as airfoils, start to carry the weight like a wing.{{>vehicle#layout}} Because a wing that is too small would stall before reaching cruising speed, the analysis calls for about 2.0–2.5 m² of lifting area, which lets the aircraft cruise efficiently at 75–80 mph.{{>vehicle#wing-and-cruise}}
 
 ### Propulsion pods
 
-Each pod is a 20.5 in duct holding two counter-rotating rotors. The duct has a rounded inlet lip of 0.07 duct diameters, a slightly flared exit and a 1.9 mm gap at the blade tips.{{>pod-baseline#geometry-and-loads}}
+Each pod is a 20.5 in duct holding two rotors that spin in opposite directions. The duct does more than protect the blades: its rounded inlet lip acts like a ring-shaped wing, and the air accelerating over it produces roughly half of the pod's thrust. To work well the lip has to be smoothly rounded, the exit slightly flared, and the gap between the blade tips and the duct wall kept very small, here about 1.9 mm, so that little air leaks around the tips.{{>pod-baseline#geometry-and-loads}}
 
-A study of 108 rotor pairings found that splitting blade count, pitch and chord between the two rotors changes thrust by less than 1.4%.{{>rotor-trade#bottom-line}} The chosen pair, a 4-blade top rotor at 25.5° and an 8-blade bottom rotor at 22.5°, gives up 0.3% of thrust against the best case so that both rotors run at almost the same speed and torque on identical motors.{{>pod-baseline#rotor-pair}} Toroidal (looped) rotors were rejected because the duct already provides most of their benefit.{{>rotor-trade#bottom-line}}
+Choosing the rotors involved a study of 108 different pairings, varying the number of blades, their pitch and their width on each rotor. Because the duct forces both rotors to pass the same air, the pairings ended up within 1.4% of each other in thrust, too close to choose between on performance.{{>rotor-trade#bottom-line}} The team therefore picked the pair that makes the hardware simplest: a 4-blade top rotor at 25.5° and an 8-blade bottom rotor at 22.5°. It gives up only 0.3% of thrust against the best pairing, but both rotors turn at almost the same speed and torque, so both can use the same motor.{{>pod-baseline#rotor-pair}} Looped, or toroidal, rotors were also studied and rejected. Their main advantage is removing the vortex at each blade tip, but inside a tight duct that vortex is already mostly suppressed, so they would add drag without much benefit.{{>rotor-trade#bottom-line}}
 
-The duct's shape matters far more than the rotors'. Tip gap and inlet lip are the largest levers on efficiency.{{>pod-baseline#what-drives-performance}} Simulation of a scale model showed that a sharp lip lets the flow separate and costs about 16% more power, so the lip is kept at 0.07 diameters or larger.{{>test-stand#cfd-of-the-nacelle-dec-6-7}}
+The study's clearest finding is that the shape of the duct matters far more than the choice of rotors. Over the range studied, tightening the tip gap improves efficiency by about 19% and rounding the inlet lip by about 9%, far more than any change of rotors.{{>pod-baseline#what-drives-performance}} A computer simulation of a scale model later showed the lip to be even more important than expected: with a sharp lip, the air separates from the inside wall instead of following it, and the pod needs about 16% more power for the same thrust. For that reason the lip radius is kept at 7% of the duct diameter or more.{{>test-stand#cfd-of-the-nacelle-dec-6-7}}
 
 ### Motors
 
-Both rotors in each pod use a Hobbywing C8030-160KV motor on a 12-cell battery bus.{{>motor#proposed-motor}} It is the strongest stock motor that fits inside the duct's centre body, with a maximum of 11.0 N·m against a hover need of 9.5–10.4 N·m per rotor.{{>motor#requirement-per-rotor}}{{!fm}} Eight of them weigh 8.9 kg, 2.3 kg more than the original budget.{{>motor#packaging-and-mass}}
+Each rotor is driven by its own Hobbywing C8030-160KV motor, running on a 12-cell battery.{{>motor#proposed-motor}} The motor has to fit inside the small body at the centre of the duct, which limits its diameter, and within that size it is the strongest standard motor available. It can deliver up to 11.0 N·m of torque, while hovering at full load needs about 9.5–10.4 N·m per rotor. That leaves enough margin for steady hover, but only a little for manoeuvring.{{>motor#requirement-per-rotor}}{{!fm}} The extra strength comes at a cost in weight: eight of these motors weigh 8.9 kg, about 2.3 kg more than the original weight budget allowed for.{{>motor#packaging-and-mass}}
 
 ### Blades
 
-The blades taper to 60% of their root chord at the tip and thin from 16% to 9% of chord. The taper hardly changes thrust but cuts blade stress three- to eightfold.{{>pod-baseline#blade-shape}} Flight blades are printed in carbon-filled polyphthalamide (PPA-CF), each with a metal root insert and a bonded carbon spar; the 48 blades weigh 1.76 kg in total.{{>pod-baseline#manufacturing}}
+The blades narrow from root to tip, ending at 60% of their root width, and they become thinner toward the tip, from 16% to 9% of their width. Making the blades this way barely changes the thrust, but because most of the bending and pulling force is concentrated near the root, it cuts the stress in the blade by a factor of three to eight.{{>pod-baseline#blade-shape}} The flight blades are 3D-printed in a carbon-fibre-filled nylon-type plastic (PPA-CF), chosen because it is the stiffest material the team can print. Each blade has a metal insert at the root and a bonded carbon rod running along its length to carry the high spinning loads into the hub, and the full set of 48 blades weighs 1.76 kg.{{>pod-baseline#manufacturing}}
 
 ## Performance
 
 ### Hover power
 
-Hovering at 280 lb takes 38.0 kW at the rotor shafts, or 43.2 kW from the battery.{{>pod-baseline#operating-points-practical-pick}}{{!fm}} The rotor model predicts about a quarter less,{{>rotor-trade#bottom-line}} but over-predicted the only comparable published test by 34%.{{>rotor-trade#validation}}
+Hovering is the most power-hungry part of the flight, and the power it takes depends on how much air the fans can move and how efficiently they move it. Momentum theory gives the minimum possible power for holding up a given weight with a given fan area; real fans need more because of drag on the blades and other losses. The design assumes the pods achieve 80% of that ideal, close to the 76% assumed in a NASA study of a much larger ducted-fan aircraft.{{>vehicle#nasa-reference-and-scaling}}{{!fm}} On that basis, hovering at 280 lb takes about 38.0 kW at the rotor shafts. Some energy is also lost as heat in the motors, speed controllers and wiring, so the battery has to supply about 43.2 kW.{{>pod-baseline#operating-points-practical-pick}}
+
+The team's rotor model predicts that about a quarter less power would be needed.{{>rotor-trade#bottom-line}} It is not used for sizing, because when it was checked against the one published test of a similar ducted fan it overestimated that fan's efficiency by 34%, probably because small blades suffer more drag than the model allows for.{{>rotor-trade#validation}}
 
 ### Energy and course
 
-On a straight course the full mission needs 1.37 kWh, or 1.65 kWh with reserve.{{>vehicle#duct-diameter-power-and-energy}} If the 2026 lane is reused, the loaded leg becomes about 48 short legs with tight turns: energy rises to about 8 kWh and the battery to about 46 kg.{{>mission#energy-for-both-legs}}{{!course}} Each 15 m turn at 25 mph needs about 1.21 times hover thrust.{{>mission#energy-for-both-legs}}
+How much energy the mission needs depends almost entirely on the shape of the course. On a long straight course the aircraft spends most of its time cruising on its wing, which takes little power, so the whole mission needs only about 1.37 kWh, or 1.65 kWh with a reserve.{{>vehicle#duct-diameter-power-and-energy}} If DARPA reuses the narrow 2026 lane, the picture changes completely. The loaded leg then becomes about 48 short runs, each ending in a tight turn, so the aircraft rarely reaches cruising speed and spends much of its time hovering or accelerating. That raises the energy need to about 8 kWh and the battery to about 46 kg, far more than the weight limit allows.{{>mission#energy-for-both-legs}}{{!course}} The turns themselves are also demanding: banking around a 15 m radius at 25 mph needs about 1.21 times the thrust of a hover.{{>mission#energy-for-both-legs}}
 
 ### Weight
 
-With ducts, motors, battery and a 7.5 kg remainder of aircraft, the design comes to about 69.5 lb at 20.5 in, or 74.6 lb with the chosen motors.{{>vehicle#duct-diameter-mass-budget}}{{>motor#packaging-and-mass}} The ducted layout is lightest between 17 and 20 in, at about 69 lb.{{>vehicle#duct-diameter-mass-budget}} Four open tilt rotors of 32–40 in come to about 54 lb, under the limit.{{>vehicle#does-it-close-under-55-lb}}
+Adding up the ducts, motors, battery and about 7.5 kg for the rest of the aircraft, such as the wing, frame and electronics, gives a total of about 69.5 lb with 20.5 in ducts. With the heavier motors chosen since then, the estimate rises to 74.6 lb.{{>vehicle#duct-diameter-mass-budget}}{{>motor#packaging-and-mass}} Changing the duct size does not solve the problem. Smaller ducts need more power and therefore a heavier battery, while larger ducts weigh more themselves, so the total stays near 69 lb between 17 and 20 in.{{>vehicle#duct-diameter-mass-budget}} By comparison, four open tilting rotors of 32–40 in, without ducts, would come to about 54 lb, just under the limit, because they avoid the weight of the ducts and need less power for their larger area.{{>vehicle#does-it-close-under-55-lb}}
 
 ## Testing
 
 ### Sub-scale stand
 
-A 6 in model of one pod (0.29 scale) runs at full-size tip speed on a static load-cell stand.{{>test-stand#scale-and-operating-points}} It is designed to compare 5 rotor designs in 25 pairings with 6 duct variants, 150 configurations in all,{{>test-stand#nacelle-and-duct-variants}} using two Hobbywing XRotor 2807 motors and printed rotors and ducts.{{>test-stand#motor-and-controller}}
+Because building and testing a full-size pod is expensive, the team designed a 6 in model of one pod, about 0.29 times full size, to compare designs against each other on a bench. The model spins its blades at the same tip speed as the full-size pod, so the airflow and blade stresses are similar, and it sits on a load-cell stand that measures its thrust and torque without flying.{{>test-stand#scale-and-operating-points}} The pod is built from interchangeable parts, so 5 rotor designs can be tried in 25 top-and-bottom pairings, each with 6 different duct shapes, 150 combinations in all.{{>test-stand#nacelle-and-duct-variants}} It uses two small Hobbywing XRotor 2807 motors, chosen as scaled-down counterparts of the flight motors, and its rotors and ducts are 3D-printed.{{>test-stand#motor-and-controller}}
 
 ### Simulation
 
-Computational fluid dynamics (CFD) of the 6 in pod matched the rotor model's total thrust within 4% for the baseline duct.{{>test-stand#cfd-of-the-nacelle-dec-6-7}} It found the sharp-lip penalty about three times the model's (15.8% against 5.6%) and a larger share of the load on the top rotor.{{>rotor-trade#cfd-check-dec-7}}
+Before printing the test parts, the team simulated the airflow through the 6 in pod using computational fluid dynamics (CFD). For the baseline duct the simulation agreed with the rotor model's total thrust to within 4%, which suggests the model handles the overall balance of forces well.{{>test-stand#cfd-of-the-nacelle-dec-6-7}} It also revealed two things the model misses. A sharp inlet lip costs about three times as much as the model predicts, 15.8% more power against 5.6%, because of the flow separation described above. And the top rotor carries a larger share of the load than the model expects, which will affect how the two motors are balanced.{{>rotor-trade#cfd-check-dec-7}}
 
 ![Flow at the inlet lip of three duct versions](assets/img/cfd/lip_axial_velocity_D0_G2_L1.png)
 
-Flow at the inlet lip of the baseline duct (left), a wider tip gap (centre) and a sharp lip (right); red marks flow reversing along the sharp lip.{{>test-stand#cfd-images-dec-7}}
+Airflow at the inlet lip of the baseline duct (left), a duct with a wider tip gap (centre) and a duct with a sharp lip (right). Blue shows air flowing down into the duct; the red streak along the sharp lip shows air turning back up, where the flow has separated from the wall.{{>test-stand#cfd-images-dec-7}}
 
 ## Open questions
 
-- The 2028 course geometry, which decides whether a wing helps and what sizes the battery.{{>open-items#decisions-waiting}}
-- A full-size bench test of one ducted rotor, to measure hover efficiency and motor torque.{{>motor#bench-decision-gate}}
-- The thrust margin needed for gusts and turns.{{>open-items#decisions-waiting}}
-- Whether four open rotors should replace the ducts.{{>open-items#decisions-waiting}}
+- **The 2028 course.** Its shape decides whether a wing is worth its weight and whether energy or peak power sets the size of the battery.{{>open-items#decisions-waiting}}
+- **Full-size efficiency.** A bench test of one full-size ducted rotor would measure the real hover efficiency and motor torque, and replace the assumed 80%.{{>motor#bench-decision-gate}}
+- **Thrust margin.** The aircraft needs spare thrust to handle gusts and turns, and how much is still to be worked out from a flight simulation.{{>open-items#decisions-waiting}}
+- **Ducts or open rotors.** Because open rotors come in under the weight limit on paper, the team still has to decide whether to keep the ducts.{{>open-items#decisions-waiting}}
 
 ## See also
 
