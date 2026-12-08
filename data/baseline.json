@@ -1,135 +1,614 @@
 {
-  "as_of": "2026-12-07",
-  "status": {
-    "text": "The ducted aircraft does not close: about 74.6 lb with the proposed motors against a 55 lb cap, about 19.6 lb over.",
-    "src": ["log#10", "motor#recommendation-hobbywing"],
-    "assume": ["course", "gross"]
-  },
-  "groups": [
-    {
-      "title": "Mission",
-      "link": "mission",
-      "columns": ["", "Value"],
-      "rows": [
-        {"cells": ["Loaded leg", "225 lb payload, 8 nm"], "src": ["brief#mission-requirements"]},
-        {"cells": ["Unloaded leg", "0 lb payload, 2 nm"], "src": ["brief", "log#9"]},
-        {"cells": ["Aircraft weight, without payload", "less than 55 lb"], "src": ["rules#3"]},
-        {"cells": ["Aircraft mass now", "about 74.6 lb"], "src": ["log#10"], "assume": ["course"]}
-      ]
-    },
-    {
-      "title": "Rotor pair",
-      "link": "pod-baseline/rotor-pair",
-      "note": "Practical pick. Open decision against the best case (4 blades 22.5° over 8 blades 25.5°, 0.3% more thrust). Speeds are model trims; Dec 7 CFD puts more torque on the top rotor, so the real balanced speed ratio may be about 1.05–1.10.",
-      "columns": ["", "Top", "Bottom"],
-      "rows": [
-        {"cells": ["Blades", "4", "8"], "src": ["log#3"]},
-        {"cells": ["Pitch at 75% R", "25.5°", "22.5°"], "src": ["log#3"]},
-        {"cells": ["Chord, rectangular blade", "43.4 mm", "28.9 mm"], "src": ["log#3"]},
-        {"cells": ["Speed at 10 kW", "4,904 rpm", "4,839 rpm"], "src": ["log#3"]},
-        {"cells": ["Speed at 70 lbf", "4,410 rpm", "4,349 rpm"], "src": ["audit#reproduced"]}
-      ],
-      "assume": ["res"]
-    },
-    {
-      "title": "Motor",
-      "link": "motor",
-      "columns": ["", "Value"],
-      "rows": [
-        {"cells": ["Model, both rotors", "Hobbywing C8030-160KV (proposed, pending bench gate)"], "src": ["log#10"]},
-        {"cells": ["Supply", "12S"], "src": ["motor#recommendation-hobbywing"]},
-        {"cells": ["Size and mass", "Φ89.1 × 69.5 mm, 1,115 g"], "src": ["motor#recommendation-hobbywing"]},
-        {"cells": ["Highest published torque", "11.0 N·m at 7,032 rpm, 48 V, 201 A"], "src": ["log#10"]},
-        {"cells": ["Hover torque per rotor", "9.5–10.4 N·m"], "src": ["motor#per-rotor-requirements"], "assume": ["fm", "gross"]},
-        {"cells": ["Thrust headroom", "1.06–1.16×"], "src": ["motor#recommendation-hobbywing"], "assume": ["fm"]},
-        {"cells": ["Phase current at hover torque", "about 174–190 A"], "src": ["motor#recommendation-hobbywing"], "assume": ["fm"]}
-      ]
-    },
-    {
-      "title": "Hub, duct and blade",
-      "link": "pod-baseline/geometry-and-loads",
-      "columns": ["", "Value"],
-      "rows": [
-        {"cells": ["Duct inner diameter", "20.5 in (0.521 m)"], "src": ["log#2"]},
-        {"cells": ["Tip radius, tip gap", "258.4 mm, 0.75% R (about 1.9 mm)"], "src": ["log#2"]},
-        {"cells": ["Hub radius", "0.20 R = 51.7 mm"], "src": ["log#2"]},
-        {"cells": ["Inlet lip radius, exit area ratio", "0.07 D (keep ≥ 0.07 D), σ 1.10"], "src": ["log#2"], "note": "Dec 7 CFD: a 0.03 D lip costs +15.8% power at equal thrust."},
-        {"cells": ["Blade shape", "taper about 0.6; 15–16% thick at root, 9–10% at tip"], "src": ["log#6"], "assume": ["res"]},
-        {"cells": ["Top blade chord", "60.1 mm root, 36.0 mm tip"], "src": ["log#6"]},
-        {"cells": ["Bottom blade chord", "40.0 mm root, 24.0 mm tip"], "src": ["log#6"]},
-        {"cells": ["Material", "printed PPA-CF, metal root insert and carbon-rod spar"], "src": ["log#7"], "note": "Dec 7; pending fatigue coupon tests and proof spins. Was moulded carbon/epoxy."}
-      ]
-    },
-    {
-      "title": "Thrust per pod (4 pods)",
-      "link": "pod-baseline/operating-points-practical-pick",
-      "columns": ["", "Value"],
-      "rows": [
-        {"cells": ["Loaded hover", "70 lbf (311 N)"], "src": ["log#2"], "assume": ["gross"]},
-        {"cells": ["Unloaded hover", "13.75 lbf (61 N)"], "src": ["log#2"], "assume": ["gross"]},
-        {"cells": ["At 10 kW shaft, model", "86.87 lbf"], "src": ["log#3"], "assume": ["res"]},
-        {"cells": ["Control peak, 1.3× (assumed)", "91 lbf"], "src": ["motor#per-rotor-requirements"]}
-      ]
-    },
-    {
-      "title": "Hover power",
-      "link": "pod-baseline/operating-points-practical-pick",
-      "columns": ["", "FM 0.80 sizing", "BEMT model"],
-      "rows": [
-        {"cells": ["Loaded, per pod (shaft)", "9.51 kW", "7.24 kW"], "src": ["motor#method"], "assume": ["fm", "gross"], "at": 1},
-        {"cells": ["Loaded, four pods (shaft)", "38.0 kW", "28.9 kW"], "src": ["log#3"], "assume": ["fm", "gross"], "at": 1},
-        {"cells": ["Loaded, four pods (electrical)", "43.2 kW", "32.9 kW"], "src": ["log#3", "trade#part-4"], "assume": ["fm", "gross"], "at": 1},
-        {"cells": ["Unloaded", "0.42 kW per rotor", "0.636 kW per pod"], "src": ["motor#per-rotor-requirements", "trade#part-4"], "assume": ["fm"], "at": 1}
-      ]
-    },
-    {
-      "title": "Energy for both legs",
-      "link": "mission/energy-for-both-legs",
-      "note": "Straight course sized at 275 lb. Lane figures are a rough speed-profile check at 280 lb (Dec 2) and include takeoff and landing; the 1,000 ft corridor comes out about 2% higher.",
-      "columns": ["", "Straight course", "2026 lane reused"],
-      "rows": [
-        {"cells": ["Loaded, 8 nm", "climb 0.18 + cruise 0.88 + landing 0.18 kWh", "about 8 kWh (7–10)"], "src": ["vf#diameter-sweep-power", "log#12"], "assume": ["course", "fm"]},
-        {"cells": ["Unloaded, 2 nm", "0.13 kWh", "about 0.2 kWh"], "src": ["vf#diameter-sweep-power", "log#12"], "assume": ["course", "fm"]},
-        {"cells": ["Mission total", "1.37 kWh", "about 8 kWh"], "src": ["vf#diameter-sweep-power", "log#12"], "assume": ["course", "fm"]},
-        {"cells": ["With 20% reserve", "1.65 kWh", "about 10 kWh"], "src": ["vf#diameter-sweep-power", "log#12"], "assume": ["course", "fm"]},
-        {"cells": ["Battery", "7.9 kg", "about 46 kg at 210 Wh/kg"], "src": ["vf#diameter-sweep-mass-budget", "log#12"], "assume": ["course"]}
-      ]
-    },
-    {
-      "title": "Sub-scale test stand",
-      "link": "test-stand",
-      "note": "Static 6 in stand for ratio comparisons of rotors and ducts; not printed or tested yet.",
-      "columns": ["", "Value"],
-      "rows": [
-        {"cells": ["Duct and scale", "6 in (0.293 scale), Mach scaled"], "src": ["log#13"]},
-        {"cells": ["Motors", "Hobbywing XRotor 2807 1300KV, 6S, both rotors"], "src": ["log#13"]},
-        {"cells": ["Loaded-hover equivalent", "26.7 N at about 15,230 rpm"], "src": ["log#13"], "assume": ["fm"]},
-        {"cells": ["Configurations", "6 ducts × 25 rotor pairs = 150"], "src": ["log#13"]},
-        {"cells": ["CFD vs BEMT, D0 thrust", "25.6 N vs 26.7 N (−3.9%)"], "src": ["log#13"], "note": "Duct share 0.490 vs 0.481; rotor split differs."},
-        {"cells": ["CFD, 0.03 D lip (L1)", "+15.8% power at equal thrust (model +5.6%)"], "src": ["log#13"], "note": "Keep the full-size lip at 0.07 D or larger."}
-      ]
-    }
+ "as_of": "2026-12-07",
+ "status": {
+  "text": "The ducted aircraft does not yet close: with the proposed motors it weighs about 74.6 lb against the 55 lb limit, about 19.6 lb over.",
+  "src": [
+   "log#10",
+   "motor#recommendation-hobbywing"
   ],
-  "next": [
-    {
-      "text": "Bench a single 20.5 in ducted rotor: it anchors FM and decides the motor.",
-      "src": ["motor#bench-decision-gate"],
-      "link": "motor/bench-decision-gate"
-    },
-    {
-      "text": "Confirm the 2028 course geometry; a full lane-course mission simulation is still open.",
-      "src": ["log#9"],
-      "link": "open-items/work-to-do"
-    },
-    {
-      "text": "Choose best case or practical pick (recommendation: practical pick).",
-      "src": ["log#9"],
-      "link": "open-items/decisions-waiting"
-    },
-    {
-      "text": "Build the 6 in stand and measure the rotor trim ratio, the check that separates the model from CFD.",
-      "src": ["log#13"],
-      "link": "test-stand"
-    }
+  "assume": [
+   "course",
+   "gross"
   ]
+ },
+ "groups": [
+  {
+   "title": "Mission",
+   "link": "mission",
+   "columns": [
+    "",
+    "Value"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Loaded leg",
+      "225 lb payload, 8 nm"
+     ],
+     "src": [
+      "brief#mission-requirements"
+     ]
+    },
+    {
+     "cells": [
+      "Unloaded leg",
+      "0 lb payload, 2 nm"
+     ],
+     "src": [
+      "brief",
+      "log#9"
+     ]
+    },
+    {
+     "cells": [
+      "Aircraft weight, without payload",
+      "less than 55 lb"
+     ],
+     "src": [
+      "rules#3"
+     ]
+    },
+    {
+     "cells": [
+      "Aircraft mass now",
+      "about 74.6 lb"
+     ],
+     "src": [
+      "log#10"
+     ],
+     "assume": [
+      "course"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Rotor pair",
+   "link": "pod-baseline/rotor-pair",
+   "note": "The practical pick is the current choice. The best case (4 blades at 22.5° over 8 at 25.5°) makes about 0.3% more thrust, which is below what the model can resolve, so the decision stays open but leans to the simpler pair. The speeds are the model's balanced trims; because the December 7 CFD puts more torque on the top rotor, the real bottom-to-top speed ratio may be nearer 1.05–1.10.",
+   "columns": [
+    "",
+    "Top",
+    "Bottom"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Blades",
+      "4",
+      "8"
+     ],
+     "src": [
+      "log#3"
+     ]
+    },
+    {
+     "cells": [
+      "Pitch at 75% R",
+      "25.5°",
+      "22.5°"
+     ],
+     "src": [
+      "log#3"
+     ]
+    },
+    {
+     "cells": [
+      "Chord, rectangular blade",
+      "43.4 mm",
+      "28.9 mm"
+     ],
+     "src": [
+      "log#3"
+     ]
+    },
+    {
+     "cells": [
+      "Speed at 10 kW",
+      "4,904 rpm",
+      "4,839 rpm"
+     ],
+     "src": [
+      "log#3"
+     ]
+    },
+    {
+     "cells": [
+      "Speed at 70 lbf",
+      "4,410 rpm",
+      "4,349 rpm"
+     ],
+     "src": [
+      "audit#reproduced"
+     ]
+    }
+   ],
+   "assume": [
+    "res"
+   ]
+  },
+  {
+   "title": "Motor",
+   "link": "motor",
+   "columns": [
+    "",
+    "Value"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Model, both rotors",
+      "Hobbywing C8030-160KV (proposed, pending bench gate)"
+     ],
+     "src": [
+      "log#10"
+     ]
+    },
+    {
+     "cells": [
+      "Supply",
+      "12S"
+     ],
+     "src": [
+      "motor#recommendation-hobbywing"
+     ]
+    },
+    {
+     "cells": [
+      "Size and mass",
+      "Φ89.1 × 69.5 mm, 1,115 g"
+     ],
+     "src": [
+      "motor#recommendation-hobbywing"
+     ]
+    },
+    {
+     "cells": [
+      "Highest published torque",
+      "11.0 N·m at 7,032 rpm, 48 V, 201 A"
+     ],
+     "src": [
+      "log#10"
+     ]
+    },
+    {
+     "cells": [
+      "Hover torque per rotor",
+      "9.5–10.4 N·m"
+     ],
+     "src": [
+      "motor#per-rotor-requirements"
+     ],
+     "assume": [
+      "fm",
+      "gross"
+     ]
+    },
+    {
+     "cells": [
+      "Thrust headroom",
+      "1.06–1.16×"
+     ],
+     "src": [
+      "motor#recommendation-hobbywing"
+     ],
+     "assume": [
+      "fm"
+     ]
+    },
+    {
+     "cells": [
+      "Phase current at hover torque",
+      "about 174–190 A"
+     ],
+     "src": [
+      "motor#recommendation-hobbywing"
+     ],
+     "assume": [
+      "fm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hub, duct and blade",
+   "link": "pod-baseline/geometry-and-loads",
+   "columns": [
+    "",
+    "Value"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Duct inner diameter",
+      "20.5 in (0.521 m)"
+     ],
+     "src": [
+      "log#2"
+     ]
+    },
+    {
+     "cells": [
+      "Tip radius, tip gap",
+      "258.4 mm, 0.75% R (about 1.9 mm)"
+     ],
+     "src": [
+      "log#2"
+     ]
+    },
+    {
+     "cells": [
+      "Hub radius",
+      "0.20 R = 51.7 mm"
+     ],
+     "src": [
+      "log#2"
+     ]
+    },
+    {
+     "cells": [
+      "Inlet lip radius, exit area ratio",
+      "0.07 D (keep ≥ 0.07 D), σ 1.10"
+     ],
+     "src": [
+      "log#2"
+     ],
+     "note": "Dec 7 CFD: a 0.03 D lip costs +15.8% power at equal thrust."
+    },
+    {
+     "cells": [
+      "Blade shape",
+      "taper about 0.6; 15–16% thick at root, 9–10% at tip"
+     ],
+     "src": [
+      "log#6"
+     ],
+     "assume": [
+      "res"
+     ]
+    },
+    {
+     "cells": [
+      "Top blade chord",
+      "60.1 mm root, 36.0 mm tip"
+     ],
+     "src": [
+      "log#6"
+     ]
+    },
+    {
+     "cells": [
+      "Bottom blade chord",
+      "40.0 mm root, 24.0 mm tip"
+     ],
+     "src": [
+      "log#6"
+     ]
+    },
+    {
+     "cells": [
+      "Material",
+      "printed PPA-CF, metal root insert and carbon-rod spar"
+     ],
+     "src": [
+      "log#7"
+     ],
+     "note": "Dec 7; pending fatigue coupon tests and proof spins. Was moulded carbon/epoxy."
+    }
+   ]
+  },
+  {
+   "title": "Thrust per pod (4 pods)",
+   "link": "pod-baseline/operating-points-practical-pick",
+   "columns": [
+    "",
+    "Value"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Loaded hover",
+      "70 lbf (311 N)"
+     ],
+     "src": [
+      "log#2"
+     ],
+     "assume": [
+      "gross"
+     ]
+    },
+    {
+     "cells": [
+      "Unloaded hover",
+      "13.75 lbf (61 N)"
+     ],
+     "src": [
+      "log#2"
+     ],
+     "assume": [
+      "gross"
+     ]
+    },
+    {
+     "cells": [
+      "At 10 kW shaft, model",
+      "86.87 lbf"
+     ],
+     "src": [
+      "log#3"
+     ],
+     "assume": [
+      "res"
+     ]
+    },
+    {
+     "cells": [
+      "Control peak, 1.3× (assumed)",
+      "91 lbf"
+     ],
+     "src": [
+      "motor#per-rotor-requirements"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hover power",
+   "link": "pod-baseline/operating-points-practical-pick",
+   "columns": [
+    "",
+    "FM 0.80 sizing",
+    "BEMT model"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Loaded, per pod (shaft)",
+      "9.51 kW",
+      "7.24 kW"
+     ],
+     "src": [
+      "motor#method"
+     ],
+     "assume": [
+      "fm",
+      "gross"
+     ],
+     "at": 1
+    },
+    {
+     "cells": [
+      "Loaded, four pods (shaft)",
+      "38.0 kW",
+      "28.9 kW"
+     ],
+     "src": [
+      "log#3"
+     ],
+     "assume": [
+      "fm",
+      "gross"
+     ],
+     "at": 1
+    },
+    {
+     "cells": [
+      "Loaded, four pods (electrical)",
+      "43.2 kW",
+      "32.9 kW"
+     ],
+     "src": [
+      "log#3",
+      "trade#part-4"
+     ],
+     "assume": [
+      "fm",
+      "gross"
+     ],
+     "at": 1
+    },
+    {
+     "cells": [
+      "Unloaded",
+      "0.42 kW per rotor",
+      "0.636 kW per pod"
+     ],
+     "src": [
+      "motor#per-rotor-requirements",
+      "trade#part-4"
+     ],
+     "assume": [
+      "fm"
+     ],
+     "at": 1
+    }
+   ]
+  },
+  {
+   "title": "Energy for both legs",
+   "link": "mission/energy-for-both-legs",
+   "note": "The straight-course figures were sized at 275 lb. The lane figures come from a rough speed-profile check at 280 lb and include takeoff and landing; because the turns and accelerations repeat every 1,000 ft or so, they are much higher. The 1,000 ft corridor comes out about 2% above the lane.",
+   "columns": [
+    "",
+    "Straight course",
+    "2026 lane reused"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Loaded, 8 nm",
+      "climb 0.18 + cruise 0.88 + landing 0.18 kWh",
+      "about 8 kWh (7–10)"
+     ],
+     "src": [
+      "vf#diameter-sweep-power",
+      "log#12"
+     ],
+     "assume": [
+      "course",
+      "fm"
+     ]
+    },
+    {
+     "cells": [
+      "Unloaded, 2 nm",
+      "0.13 kWh",
+      "about 0.2 kWh"
+     ],
+     "src": [
+      "vf#diameter-sweep-power",
+      "log#12"
+     ],
+     "assume": [
+      "course",
+      "fm"
+     ]
+    },
+    {
+     "cells": [
+      "Mission total",
+      "1.37 kWh",
+      "about 8 kWh"
+     ],
+     "src": [
+      "vf#diameter-sweep-power",
+      "log#12"
+     ],
+     "assume": [
+      "course",
+      "fm"
+     ]
+    },
+    {
+     "cells": [
+      "With 20% reserve",
+      "1.65 kWh",
+      "about 10 kWh"
+     ],
+     "src": [
+      "vf#diameter-sweep-power",
+      "log#12"
+     ],
+     "assume": [
+      "course",
+      "fm"
+     ]
+    },
+    {
+     "cells": [
+      "Battery",
+      "7.9 kg",
+      "about 46 kg at 210 Wh/kg"
+     ],
+     "src": [
+      "vf#diameter-sweep-mass-budget",
+      "log#12"
+     ],
+     "assume": [
+      "course"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sub-scale test stand",
+   "link": "test-stand",
+   "note": "A static 6 in stand for comparing rotors and ducts against each other rather than measuring full-size efficiency. It is designed but not yet printed or tested.",
+   "columns": [
+    "",
+    "Value"
+   ],
+   "rows": [
+    {
+     "cells": [
+      "Duct and scale",
+      "6 in (0.293 scale), Mach scaled"
+     ],
+     "src": [
+      "log#13"
+     ]
+    },
+    {
+     "cells": [
+      "Motors",
+      "Hobbywing XRotor 2807 1300KV, 6S, both rotors"
+     ],
+     "src": [
+      "log#13"
+     ]
+    },
+    {
+     "cells": [
+      "Loaded-hover equivalent",
+      "26.7 N at about 15,230 rpm"
+     ],
+     "src": [
+      "log#13"
+     ],
+     "assume": [
+      "fm"
+     ]
+    },
+    {
+     "cells": [
+      "Configurations",
+      "6 ducts × 25 rotor pairs = 150"
+     ],
+     "src": [
+      "log#13"
+     ]
+    },
+    {
+     "cells": [
+      "CFD vs BEMT, D0 thrust",
+      "25.6 N vs 26.7 N (−3.9%)"
+     ],
+     "src": [
+      "log#13"
+     ],
+     "note": "Duct share 0.490 vs 0.481; rotor split differs."
+    },
+    {
+     "cells": [
+      "CFD, 0.03 D lip (L1)",
+      "+15.8% power at equal thrust (model +5.6%)"
+     ],
+     "src": [
+      "log#13"
+     ],
+     "note": "Keep the full-size lip at 0.07 D or larger."
+    }
+   ]
+  }
+ ],
+ "next": [
+  {
+   "text": "Bench a single 20.5 in ducted rotor: it anchors FM and decides the motor.",
+   "src": [
+    "motor#bench-decision-gate"
+   ],
+   "link": "motor/bench-decision-gate"
+  },
+  {
+   "text": "Confirm the 2028 course geometry; a full lane-course mission simulation is still open.",
+   "src": [
+    "log#9"
+   ],
+   "link": "open-items/work-to-do"
+  },
+  {
+   "text": "Choose best case or practical pick (recommendation: practical pick).",
+   "src": [
+    "log#9"
+   ],
+   "link": "open-items/decisions-waiting"
+  },
+  {
+   "text": "Build the 6 in stand and measure the rotor trim ratio, the check that separates the model from CFD.",
+   "src": [
+    "log#13"
+   ],
+   "link": "test-stand"
+  }
+ ]
 }

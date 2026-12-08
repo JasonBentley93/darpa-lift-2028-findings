@@ -11,7 +11,7 @@ This site records a design study in progress. Its figures are engineering estima
 
 ## Limits of the models
 
-- The rotor model's thrust differences under about 1% are below its resolution, and its absolute power is good to about ±30%. Designs are not ranked on smaller differences. {{>rotor-trade#how-much-to-trust-it}}
+- The rotor model's thrust differences under about 1% are below its resolution, and its absolute power is good to about ±30%. Designs are not ranked on smaller differences. {{>rotor-trade#accuracy}}
 - The CFD is a steady, fully turbulent simulation of a 6 in scale model with no mesh-independence study. It is a check on the rotor model, not validation data. {{>test-stand#cfd-of-the-nacelle-dec-6-7}}
 - The sub-scale stand runs at about a third of full-size Reynolds number, so it compares designs against each other and does not give full-size efficiency. {{>test-stand#what-a-6-in-stand-costs-in-fidelity}}
 - Motor data are manufacturers' published bench figures on open propellers.

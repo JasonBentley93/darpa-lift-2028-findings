@@ -27,6 +27,8 @@ This repository is public. Before committing, leave out private links, local fil
 
 The design log is the source of truth. Where another document disagrees with it, the log wins.
 
+Every page is written as an encyclopedia article: open with a short lead that says what the topic is, then explain each figure in plain sentences, including the high-level reason behind it ("due to…", "because…"). Leave derivations and detail to the cited source, and keep caveats and disclaimers out of the body (they go in `content/disclaimers.md`). A replaced value goes on the decision history page, not in the topic page.
+
 ## 2. Format
 
 Plain Markdown. Every number keeps its unit and carries a source tag.
