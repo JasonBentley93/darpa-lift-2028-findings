@@ -149,7 +149,7 @@ Source: {{vf#wing-and-cruise}}
 | Convergent (compressing) exit in hover | Cuts thrust at fixed power. Ideal thrust ∝ (2σ·A·P²)^(1/3) falls as σ drops below 1 | Correct |
 | Diffusing exit | σ ≈ 1.08–1.18 (5–7° half-angle) gives about 1.29–1.33× ideal | Correct; real gains lower |
 | Lip thrust share | About 30–50% of total in hover (ideal duct: 50%) | Correct range |
-| Lip radius | r/D ≈ 0.06–0.08 is a sensible hover/cruise compromise | Correct, but the duct section must be about 0.09 D thick to hold it (see correction 15) |
+| Lip radius | r/D ≈ 0.06–0.08 is a sensible hover/cruise compromise | Correct, but the duct section must be about 0.09 D thick to hold it (see correction 15). *Dec 7:* CFD of the 6 in nacelle: a 0.03 D lip separates and costs about 16% power at equal thrust (model 5.6%); don't go below about 0.07 D without test data {{log#13}} |
 | Tip gap | Under about 1% of radius (about 2 mm at 18–20 in) | Correct; printed shells need a stiff band at the rotor plane |
 | Variable trailing edge | Possible, but adds mass and complexity | Low priority given the mass deficit |
 

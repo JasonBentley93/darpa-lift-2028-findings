@@ -1,8 +1,8 @@
 # DARPA Lift 2028 Tilt-Duct Study: Verified Findings
 
-> Public copy of the project document `DARPA Lift 2028 Tilt-Duct Study Verified Findings.md`, updated Dec 2, 2026. Private links, local file paths and personal handles are removed.
+> Public copy of the project document `DARPA Lift 2028 Tilt-Duct Study Verified Findings.md`, updated Dec 7, 2026. Private links, local file paths and personal handles are removed.
 
-Nov 15, 2026 · *Corrections added Nov 27, 2026 from "Trade Study Verification Audit (Nov 27 2026)" (corrections 19–24 below; changed values marked, originals kept as superseded). Corrections 25–26 added Dec 2, 2026 from the website verification (design log section 12).*
+Nov 15, 2026 · *Corrections added Nov 27, 2026 from "Trade Study Verification Audit (Nov 27 2026)" (corrections 19–24 below; changed values marked, originals kept as superseded). Corrections 25–26 added Dec 2, 2026 from the website verification (design log section 12). Dec 7, 2026: CFD note on the lip radius (duct and nozzle geometry table).*
 
 This doc combines the chat conversation (Turns 1–9) and the agentic conversation (Turns 1–14). I checked the rule claims against DARPA's pages and the NASA slides, checked component claims against manufacturer pages, and reran every sizing figure in one consistent first-order model. Everything below is a first-order estimate, not test data.
 
@@ -110,7 +110,7 @@ The catch: these ratios are at equal **diameter**. At equal **mass**, an open ro
 | Convergent (compressing) exit in hover | Cuts thrust at fixed power. Ideal thrust ∝ (2σ·A·P²)^(1/3) falls as σ drops below 1 | Correct |
 | Diffusing exit | σ ≈ 1.08–1.18 (5–7° half-angle) gives about 1.29–1.33× ideal | Correct; real gains lower |
 | Lip thrust share | About 30–50% of total in hover (ideal duct: 50%) | Correct range |
-| Lip radius | r/D ≈ 0.06–0.08 is a sensible hover/cruise compromise | Correct, but the duct section must be about 0.09 D thick to hold it (see correction 15) |
+| Lip radius | r/D ≈ 0.06–0.08 is a sensible hover/cruise compromise | Correct, but the duct section must be about 0.09 D thick to hold it (see correction 15). *Dec 7:* CFD of the 6 in sub-scale nacelle (design log section 13) finds a 0.03 D lip separates and costs about 16% hover power at equal thrust against 0.07 D (the BEMT model said 5.6%). Don't trade lip radius for duct mass below about 0.07 D without test data |
 | Tip gap | Under about 1% of radius (about 2 mm at 18–20 in) | Correct; printed shells need a stiff band at the rotor plane |
 | Variable trailing edge | Possible, but adds mass and complexity | Low priority given the mass deficit |
 

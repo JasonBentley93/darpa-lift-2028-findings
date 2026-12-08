@@ -6,6 +6,7 @@ Per pod, 4 pods.
 
 - Duct inner diameter 20.5 in (0.521 m); rotor tip radius R = 258.4 mm (tip gap 0.75% R ≈ 1.9 mm); hub 0.20 R = 51.7 mm.
 - Exit area ratio σ = 1.10 (diffuser effectiveness 0.85); inlet lip radius 0.07 D; friction K = 0.02.
+  - *Dec 7:* keep the lip at 0.07 D or larger: CFD of the 6 in nacelle gives +15.8% power at equal thrust for a 0.03 D lip (model +5.6%). {{log#2}} {{log#13}}
 - Loads: 225 lb payload + 55 lb aircraft = 280 lb → **70 lbf (311 N) per pod loaded hover**, 13.75 lbf (61 N) unloaded.
   - *Nov 27:* the verified-findings doc sizes at 275 lb (220 lb rule minimum + 55 lb). The pod studies use 280 lb (225 lb mission payload). At 280 lb, FM 0.80 hover is 43.2 kW electrical (38.0 kW shaft), not 42.1 kW (+2.7%).
 - Equal-power comparison point: **10 kW shaft per pod**. ISA sea level, ρ = 1.225 kg/m³.
@@ -62,6 +63,7 @@ Source: {{log#3}} {{trade#part-4}} {{!fm}}
 - What the split does change is the RPM ratio and torque balance (trimmed bottom/top RPM ratio 0.64–1.41), which decides whether both motors can be identical.
 - Toroidal rotors do not pay off inside a duct (−1 to −2.5% nominal, up to −15% pessimistic for the worst toroidal/toroidal case; −13% for the best one).
 - Duct geometry matters far more than the rotor split: lip radius 0.03D → 0.13D raises duct FM 0.67 → 0.73; tip gap 3% → 0.3% R raises it 0.63 → 0.74.
+  - *Dec 7, CFD at 6 in:* the lip effect is about 3× the model's; a 2% R gap costs +4.4% (model +6.8%); the top rotor carries more thrust and torque than the model says. Total thrust and power agree within about 4%, so FM 0.80 stays. [Details](#/test-stand/cfd-of-the-nacelle-dec-6-7). {{log#3}} {{log#13}}
 - Absolute power is uncertain (model over-predicted the one ducted-coaxial FM dataset by 34%). **Keep the FM 0.80 (open-rotor reference) sizing assumption until bench data exists.**
   - Like-for-like at 280 lb: model hover 28.9 kW shaft for four pods vs 38.0 kW shaft at FM 0.80 (model 24% lower). Electrical at 0.88 drivetrain: 32.9 vs 43.2 kW.
 

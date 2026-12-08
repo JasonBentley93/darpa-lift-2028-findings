@@ -8,8 +8,10 @@
 - **What the split does change is the RPM ratio and torque balance.** At equal RPM, the natural torque imbalance ranges from −142% to +107%. The trimmed RPM ratio (bottom/top) ranges from 0.64 to 1.41. This decides whether both motors can be identical and run at the same operating point, and whether the lower rotor stalls at the hub.
 - **Best case for thrust, efficiency and the combined score (same case for all three): A, top < bottom blades, top < bottom pitch, top > bottom chord.** Top rotor: 4 blades, 22.5°, 43.4 mm chord. Bottom rotor: 8 blades, 25.5°, 28.9 mm chord. It gives 87.1 lbf at 10 kW shaft, 7.21 kW shaft to hover at 70 lbf, duct-referenced FM 0.711 and 0.635 kW unloaded. It wins by only 0.3% over the next nine cases.
 - **Practical pick: A, top < bottom blades, top > bottom pitch, top > bottom chord.** Top: 4 blades, 25.5°, 43.4 mm. Bottom: 8 blades, 22.5°, 28.9 mm. It is 0.3% below the best, but it trims at an RPM ratio of 0.987 with almost no natural torque imbalance (−5%). Both motors can be the same part at the same RPM.
+  - *Dec 7, CFD at 6 in scale:* at the model's trimmed speeds the top rotor carries 11% more thrust and 22% more torque than the model says. Real torque balance may need k ≈ 1.05–1.10; the stand's measured trim ratio decides. {{trade#cfd-check}} {{log#13}}
 - **Toroidal rotors don't pay off inside a duct.** Their main benefit, removing the tip vortex, is already mostly provided by a tight tip gap. Their extra drag and interference losses remain. The nominal penalty is 1–2.5% thrust at equal power. The pessimistic case, which matches the one quantitative toroidal dataset found, costs up to about 15% for toroidal/toroidal (13% for the best toroidal/toroidal case). No published data exists for toroidal rotors in a duct or in a coaxial stack.
 - **Duct geometry matters far more than the rotor split.** In the model, lip radius 0.03D → 0.13D raises duct FM from 0.67 to 0.73 (+9%), and tip gap 3% R → 0.3% R raises it from 0.63 to 0.74 (+19%).
+  - *Dec 7, CFD at 6 in scale:* the lip effect is about 3× the model's: a 0.03 D lip costs +15.8% power at equal thrust (model +5.6%) because the flow separates inside the lip; a 2% R tip gap costs +4.4% (model +6.8%). Treat the model's lip sensitivity as a lower bound and keep the lip at 0.07 D or larger. {{trade#cfd-check}} {{log#13}}
 - **Absolute power is uncertain.** At 280 lb, the model's hover power (28.9 kW shaft for four pods) is about 24% below the FM 0.80 sizing assumption (38.0 kW shaft; 43.2 kW electrical). Against the one ducted-coaxial dataset found, the model over-predicted FM by 34%. **Keep the verified-findings doc's FM 0.80 assumption (open-rotor reference) for sizing until bench data exists.**
 
 Source: {{trade#bottom-line}}
@@ -183,15 +185,31 @@ Trend checks against Pereira (2008) and Li (2023) both match: a larger lip radiu
 
 Source: {{trade#validation}} {{vcsv}}
 
+### CFD check (Dec 7) {{!res}}
+
+Not validation data: steady RANS (OpenFOAM, MRF rotors) of the 6 in sub-scale nacelle with the practical pick scaled, at the model's trimmed speeds. Details on the [test-stand page](#/test-stand/cfd-of-the-nacelle-dec-6-7).
+
+| Duct | Thrust, CFD / model | Duct share, CFD / model | Power at equal thrust vs baseline, CFD / model |
+|---|---|---|---|
+| Baseline (lip 0.07 D, gap 0.75% R) | 25.63 / 26.66 N | 0.490 / 0.481 | — |
+| Tip gap 2% R | 25.09 / 26.20 N | 0.457 / 0.481 | +4.4% / +6.8% |
+| Lip 0.03 D | 24.17 / 26.14 N | 0.399 / 0.451 | **+15.8% / +5.6%** |
+
+Source: {{trade#cfd-check}} {{log#13}}
+
+- The two methods agree within about 4% on total thrust and power; this does not validate absolute FM (keep FM 0.80). {{trade#cfd-check}} {{!fm}}
+- The one-point lip-loss calibration underestimates a sharp lip by about 3×, and the top/bottom split is off by 11–22%. {{trade#cfd-check}}
+
 ## How much to trust it {{!res}}
 
 - **Confidence column:**
   - *medium* (12 cases): conventional/conventional with less than 5% of span stalled.
   - *low* (96 cases): all 81 toroidal cases, plus 15 conventional cases with more than 5% stall, where BEMT's post-stall model is unreliable.
   - *high:* none. No ducted coaxial data exists at this scale, and the absolute FM miss is 34%.
-- **Trust:** the direction of the torque-balance and RPM-ratio results, the swirl-recovery argument, the conclusion that duct geometry dominates rotor split, and the finding that the toroidal benefit is weak inside a duct.
-- **Don't trust:** absolute power to better than about ±30%, or any ranking among cases within 2% of each other.
+- **Trust:** the direction of the torque-balance and RPM-ratio results, the swirl-recovery argument, the conclusion that duct geometry dominates rotor split (CFD strengthens it, Dec 7), and the finding that the toroidal benefit is weak inside a duct.
+- **Don't trust:** absolute power to better than about ±30%, or any ranking among cases within 2% of each other. Since Dec 7, also not the size of the lip penalty or the top/bottom rotor split. {{trade#cfd-check}}
 - **Check with CFD** (unsteady RANS or LES of the top 2–3 conventional cases and one toroidal-bottom case): lower-rotor hub stall and radial flow, duct lip separation and real duct thrust share, the effect of rotor spacing, loop-to-duct flow for toroidal rotors, and blade-passage thrust pulsation.
+  - *Dec 7: partly done* at 6 in scale, steady RANS, practical pick only: lip separation and duct thrust share for three ducts. Still open: full-size Reynolds number, unsteady effects, hub stall, spacing, toroidal rotors. {{trade#cfd-check}} {{log#13}}
 
 Source: {{trade#how-much-to-trust}}
 
@@ -200,7 +218,7 @@ Source: {{trade#how-much-to-trust}}
 1. **Single 20.5 in ducted rotor, base geometry.** Measure rotor and duct thrust separately (separate load cells), torque and RPM. This anchors absolute FM and duct share at full-scale Reynolds number and replaces the 0.80 assumption.
 2. **Symmetric coaxial (6/6, 24°, 36 mm) at equal RPM.** Measure the natural torque imbalance (model: lower rotor torque higher, −24%) and the RPM ratio needed to trim (model: 0.94).
 3. **Back-to-back at 10 kW: rank 1, practical pick, symmetric, and a worst conventional case.** If the measured spread is above about 3%, the model is missing physics such as stall or spacing.
-4. **Lip radius (0.04 / 0.07 / 0.12 D) and tip gap (0.5 / 1 / 2% R) sweep.** These are the biggest levers in the model.
+4. **Lip radius (0.04 / 0.07 / 0.12 D) and tip gap (0.5 / 1 / 2% R) sweep.** These are the biggest levers in the model. *Dec 7:* CFD makes the lip the biggest single lever; the 6 in stand has 0.03 / 0.07 / 0.13 D lips. {{log#13}}
 5. **Conventional versus toroidal bottom rotor at equal solidity, in the duct (best B case).** This decides whether toroidal rotors stay in the trade at all. Measure noise too, since that is their real advantage.
 6. **Rotor spacing sweep (0.1 / 0.2 / 0.3 D).** The model is blind to spacing.
 7. **Coprime blade counts (for example 5/7) versus 4/8 and 6/6.** Measure thrust pulsation, vibration and tonal noise.

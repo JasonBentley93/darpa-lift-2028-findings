@@ -20,7 +20,7 @@
     {
       "title": "Rotor pair",
       "link": "pod-baseline/rotor-pair",
-      "note": "Practical pick. Open decision against the best case (4 blades 22.5° over 8 blades 25.5°, 0.3% more thrust).",
+      "note": "Practical pick. Open decision against the best case (4 blades 22.5° over 8 blades 25.5°, 0.3% more thrust). Speeds are model trims; Dec 7 CFD puts more torque on the top rotor, so the real balanced speed ratio may be about 1.05–1.10.",
       "columns": ["", "Top", "Bottom"],
       "rows": [
         {"cells": ["Blades", "4", "8"], "src": ["log#3"]},
@@ -53,6 +53,7 @@
         {"cells": ["Duct inner diameter", "20.5 in (0.521 m)"], "src": ["log#2"]},
         {"cells": ["Tip radius, tip gap", "258.4 mm, 0.75% R (about 1.9 mm)"], "src": ["log#2"]},
         {"cells": ["Hub radius", "0.20 R = 51.7 mm"], "src": ["log#2"]},
+        {"cells": ["Inlet lip radius, exit area ratio", "0.07 D (keep ≥ 0.07 D), σ 1.10"], "src": ["log#2"], "note": "Dec 7 CFD: a 0.03 D lip costs +15.8% power at equal thrust."},
         {"cells": ["Blade shape", "taper about 0.6; 15–16% thick at root, 9–10% at tip"], "src": ["log#6"], "assume": ["res"]},
         {"cells": ["Top blade chord", "60.1 mm root, 36.0 mm tip"], "src": ["log#6"]},
         {"cells": ["Bottom blade chord", "40.0 mm root, 24.0 mm tip"], "src": ["log#6"]},

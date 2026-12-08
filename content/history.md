@@ -22,6 +22,7 @@
 | 2026-12-06 | One uniform hub (v4) for all 10 stand rotors | {{log#13}} |
 | 2026-12-06 | Nacelle built in FreeCAD: split core with both motors, 3 lips, 3 diffusers, 2% R tip-gap core; 6 ducts × 25 pairs = 150 configurations | {{log#13}} |
 | 2026-12-07 | CFD (OpenFOAM, MRF) of the nacelle, D0, G2 and L1: total thrust within about 4% of BEMT for D0 and G2, rotor split differs; the 0.03 D lip costs +15.8% power at equal thrust (model +5.6%), so keep the full-size lip at 0.07 D or larger | {{log#13}} |
+| 2026-12-07 | Keep the inlet lip at 0.07 D or larger (CFD: 0.03 D costs +15.8% power, model +5.6%); model lip sensitivity treated as a lower bound; top/bottom rotor split flagged as uncertain until the stand measures the trim ratio | {{log#2}} {{log#13}} {{trade#cfd-check}} |
 | 2026-12-07 | Flight blades: best printable material, resin excluded for now → PPA-CF printed on the P1S with a metal root insert and bonded carbon-rod spar, pending fatigue coupon tests and proof spins | {{log#7}} |
 
 ## Superseded values

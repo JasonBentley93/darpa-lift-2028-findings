@@ -105,6 +105,29 @@ Source: {{log#13}}
 
 > [conflict] **Rotor thrust split.** The BEMT model splits the rotor thrust about evenly (6.88 / 6.95 N) {{log#13}}; CFD gives 7.66 / 5.43 N at the same rpm {{log#13}}. The stand's measured trim ratio is the deciding test.
 
+### CFD images (Dec 7)
+
+Sections through the nacelle axis at iteration 1,000, D0 | G2 | L1 left to right. Flow enters at the top and leaves downward through the duct. Rendered in ParaView 5.11 by {{pvcompare}} and {{pvsave}}.
+
+![Inlet lip close-up, axial velocity, D0 G2 L1](assets/img/cfd/lip_axial_velocity_D0_G2_L1.png)
+
+Inlet lip close-up coloured by axial velocity (blue: down through the duct; red: flow going back up). L1's sharp 0.03 D lip has a strip of reversed flow down the inside wall from the lip to the top rotor's tips; D0 and G2 stay attached. This is the separation behind L1's 23% loss of duct thrust. {{log#13}}
+
+![Whole duct, axial velocity, D0 G2 L1](assets/img/cfd/duct_axial_velocity_D0_G2_L1.png)
+
+Whole duct, axial velocity. All three have a slow, recirculating wake behind the centre body. {{log#13}}
+
+![Whole duct, velocity magnitude, D0 G2 L1](assets/img/cfd/duct_velocity_magnitude_D0_G2_L1.png)
+
+Whole duct, speed. The rotor zones look uniformly fast because the solver's velocity there is absolute and includes swirl; the exit jet is about 40 m/s. {{log#13}}
+
+### Running and viewing the CFD (practicalities)
+
+- Pipeline: FreeCAD 1.1.4 with the CfdOF add-on writes the OpenFOAM case; OpenFOAM 12 (blueCFD-Core 2024-1, MS-MPI) meshes and solves on 12 cores, about 2–2.5 h per case. Scripts: {{cfdgeom}}, {{cfdcase}}, {{cfdsolve}} (MRF zones, rotor wall conditions, force output). {{log#13}}
+- Fields were written every 500 iterations, so the last saved fields are iteration 1,000 (forces come from every iteration). Next time set the write interval to the end time. {{log#13}}
+- A laptop restart killed the first L1 run at iteration 60; nothing restarts a run automatically. {{log#13}}
+- ParaView: open the case's `pv.foam`, set Case Type to **Decomposed Case** and click Apply before ticking arrays; the reader selects no arrays by default, so the list looks empty at first. With all three cases loaded ParaView needs about 13 GB of memory. `p` is pressure ÷ density (multiply by 1.225 for Pa). {{log#13}}
+
 ## What a 6 in stand costs in fidelity
 
 - **Reynolds number** 83k / 55k against 285k / 187k at full size; model ranking Spearman 0.888 against full size. Section and thickness comparisons suffer most; add boundary-layer trips. {{log#13}}

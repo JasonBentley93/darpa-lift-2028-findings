@@ -22,7 +22,7 @@
 ## Not modelled yet
 
 - Forward flight, transition, edgewise flow in turns, crosswind, ground effect, rotor spacing, unsteady blade passage. {{log#9}}
-- Checks that need CFD: lower-rotor hub stall and radial flow, duct lip separation and real duct thrust share, rotor spacing, loop-to-duct flow for toroidal rotors, blade-passage thrust pulsation. {{trade#how-much-to-trust}}
+- Checks that need CFD: lower-rotor hub stall and radial flow, duct lip separation and real duct thrust share, rotor spacing, loop-to-duct flow for toroidal rotors, blade-passage thrust pulsation. {{trade#how-much-to-trust}} *Dec 7:* lip separation and duct thrust share are covered at 6 in scale with steady RANS (three ducts, practical pick only); the rest is open. {{log#13}}
 
 ## Not re-checked
 
@@ -53,6 +53,7 @@ Source: {{audit#not-re-checked}}
 | 13 | Toroidal spread | 4.2% (current) | 4.4% (as first reported) | [Rotor trade](#/rotor-trade/bottom-line) |
 | 14 | Turn thrust | about 1.21× hover thrust (25 mph, 15 m lane turn) | 1.06–1.16× motor headroom at FM 0.80 | [Mission](#/mission/reused-2026-lane) |
 | 15 | Rotor thrust split on the stand | about even, 6.88 / 6.95 N (BEMT) | 7.66 / 5.43 N (CFD) at the same rpm | [Test stand](#/test-stand/cfd-of-the-nacelle-dec-6-7) |
+| 16 | Penalty of a 0.03 D inlet lip | +5.6% power at equal thrust (BEMT, one-point lip calibration) | +15.8% (CFD, flow separates inside the lip) | [Test stand](#/test-stand/cfd-of-the-nacelle-dec-6-7) |
 
 ## Resolved
 

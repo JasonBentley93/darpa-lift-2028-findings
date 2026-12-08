@@ -180,3 +180,5 @@ svg text.direct{fill:var(--ink);font-weight:600}
   .tw.stack td[data-label="Superseded"]{padding-left:0}
   .tw.stack td[data-label="Superseded"]::before{content:none}
 }
+#page p img{max-width:100%;height:auto;display:block;border:1px solid var(--rule)}
+#page>p:has(>img){max-width:none}

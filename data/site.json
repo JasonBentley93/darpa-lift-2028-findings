@@ -38,6 +38,11 @@
     "ductvar": {"title": "duct_variants_6in.py", "short": "duct_variants_6in.py", "file": "sources/code/duct_variants_6in.py", "code": true},
     "rotormacro": {"title": "DLC_6in_Rotors.FCMacro (v4)", "short": "rotor macro", "file": "sources/code/DLC_6in_Rotors.FCMacro", "code": true},
     "nacellemacro": {"title": "DLC_6in_Nacelle.FCMacro", "short": "nacelle macro", "file": "sources/code/DLC_6in_Nacelle.FCMacro", "code": true},
+    "cfdgeom": {"title": "cfd/cfd_geometry.py (CFD geometry from the nacelle macro)", "short": "cfd_geometry.py", "file": "sources/code/cfd/cfd_geometry.py", "code": true},
+    "cfdcase": {"title": "cfd/cfd_case.py (CfdOF case: physics, mesh, boundaries)", "short": "cfd_case.py", "file": "sources/code/cfd/cfd_case.py", "code": true},
+    "cfdsolve": {"title": "cfd/cfd_solve.py (MRF zones, rotor walls, force output)", "short": "cfd_solve.py", "file": "sources/code/cfd/cfd_solve.py", "code": true},
+    "pvcompare": {"title": "cfd/pv/compare.py (ParaView: D0, G2, L1 side by side)", "short": "compare.py", "file": "sources/code/cfd/pv/compare.py", "code": true},
+    "pvsave": {"title": "cfd/pv/save2.py (ParaView: save the CFD images)", "short": "save2.py", "file": "sources/code/cfd/pv/save2.py", "code": true},
     "tpcsv": {"title": "testplan_6in.csv (25 pairs)", "short": "25-pair data", "file": "data/testplan_6in.csv", "code": true},
     "csv": {"title": "coax_duct_cases.csv (108 cases)", "short": "108-case data", "file": "data/coax_duct_cases.csv", "code": true},
     "vcsv": {"title": "validation_results.csv", "short": "validation data", "file": "data/validation_results.csv", "code": true}

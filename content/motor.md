@@ -86,6 +86,7 @@ Rejected: stock U13 II KV130 needs 4.09 V per cell at 14S to reach 5,500 rpm; KV
 - At model FM: headroom is top 1.26× and bottom 1.25×, and it saves 0.15 kg per pod (0.6 kg in total).
 - At FM 0.80: headroom is 0.95–1.05×, which isn't enough.
 - So the mixed pair is worth it only if the bench shows hover torque close to the model.
+- *Dec 7, CFD of the 6 in nacelle:* at the model's balanced k 0.986 the top rotor carries 22% more torque than the bottom. If that holds at full size, equal torque needs k ≈ 1.05–1.10, and the top-heavy split of the mixed pair comes with less speed offset than k ≈ 0.93. Record each rotor's torque and the trimmed k at the bench gate. A direction to check, not a number to size on. {{motor#top-versus-bottom}} {{log#13}}
 
 Source: {{motor#top-versus-bottom}}
 

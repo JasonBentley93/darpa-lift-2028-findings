@@ -13,6 +13,8 @@ To add or change a finding, read [UPDATING.md](UPDATING.md).
 | `content/` | One Markdown file per topic, plus the assumptions panel |
 | `data/` | Home page numbers (`baseline.json`), site settings (`site.json`), model CSVs |
 | `sources/` | Public copies of the source documents, rules PDF and code |
+| `sources/code/cfd/` | CFD scripts for the 6 in nacelle (FreeCAD/CfdOF/OpenFOAM) and ParaView image scripts |
+| `assets/img/` | Images shown on topic pages (CFD sections) |
 | `assets/`, `index.html` | The shell that fetches and renders the files above |
 
 Private links, local file paths and personal handles are removed from the copies in `sources/`.
