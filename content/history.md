@@ -28,6 +28,10 @@ On December 7 three of the stand's ducts were simulated in OpenFOAM. The baselin
 
 The same day the requirement for the flight blades changed from moulded carbon fibre to the best material the team can print. That led to carbon-filled PPA printed on the P1S, with a metal insert at the root and a bonded carbon rod as a spar, pending fatigue tests and proof spins; moulded carbon fibre remains the fallback.{{log#7}}{{>pod-baseline#manufacturing}}
 
+## Stand rotor root fillets (Dec 8)
+
+On December 8 the stand rotors were redesigned in response to the structural analysis of the day before. Each conventional blade was given a fillet that widens it smoothly into the hub, which roughly halved the peak stress at the blade root and lifted the speed limit on the bottom rotor.{{log#13}}{{>test-stand#rotor-root-fillets-dec-8}} The first filleted version, v5, folded its surface at the trailing-edge root of the four-blade rotors, so the same day it was replaced by v6, which removes the fold at the cost of about 10% more stress on the bottom rotor than v5.{{log#13}}
+
 ## First motor recommendation
 
 {{superseded 2026-11-24}} The first motor study recommended the T-Motor U13 II frame on both rotors with a custom winding of about KV95 for a 24-cell battery. It was the only catalogue frame found that fit the 103 mm hub and reached hover torque, but none of its stock windings could reach the required control speed late in the battery's discharge, so a custom winding was essential.{{motor#superseded-first-recommendation}} Eight of them would have weighed 7.9 kg, 1.3 kg over budget, and the bench plan called for a 7-minute hover run, later corrected to 15 minutes. The recommendation lapsed when custom windings were ruled out.{{log#10}}{{>motor#proposed-motor}}
@@ -42,6 +46,10 @@ The later rounds corrected the course and the rules. A 2026 lap is out and back,
 
 | Date | Item | Earlier value | Current value | Why it changed |
 |---|---|---|---|---|
+| Dec 8 | Stand rotor fillets | v5: trailing edge also lengthened along the chord near the hub | v6: no lengthening; flare kept clear of the hub's solid end face | the v5 surface folded at the trailing-edge root of the four-blade rotors {{log#13}} |
+| Dec 8 | Stand rotor blade roots | sharp corner at the hub (v4) | 1.5–2.5 mm root fillets (v6) | root/hub corner near the material strength on the bottom rotor {{log#13}} |
+| Dec 8 | Bottom-rotor root stress | 31.4 MPa at hover, 37.9 MPa at 10 kW (v4) | 14.3 MPa and 17.3 MPa (v6) | root fillets {{log#13}} |
+| Dec 8 | Bottom stand rotor speed limit | no faster than the loaded-hover speed | whole test range; proof spin at 1.2 × the highest speed run | the fillets halved the root stress {{log#13}} |
 | Dec 7 | Stand rotor stress | about 18 MPa combined on the bottom blades (hand estimate) | blades 8–16 MPa; blade-root/hub corner up to 31 MPa at hover and 38 MPa at 10 kW on the bottom rotor (FEA) | the hand estimate left out the hub junction {{log#13}} |
 | Dec 7 | Stand proof spin | 1.2 × the 1.3× control speed, about 22,750 rpm | 1.2 × the highest speed actually run | 22,750 rpm exceeds PETG HF strength on both rotors {{log#13}} |
 | Dec 7 | Flight blades | moulded carbon/epoxy | printed PPA-CF with root insert and spar | requirement changed to the best printable material {{log#7}} |

@@ -6,7 +6,16 @@
 # because the two motors sit back to back in the centre body.
 # Printer: Bambu Lab P1S (256 mm cube, 0.2 mm stainless nozzle recommended), PETG HF rotor with
 # Support for PLA/PETG (or PLA Basic) as a breakaway support interface from a second AMS slot.
-# Outputs (v4, uniform hub): Documents/DLC_6in_stand/rotors_v4/ -> one .FCStd with all 10 parts; per part a STEP (as installed,
+# v5 (Dec 8, 2026): blade-root fillets after the PETG HF FEA (design log section 13). Each conventional blade flares
+# out toward the hub (ROOT_FILLET at the hub surface, fading to zero over FILLET_SPAN), so the root meets the hub
+# through a fillet instead of a sharp corner and bears on a wider patch of the hub / motor-pocket skirt.
+# v6 (Dec 8, 2026): cleaner root fillets. v5 also pushed the trailing edge chordwise at the root, which folded the
+# surface at the trailing-edge root of the 4-blade rotors (A, D), and its flare ran past the hub's solid end face,
+# where it was cut flat (scalloped hub end). v6 drops the chordwise extension, keeps 70% of the flare at the trailing
+# edge (FILLET_TE_KEEP), tapers the flare out before the hub's solid end face (HUB_END_CLEAR; at the motor-pocket end
+# it still runs to the face so the thin skirt carries the root up to its edge), continues the blade's taper and twist
+# into the hub instead of repeating the hub-surface section, and spaces the loft sections smoothly.
+# Outputs (v6, uniform hub): Documents/DLC_6in_stand/rotors_v6/ -> one .FCStd with all 10 parts; per part a STEP (as installed,
 # thrust +Z) and an STL in print orientation (flat hub face on the bed, motor pocket facing up).
 # Units: mm, degrees. Edit the parameters below and run again to regenerate.
 import math
@@ -25,6 +34,15 @@ N_SECTIONS = 16                     # conventional blade sections
 N_PTS = 40                          # points per airfoil surface
 TOR_STATIONS = 49                   # toroidal loop sections
 TE_FRAC = 0.035                     # FDM: blunt trailing edge 3.5% of chord thick (0.25-0.62 mm; printable with a 0.2 mm nozzle)
+# v5 root fillet: every blade surface point within FILLET_SPAN of the hub cylinder is moved outward (normal to the
+# section) by g(d) = ROOT_FILLET * (1 - d / FILLET_SPAN)^3, d = radial distance above the hub surface. The fillet
+# size is set by blade count so neighbouring roots do not merge on the hub (8 blades: 15.4 mm pitch at the hub).
+ROOT_FILLET = {4: 2.5, 6: 2.0, 8: 1.5}   # mm at the hub surface, by blade count (conventional designs)
+FILLET_SPAN = 5.0                   # mm of span over which the fillet fades out (9% of the blade span)
+FILLET_INNER_MIN = 0.3              # flare kept on the buried part of the blade inside the hub (x ROOT_FILLET)
+FILLET_TE_FADE = (0.60, 0.95)       # v6: full flare forward of 60% chord, reduced to FILLET_TE_KEEP from 95% chord to the TE
+FILLET_TE_KEEP = 0.7                # v6: share of the flare kept at the trailing edge (0 = none; FEA: 0 or 0.7 give the same stress)
+HUB_END_CLEAR = 0.5                 # v6: flared surface stays this far (mm) inside the hub's solid end face; tapers over ROOT_FILLET
 TIP_OVERRUN = 1.0                   # blades are lofted 1 mm past R_TIP, then trimmed by the R_TIP cylinder (tip face follows the duct)
 
 DESIGNS = [
@@ -50,7 +68,8 @@ HUB_MARGIN = 1.0         # hub length beyond the blade root, each end
 HUB_ENVELOPE = (-11.30, 4.30)
 
 DENSITY_G_MM3 = 0.00127  # PETG, for the mass estimate (print solid: 100% infill)
-OUT_DIR = os.path.join(os.path.expanduser("~"), "Documents", "DLC_6in_stand", "rotors_v4")
+OUT_DIR = os.environ.get("DLC_OUT") or os.path.join(os.path.expanduser("~"), "Documents", "DLC_6in_stand", "rotors_v6")
+ONLY = [x for x in os.environ.get("DLC_ONLY", "").split(",") if x]   # optional: build only these labels (testing)
 
 
 # ---------------------------------------------------------------- geometry (pure Python)
@@ -92,30 +111,90 @@ def tc_at(r):
     return TC_ROOT + (TC_TIP - TC_ROOT) * f
 
 
-def conv_sections(chord_R, theta75, sgn):
+def fillet_offset(d, rf):
+    """Outward offset of a blade surface point at radial distance d above the hub surface."""
+    if rf <= 0 or d >= FILLET_SPAN:
+        return 0.0
+    if d >= 0:
+        return rf * (1 - d / FILLET_SPAN) ** 3
+    return rf * max(FILLET_INNER_MIN, 1 + d / 2.0)       # inside the hub the flare shrinks again so neighbouring roots stay apart
+
+
+def conv_stations(rf):
+    """Radial stations (mm): two inside the hub, a cluster through the fillet, then even spacing to the tip."""
+    r_end = R_TIP + TIP_OVERRUN
+    if rf <= 0:
+        r0 = 0.85 * HUB_R
+        return [r0 + (r_end - r0) * i / (N_SECTIONS - 1) for i in range(N_SECTIONS)]
+    # v6: section spacing changes by at most about 25% from one gap to the next (v5 jumped from 0.75 to 4 mm at the
+    # fillet's outer end, which made the loft ripple). About 1 mm through the fillet, growing to about 3.5 mm.
+    rs = [HUB_R - 3.0, HUB_R - 1.8, HUB_R - 0.8, HUB_R]
+    h = 0.9
+    while True:
+        r = rs[-1] + h
+        if r_end - r < 3.5 * 1.25:
+            break
+        rs.append(r)
+        if rs[-1] > HUB_R + FILLET_SPAN:
+            h = min(h * 1.25, 3.5)
+    n = max(1, round((r_end - rs[-1]) / 3.5))
+    r1 = rs[-1]
+    return rs + [r1 + (r_end - r1) * i / n for i in range(1, n + 1)]
+
+
+def smoothstep(e0, e1, x):
+    t = min(max((x - e0) / (e1 - e0), 0.0), 1.0)
+    return t * t * (3 - 2 * t)
+
+
+def conv_sections(chord_R, theta75, sgn, rf=0.0, stations=None, pocket_side=0):
     """Tapered blade along +Y, planar sections at y = r (a loft needs planar end sections); the last section
     is TIP_OVERRUN past R_TIP and the blade is trimmed by the R_TIP cylinder in FreeCAD.
-    sgn = +1 CCW, -1 CW (seen from +Z). Returns list of point lists [(x, y, z)]."""
+    sgn = +1 CCW, -1 CW (seen from +Z). rf = root fillet size at the hub surface (0 = none).
+    pocket_side = -1 (pocket on -Z, solid end +Z), +1 (pocket on +Z, solid end -Z), 0 = keep clear of both ends.
+    Returns list of point lists [(x, y, z)]."""
     c_rect = chord_R * R_TIP
     c_root, c_tip = TAPER_ROOT * c_rect, TAPER_TIP * c_rect
     x_hub = HUB_R / R_TIP
-    x0 = 0.85 * x_hub
     out = []
-    x1 = (R_TIP + TIP_OVERRUN) / R_TIP
-    for i in range(N_SECTIONS):
-        xr = x0 + (x1 - x0) * i / (N_SECTIONS - 1)
-        r = xr * R_TIP
-        xe = min(max(xr, x_hub), 1.0)
+    zlo, zhi = HUB_ENVELOPE[0] - HUB_MARGIN, HUB_ENVELOPE[1] + HUB_MARGIN   # hub end faces
+    for r in (stations if stations is not None else conv_stations(rf)):
+        xr = r / R_TIP
+        # v6 (filleted blades): sections inside the hub continue the blade's taper and twist instead of repeating the
+        # hub-surface section; repeated identical sections disturb the loft just outside the hub
+        xe = min(max(xr, x_hub if rf <= 0 else xr), 1.0)
         f = (xe - x_hub) / (1 - x_hub)
         c = c_root + (c_tip - c_root) * f
         tc = TC_ROOT + (TC_TIP - TC_ROOT) * f
         th = pitch(xe * R_TIP, theta75)
+        loop = naca_loop(tc, N_PTS)
+        sn = [((u - STACK) * c, v * c) for (u, v) in loop]
+        if rf > 0 and r < HUB_R + FILLET_SPAN:
+            m = len(sn)
+            moved = []
+            for i in range(m):
+                a, b = sn[max(i - 1, 0)], sn[min(i + 1, m - 1)]
+                tx, ty = b[0] - a[0], b[1] - a[1]
+                L = math.hypot(tx, ty) or 1.0
+                nx, ny = ty / L, -tx / L                     # outward normal (path runs TE upper -> LE -> TE lower)
+                s0, n0 = sn[i]
+                X0 = s0 * math.cos(th) + n0 * math.sin(th)
+                Z0 = -s0 * math.sin(th) + n0 * math.cos(th)
+                g = fillet_offset(math.hypot(X0, r) - HUB_R, rf)
+                g *= 1.0 - (1.0 - FILLET_TE_KEEP) * smoothstep(FILLET_TE_FADE[0], FILLET_TE_FADE[1], loop[i][0])
+                if pocket_side < 0:
+                    e = zhi - Z0                                 # v6: room to the solid hub end (+Z)
+                elif pocket_side > 0:
+                    e = Z0 - zlo                                 # solid end at -Z
+                else:
+                    e = min(zhi - Z0, Z0 - zlo)
+                g *= smoothstep(0.0, rf, e - HUB_END_CLEAR)
+                moved.append((s0 + g * nx, n0 + g * ny))
+            sn = moved
         pts = []
-        for (u, v) in naca_loop(tc, N_PTS):
-            s = (u - STACK) * c
-            n = v * c
-            X = sgn * (s * math.cos(th) + n * math.sin(th))
-            Z = -s * math.sin(th) + n * math.cos(th)
+        for (s_, n_) in sn:
+            X = sgn * (s_ * math.cos(th) + n_ * math.sin(th))
+            Z = -s_ * math.sin(th) + n_ * math.cos(th)
             pts.append((X, r, Z))
         out.append(pts)
     return out
@@ -208,6 +287,23 @@ def hub_plan(z0, z1):
 
 
 # ---------------------------------------------------------------- FreeCAD build
+def wire_conv_pts(pts):
+    """Open B-spline TE(upper) -> LE -> TE(lower) plus a straight blunt trailing edge."""
+    import Part
+    from FreeCAD import Vector
+    sp = Part.BSplineCurve()
+    sp.interpolate([Vector(*p) for p in pts])
+    te = Part.LineSegment(Vector(*pts[-1]), Vector(*pts[0]))
+    return Part.Wire([sp.toShape(), te.toShape()])
+
+
+def conv_blade(secs, stations, rf):
+    """One loft through all sections. (Tried Dec 8: lofting the fillet and the outer blade separately left a slight
+    kink at the joint that raised rotor A's FEA peak from 10.6 to 12.6 MPa, so the blade stays one loft.)"""
+    import Part
+    return Part.makeLoft([wire_conv_pts(p) for p in secs], True, False)
+
+
 def run():
     import FreeCAD as App
     import Part
@@ -279,16 +375,19 @@ def run():
     def build(name, kind, nb, chord_R, theta75, rot, pocket_side):
         sgn = 1.0 if rot == "CCW" else -1.0
         if kind == "conv":
-            secs = conv_sections(chord_R, theta75, sgn)
-            blade = Part.makeLoft([wire_conv(p) for p in secs], True, False)
+            rf = ROOT_FILLET.get(nb, 0.0)
+            stations = conv_stations(rf)
+            secs = conv_sections(chord_R, theta75, sgn, rf, stations, pocket_side)
+            blade = conv_blade(secs, stations, rf)
             blade = blade.common(Part.makeCylinder(R_TIP, 200, Vector(0, 0, -100)))
-            z0, z1 = root_z_extent([s for s in secs if s[0][1] <= HUB_R + 1e-6], all_pts=True)
+            plain = conv_sections(chord_R, theta75, sgn, 0.0)   # hub envelope is checked on the unfilleted root
+            z0, z1 = root_z_extent([s for s in plain if s[0][1] <= HUB_R + 1e-6], all_pts=True)
             parts = []
             for k in range(nb):
                 b = blade.copy()
                 b.rotate(Vector(0, 0, 0), Vector(0, 0, 1), 360.0 * k / nb)
                 parts.append(b)
-            extra = ""
+            extra = ", root fillet %.1f mm over %.1f mm" % (rf, FILLET_SPAN)
         else:
             parts, allpts, ra = [], [], None
             for k in range(nb):
@@ -302,9 +401,14 @@ def run():
         if z0 < HUB_ENVELOPE[0] - 1e-6 or z1 > HUB_ENVELOPE[1] + 1e-6:
             raise ValueError("blade root z %.2f..%.2f outside the uniform hub envelope" % (z0, z1))
         hub, dims = hub_solid(HUB_ENVELOPE[0], HUB_ENVELOPE[1], pocket_side)
-        fused = hub.multiFuse(parts)
-        if not fused.isValid():
-            fused = hub.multiFuse(parts, 1e-3)          # fuzzy boolean
+        # v5: fuse the blades to an over-long hub, then cut hub and root fillets to the hub length in one plane cut each
+        # end (the fillets may run past the hub ends; cutting the fused body avoids coplanar faces in the booleans)
+        H_, zb_ = dims[0], dims[4]
+        long_hub = Part.makeCylinder(HUB_R, H_ + 20.0, Vector(0, 0, zb_ - 10.0))
+        fused = long_hub.fuse(parts)
+        if not fused.isValid() or len(fused.Solids) != 1:
+            fused = long_hub.fuse(parts, 1e-3)          # fuzzy boolean
+        fused = fused.common(Part.makeCylinder(R_TIP + 5.0, H_, Vector(0, 0, zb_)))
         stages += ", fuse %s" % chk(fused)
         shape = finish(fused, dims, pocket_side)
         if not shape.isValid():
@@ -321,11 +425,13 @@ def run():
     for dn in list(App.listDocuments()):
         if dn.startswith("DLC_6in_Rotors"):
             App.closeDocument(dn)
-    doc = App.newDocument("DLC_6in_Rotors_v4")
+    doc = App.newDocument("DLC_6in_Rotors_v6")
     report = []
     for col, (name, kind, nb, chord_R, theta75) in enumerate(DESIGNS):
         for row, (pos, rot, pocket_side) in enumerate(HANDS):
             label = "%s_%s_%s" % (name, pos, rot)
+            if ONLY and label not in ONLY:
+                continue
             try:
                 shape, dims, extra = build(name, kind, nb, chord_R, theta75, rot, pocket_side)
                 ok = shape.isValid() and shape.ShapeType in ("Solid", "Compound") and len(shape.Solids) == 1
@@ -355,14 +461,14 @@ def run():
             except Exception as e:
                 report.append("%-14s FAILED: %s" % (label, e))
             App.Console.PrintMessage(report[-1] + "\n")
-            if Gui:
+            if Gui and hasattr(Gui, 'updateGui'):
                 Gui.updateGui()
     doc.recompute()
-    doc.saveAs(os.path.join(OUT_DIR, "DLC_6in_Rotors_v4.FCStd"))
+    doc.saveAs(os.path.join(OUT_DIR, "DLC_6in_Rotors_v6.FCStd"))
     with open(os.path.join(OUT_DIR, "build_report.txt"), "w") as f:
         f.write("R_TIP %.3f mm, HUB_R %.3f mm, bore %.2f mm, pocket D %.2f mm, TE %.1f%% chord\n" % (R_TIP, HUB_R, BORE_D, POCKET_D, 100 * TE_FRAC))
         f.write("\n".join(report) + "\n")
-    if Gui:
+    if Gui and hasattr(Gui, 'activeDocument'):
         try:
             Gui.activeDocument().activeView().viewIsometric()
             Gui.SendMsgToActiveView("ViewFit")

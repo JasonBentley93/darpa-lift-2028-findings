@@ -39,7 +39,7 @@
     "stand": {"title": "stand_6in.py", "short": "stand_6in.py", "file": "sources/code/stand_6in.py", "code": true},
     "testplan": {"title": "testplan_6in.py", "short": "testplan_6in.py", "file": "sources/code/testplan_6in.py", "code": true},
     "ductvar": {"title": "duct_variants_6in.py", "short": "duct_variants_6in.py", "file": "sources/code/duct_variants_6in.py", "code": true},
-    "rotormacro": {"title": "DLC_6in_Rotors.FCMacro (v4)", "short": "rotor macro", "file": "sources/code/DLC_6in_Rotors.FCMacro", "code": true},
+    "rotormacro": {"title": "DLC_6in_Rotors.FCMacro (v6)", "short": "rotor macro", "file": "sources/code/DLC_6in_Rotors.FCMacro", "code": true},
     "nacellemacro": {"title": "DLC_6in_Nacelle.FCMacro", "short": "nacelle macro", "file": "sources/code/DLC_6in_Nacelle.FCMacro", "code": true},
     "cfdgeom": {"title": "cfd/cfd_geometry.py (CFD geometry from the nacelle macro)", "short": "cfd_geometry.py", "file": "sources/code/cfd/cfd_geometry.py", "code": true},
     "cfdcase": {"title": "cfd/cfd_case.py (CfdOF case: physics, mesh, boundaries)", "short": "cfd_case.py", "file": "sources/code/cfd/cfd_case.py", "code": true},

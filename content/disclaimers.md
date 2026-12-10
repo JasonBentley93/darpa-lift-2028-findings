@@ -14,7 +14,7 @@ This site records a design study in progress. Its figures are engineering estima
 - The rotor model's thrust differences under about 1% are below its resolution, and its absolute power is good to about ±30%. Designs are not ranked on smaller differences. {{>rotor-trade#accuracy}}
 - The CFD is a steady, fully turbulent simulation of a 6 in scale model with no mesh-independence study. It is a check on the rotor model, not validation data. {{>test-stand#cfd-of-the-nacelle-dec-6-7}}
 - The sub-scale stand runs at about a third of full-size Reynolds number, so it compares designs against each other and does not give full-size efficiency. {{>test-stand#what-a-6-in-stand-costs-in-fidelity}}
-- The structural analysis of the stand is static and linear-elastic in the material, with an isotropic stiffness and datasheet strengths. It leaves out fatigue, creep, heat from the motors, print defects and vibration, and its peak stress at the sharp blade-root corner keeps rising slowly as the mesh is refined. {{>test-stand#structural-analysis-dec-7}}
+- The structural analysis of the stand is static and linear-elastic in the material, with an isotropic stiffness and datasheet strengths. It leaves out fatigue, creep, heat from the motors, print defects and vibration. Its peak stress at the blade root depends on the mesh: on the original sharp-cornered rotors it kept rising slowly as the mesh was refined, and on the filleted rotors small changes to the root's shape moved it by up to about 10%. The fillets' effect on thrust and power has not been computed. {{>test-stand#structural-analysis-dec-7}} {{>test-stand#rotor-root-fillets-dec-8}}
 - Motor data are manufacturers' published bench figures on open propellers.
 
 ## Safety
