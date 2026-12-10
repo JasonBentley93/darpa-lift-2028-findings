@@ -46,6 +46,8 @@
     "cfdsolve": {"title": "cfd/cfd_solve.py (MRF zones, rotor walls, force output)", "short": "cfd_solve.py", "file": "sources/code/cfd/cfd_solve.py", "code": true},
     "pvcompare": {"title": "cfd/pv/compare.py (ParaView: D0, G2, L1 side by side)", "short": "compare.py", "file": "sources/code/cfd/pv/compare.py", "code": true},
     "pvsave": {"title": "cfd/pv/save2.py (ParaView: save the CFD images)", "short": "save2.py", "file": "sources/code/cfd/pv/save2.py", "code": true},
+    "fearotor": {"title": "fea/fea_rotor.py (stand rotor FEA: sector mesh, loads, CalculiX deck)", "short": "fea_rotor.py", "file": "sources/code/fea/fea_rotor.py", "code": true},
+    "fearun": {"title": "fea/run_v6.py (v6 rotor FEA runs)", "short": "run_v6.py", "file": "sources/code/fea/run_v6.py", "code": true},
     "pv3d": {"title": "cfd/pv/view3d.py (ParaView: 3D cutaway, streamlines and lip close-up)", "short": "view3d.py", "file": "sources/code/cfd/pv/view3d.py", "code": true},
     "pvexport3d": {"title": "cfd/pv/export3d.py (ParaView: export the interactive 3D scene)", "short": "export3d.py", "file": "sources/code/cfd/pv/export3d.py", "code": true},
     "tpcsv": {"title": "testplan_6in.csv (25 pairs)", "short": "25-pair data", "file": "data/testplan_6in.csv", "code": true},
