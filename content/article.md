@@ -26,8 +26,8 @@
       ["Blades", "Printed PPA-CF, metal root insert"]
     ]},
     {"head": "Estimates", "rows": [
-      ["Aircraft weight", "About 89.9 lb (40.8 kg), circuit design CD-1"],
-      ["Battery", "Semi-solid, 13.6 kg (3.17 kWh)"],
+      ["Aircraft weight", "About 85.5 lb (38.8 kg), circuit design CD-1"],
+      ["Battery", "Silicon-anode Li-ion, 11.6 kg (3.38 kWh)"],
       ["Mission energy", "1.66–2.95 kWh with reserve on a circuit; about 10 kWh on the 2026 lane"]
     ]}
   ]
@@ -36,7 +36,7 @@
 
 The **quad tilt-duct heavy-lift drone** is a design for an entry in the DARPA Lift Challenge 2028. The competition rewards whichever aircraft can carry the most payload for its own weight, so every part of the design is judged on how much it adds to the empty aircraft.{{>mission#scoring-and-other-dlc-1-rules}} To score at all, the aircraft has to carry a 225 lb payload for 8 nautical miles and then fly another 2 nautical miles empty, while itself weighing no more than 55 lb, which means lifting about four times its own weight.{{>mission#the-two-legs}}
 
-The concept combines the hovering ability of a quadcopter with the efficiency of a fixed-wing aircraft. It takes off on four ducted fans pointing upward, then tilts them forward so that its wing-shaped pylons can carry the weight in cruise.{{>vehicle#layout}} The design is currently at the analysis and sub-scale testing stage. In its current form, the circuit design for the course DARPA described in November 2026, it comes out at about 89.9 lb, roughly 35 lb over the limit, mainly because the ducts, motors and battery needed to hover at 280 lb add up to more than the weight allowance.{{>circuit-design#figures-compared}} How much energy it needs depends on how tight the circuit's turns are, which DARPA has not yet published.{{>mission#course}}
+The concept combines the hovering ability of a quadcopter with the efficiency of a fixed-wing aircraft. It takes off on four ducted fans pointing upward, then tilts them forward so that its wing-shaped pylons can carry the weight in cruise.{{>vehicle#layout}} The design is currently at the analysis and sub-scale testing stage. In its current form, the circuit design for the course DARPA described in November 2026, it comes out at about 85.5 lb, roughly 30 lb over the limit, mainly because the ducts, motors and battery needed to hover at 280 lb add up to more than the weight allowance.{{>circuit-design#figures-compared}} How much energy it needs depends on how tight the circuit's turns are, which DARPA has not yet published.{{>mission#course}}
 
 ## Background
 
@@ -84,7 +84,7 @@ In November 2026 DARPA said the 2028 course will be a closed circuit with turns 
 
 Adding up the ducts, motors, battery and about 7.5 kg for the rest of the aircraft, such as the wing, frame and electronics, gives a total of about 74.6 lb with 20.5 in ducts, about 19.6 lb over the limit. The original budget gave 69.5 lb, but the motors chosen since then weigh 2.3 kg more than it allowed.{{>vehicle#does-it-close-under-55-lb}}{{>motor#packaging-and-mass}} Changing the duct size does not solve the problem. Smaller ducts need more power and therefore a heavier battery, while larger ducts weigh more themselves, so the total barely changes between 17 and 20 in.{{>vehicle#duct-diameter-mass-budget}} By comparison, four open tilting rotors of 32–40 in, without ducts, would come to about 54 lb, just under the limit, because they avoid the weight of the ducts and need less power for their larger area.{{>vehicle#does-it-close-under-55-lb}}
 
-The team has since chosen a solid-state battery. The solid-state drone batteries on sale today are semi-solid, and the most powerful of them give about 3.5 kW per kilogram against the 6 kW per kilogram assumed earlier. Because the battery is sized by the power needed to hover rather than by the energy it stores, the pack grows from 7.9 to 13.6 kg. Together with a larger 2.75 m² wing for tight circuits, that brings the circuit design to about 89.9 lb.{{>circuit-design#battery}}{{>circuit-design#figures-compared}}
+No battery on the market matches the 6 kW per kilogram assumed in that budget. The lightest pack that can fly the whole circuit mission uses Amprius SA88 silicon-anode cells and weighs 11.6 kg; a semi-solid "solid-state" pack, tried first, would have weighed 13.6 kg. With a larger 2.75 m² wing for tight circuits, the circuit design comes to about 85.5 lb.{{>circuit-design#battery}}{{>circuit-design#figures-compared}}
 
 ## Testing
 
@@ -111,7 +111,7 @@ Flow along the inside of the duct just below the inlet lip, for the baseline lip
 ## Open questions
 
 - **The 2028 course.** DARPA has said it will be a circuit with gentle turns, but not how tight they are; the turn radius decides the wing area and the battery.{{>open-items#decisions-waiting}}{{>circuit-design}}
-- **Battery power.** A semi-solid pack that gives 25C for about 20 seconds would cut the battery from 13.6 to about 8.1 kg.{{>circuit-design#battery}}
+- **Battery.** If Rincell's high-power cell can hold its pulse rating for a full takeoff and the course's turns are wide, the battery could drop from 11.6 to 7.9 kg.{{>circuit-design#lighter-options}}
 - **Full-size efficiency.** A bench test of one full-size ducted rotor would measure the real hover efficiency and motor torque, and replace the assumed 80%.{{>motor#bench-decision-gate}}
 - **Thrust margin.** The aircraft needs spare thrust to handle gusts and turns, and how much is still to be worked out from a flight simulation.{{>open-items#decisions-waiting}}
 - **Ducts or open rotors.** Because open rotors come in under the weight limit on paper, the team still has to decide whether to keep the ducts.{{>open-items#decisions-waiting}}

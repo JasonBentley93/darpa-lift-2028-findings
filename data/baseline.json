@@ -1,7 +1,7 @@
 {
  "as_of": "2026-12-13",
  "status": {
-  "text": "On the circuit course DARPA described for 2028, the circuit design CD-1 (same pods, 2.75 m² wing, semi-solid battery) weighs about 89.9 lb against the 55 lb limit, about 34.9 lb over.",
+  "text": "On the circuit course DARPA described for 2028, the circuit design CD-1 (same pods, 2.75 m² wing, 11.6 kg silicon-anode battery) weighs about 85.5 lb against the 55 lb limit, about 30.5 lb over.",
   "src": [
    "log#15"
   ],
@@ -51,7 +51,7 @@
     {
      "cells": [
       "Aircraft mass now",
-      "about 89.9 lb"
+      "about 85.5 lb"
      ],
      "src": [
       "log#15"
@@ -59,7 +59,7 @@
      "assume": [
       "course"
      ],
-     "note": "circuit design CD-1; 74.6 lb before Dec 13 (Li-ion battery, 2.0 m² wing)"
+     "note": "circuit design CD-1 with an Amprius SA88 battery; 74.6 lb before Dec 13 (assumed Li-ion battery, 2.0 m² wing)"
     }
    ]
   },
@@ -509,7 +509,7 @@
       "Battery",
       "7.9 kg",
       "about 46 kg at 210 Wh/kg",
-      "13.6 kg semi-solid (sized by power)"
+      "11.6 kg Amprius SA88 (sized by power)"
      ],
      "src": [
       "vf#diameter-sweep-mass-budget",
@@ -610,7 +610,7 @@
    "link": "circuit-design"
   },
   {
-   "text": "Ask semi-solid battery makers for 20–30 s burst data at 20–25C: a confirmed 25C burst cuts the pack from 13.6 to about 8.1 kg.",
+   "text": "Confirm Amprius SA88 supply and high-rate capacity; ask Rincell whether the RC50T's 150 A pulse lasts 20–30 s (a 7.9 kg pack if the turns are wide).",
    "src": [
     "log#15"
    ],

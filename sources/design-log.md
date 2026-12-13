@@ -1,6 +1,6 @@
 # Pod Propulsion Design Log: ducted coaxial fan, rotor, blade, motor and structure decisions
 
-> Public copy of the project document `claude/Pod Propulsion Design Log.md`, updated Dec 9, 2026; sections 14 (DLC-2 first release) and 15 (circuit-course design CD-1) added Dec 13, 2026; the Dec 13 notes in sections 2, 9 and 10 (open items 13 and 14) are in the project copy only. Private links, local file paths and personal handles are removed. Public copies of the CFD scripts are in `sources/code/cfd/`.
+> Public copy of the project document `claude/Pod Propulsion Design Log.md`, updated Dec 9, 2026; sections 14 (DLC-2 first release) and 15 (circuit-course design CD-1, with its battery revision) added Dec 13, 2026; the Dec 13 notes in sections 2, 9 and 10 (open items 13 and 14) are in the project copy only. Private links, local file paths and personal handles are removed. Public copies of the CFD scripts are in `sources/code/cfd/`.
 
 Last updated Dec 9, 2026 (reference website updated with the v5/v6 stand-rotor fillets and FEA; FEA scripts added to the project as `claude/code/fea/`; section 1 rows, and a note on root/hub junctions for the flight blades in section 5 and open item 3. Earlier, Dec 8 (later): stand rotors rebuilt as v6 to remove a surface fold that v5's fillet made at the trailing-edge root of the 4-blade rotors; FEA at the 10 kW equivalent: rotor A 12.6 MPa, rotor B 17.3 MPa at the root/hub junction, against 34 MPa; print the v6 files; sections 1 and 13, open item 11. Earlier Dec 8: stand rotors rebuilt as v5 with blade-root fillets after the Dec 7 FEA; re-run FEA puts rotor B's root/hub junction at 12.9 MPa at the loaded-hover equivalent, down from 31.4 MPa, and rotor A's at 10.5 MPa, down from 20.8 MPa; print the v5 files, not v4; sections 1 and 13, open item 11. Earlier, Dec 7: FEA of the D0 stand rotors and nacelle in PETG HF added to section 13, with notes in open item 11 and the stand-rotor printing notes: rotor B's blade-root/hub junction on the 2 mm pocket skirt is at about the material strength already at the loaded-hover equivalent, and the planned 22,750 rpm proof spin would break both rotors; earlier the same day: 3D views of the D0 and L1 CFD added to section 13, with an interactive D0 scene on the website; earlier the same day: CFD learnings carried into sections 2, 3, 9, 10 and the trade study, motor study and verified-findings docs: keep the lip at 0.07 D or larger, the model's top/bottom rotor split is uncertain; CFD images and run practicalities added to section 13; earlier the same day: CFD of the 6 in nacelle complete for D0, G2 and L1: the 0.03 D lip costs about 16% power at equal thrust in CFD against 5.6% in the model, section 13; earlier the same day: flight-blade material changed to printed PPA-CF on the P1S with a metal root insert and carbon-rod spar, pending fatigue coupon tests and proof spins; moulded carbon/epoxy kept as the superseded fallback; section 7, open item 3). Earlier, Dec 6: 6 in stand nacelle designed and built in FreeCAD: split core with both motors, three lips, three diffusers and a 2% R tip-gap core, giving 6 duct configurations × 25 rotor pairs = 150 test configurations; all rotors given one uniform hub (v4); section 13, open item 11). Earlier, Dec 2: load-cell assembly for the 6 in stand built from COTS parts instead of the Tyto Series 1585, section 13 test setup; open item 11). Earlier the same day: 6 in stand rotors A–E built in FreeCAD for the XRotor 2807 and FDM printing on the user's Bambu Lab P1S + AMS, section 13; open item 11). Earlier the same day: sub-scale stand revision 2: 6 in duct, Hobbywing XRotor 2807 1300KV, hub 0.26 R on the stand, section 13. Earlier Dec 2 updates: sub-scale stand revision 1 (0.561 scale, superseded); website verification, section 12: lane-course energy re-run, open item 8; reference website and repo added to section 1; project description now gives 2 nm unloaded, open item 7. Previous update Nov 27, 2026 (verification audit corrections, section 11). This summarizes the propulsion-pod work done so far so that new chats in this project can carry on from it. Detailed method, validation and the 108-case results are in **"Dual-Rotor Ducted Fan Trade Study (108 cases)"**; baseline sizing assumptions are in **"DARPA Lift 2028 Tilt-Duct Study Verified Findings"**; the motor work is in **"Pod Motor Selection Study"**; the Nov 27 re-check is in **"Trade Study Verification Audit (Nov 27 2026)"**.
 
@@ -752,6 +752,50 @@ CD-1 on each assumed radius (cruise speed chosen for least energy):
 **Weight check.** CD-1 is 34.9 lb over the 55 lb cap, and every variant is at least 22.8 lb over. All power figures here assume the rule-cap gross of 280 lb. At the estimated aircraft weight the gross is higher: at 89.9 lb it is 314.9 lb (×1.125), so 78.7 lbf per pod, 51.5 kW of hover power and 10.7–11.7 N·m of hover torque against the C8030's 11.0 N·m. Already at 74.6 lb (gross 299.6 lb) hover torque is 10.2–11.1 N·m. The pods and motors work only if the aircraft gets close to 55 lb, so the weight problem comes before the battery choice (open item 14).
 
 **Not changed:** rotor pair, blades, hub, duct, nacelle, motors, the 6 in stand. **Superseded:** the old design's battery (high-power Li-ion, 7.9 kg) and wing (2.0 m²) as the current aircraft baseline; section 14's mission total of 1.4–1.5 kWh, which holds only at radii of 365 m or more with the 2.0 m² wing.
+
+### Battery baseline revised: lightest battery for the CD-1 mission (Dec 13, later)
+
+**Decision from the user (Dec 13):** drop the solid-state (semi-solid) battery, because it made the design heavier, and baseline the lightest battery that flies the CD-1 mission: both legs, any assumed turn radius of 150–500 m, 20% energy reserve, 47.5 kW peak (1.10 × loaded hover), CD-1 airframe (2.75 m² wing). Model: `claude/code/battery_select.py` (imports `circuit_design.py`; run Dec 13).
+
+**Sizing need with the CD-1 wing:** 47.5 kW, and 2.95 kWh with reserve on the worst (150 m) radius, 1.69 kWh on radii of 250 m or more. Pack mass = max(47.5 kW ÷ kW/kg, kWh ÷ (Wh/kg ÷ 1,000)).
+
+**Candidates on one basis** (pack level; power = rated current × nominal cell voltage ÷ cell mass × pack factor; pack factor 0.85 for bare cylindrical cells, 0.80 for Amprius pouch cells with their 30 psi compression fixture, 1.0 for packs sold as packs; a pulse rating is used only where its stated duration covers one hover block of about 20 s; voltage sag under load lowers every option by roughly 10%, so the ranking holds but absolute masses are optimistic):
+
+| Battery | Type, status | Pack Wh/kg | Pack kW/kg used | Power-sized | Energy-sized (150 m) | Pack for CD-1 | Aircraft |
+|---|---|---|---|---|---|---|---|
+| **Amprius SiCore SA88** (10.2 Ah pouch, 96.5 g, 3.45 V) | Li-ion, silicon anode; Amprius catalog Q4 2026 | 292 | **4.38** (153 A, 15C, for up to 30 s) | 10.9 kg | 10.1 kg | **10.9 kg** (built: 11.6 kg) | **85.5 lb** (built) |
+| Rincell RC50T (5.2 Ah 21700, 70 g, 3.6 V, tabless) | Li-ion, silicon-graphite; shipping since Sep 2026 | 227 | 4.37 (100 A continuous); 6.56 at the 150 A pulse, duration not stated | 10.9 kg (7.2 kg on the pulse) | 13.0 kg | 13.0 kg | 88.6 lb |
+| Generic high-power Li-ion (earlier assumption) | not a product | 210 | 6.0 | 7.9 kg | 14.0 kg | 14.0 kg | 90.9 lb |
+| GEB-HL-24S40000-SS (previous CD-1 pick) | semi-solid | 234 | 3.51 | 13.6 kg | 12.6 kg | 13.6 kg | 89.9 lb |
+| Tattu 6S 22 Ah 25C LiPo (2.544 kg, 488 Wh) | LiPo, shipping | 192 | 4.80 (25C); 50C burst, duration not stated | 9.9 kg | 15.3 kg | 15.3 kg | 93.8 lb |
+| Molicel P50B (5.0 Ah 21700, 70 g) | Li-ion, shipping | 218 | 2.62 (60 A to an 80 °C cut-off; no pulse rating) | 18.1 kg | 13.5 kg | 18.1 kg | 100.0 lb |
+| Molicel P70X (7.0 Ah 21700, about 74 g) | Li-ion, announced Jul 2026, no availability stated | 289 | 8.67 (30C continuous) | 5.5 kg | 10.2 kg | 10.2 kg | 82.5 lb |
+
+- Every option is energy-limited on a 150 m circuit with the CD-1 wing except those whose power is low. The SA88 is the only one strong in both: 292 Wh/kg and 4.38 kW/kg for 30 s, so its power-sized and energy-sized masses nearly match (10.9 against 10.1 kg).
+- The P70X would be lighter (10.2 kg; 5.9 kg on radii of 250 m or more) but Molicel has published no availability, mass or pulse data for it; it is a hybrid-car cell rated at 900 W for 5 s. Watch it, don't baseline it.
+
+**Baseline: Amprius SA88, 12S8P (96 cells).**
+- 96 × 96.5 g = 9.3 kg of cells ÷ 0.80 = **11.6 kg pack**; 96 × 10.2 Ah × 3.45 V = **3.38 kWh** nominal.
+- Power: 96 × 153 A × 3.45 V = **50.7 kW** for up to 30 s (15C), against 47.5 kW needed; 96 × 102 A × 3.45 V = 33.8 kW continuous (10C). 12S7P gives 44.3 kW at 15C, below the 47.5 kW sizing point, so 8P is the smallest whole-cell build.
+- Energy: 3.38 kWh against 2.95 kWh with reserve on a 150 m circuit (15% margin) and 1.69 kWh on radii of 250 m or more. The rated capacity is at C/5; at 10–15C the usable energy is lower, so check the 15% margin against Amprius discharge curves.
+- Current: 8 × 153 A = 1,224 A for 30 s and 816 A continuous at the pack, against about 1,070–1,190 A drawn at 47.5 kW (44.4–40 V).
+- **Operating limit:** loaded hover (43.2 kW) is above the pack's continuous rating (33.8 kW), so it runs on the 30 s pulse rating. The model's loaded leg spends about 35 s above the continuous rating, split between takeoff and transition and the landing. Keep each loaded hover block under 30 s, with cruise in between; no loaded hover holds. The unloaded aircraft hovers on 3.8 kW, inside the continuous rating.
+- Built pack with the CD-1 wing: fixed masses 27.2 kg (motors 8.92 + ESCs 2.2 + wiring 1.0 + ducts and rotors 6.4 + rest without wing 4.3 + wing 4.4) + 11.6 kg = 38.8 kg = **85.5 lb**, 30.5 lb over the cap (semi-solid CD-1: 89.9 lb; −4.4 lb).
+- Weight check at 85.5 lb: gross 310.5 lb (×1.109), 77.6 lbf per pod, hover about 50.5 kW, hover torque 10.5–11.5 N·m against the C8030's 11.0 N·m. The pods and motors still work only near 55 lb.
+
+**How to go lighter (decisions for the user, not taken):**
+
+| Option | Battery | Wing | Aircraft | Condition |
+|---|---|---|---|---|
+| Baseline | SA88 12S8P, 11.6 kg | 2.75 m² (CD-1) | 85.5 lb | Covers 150–500 m with 15% energy margin |
+| Same pack, smaller wing | SA88 12S8P, 11.6 kg | 2.50 m² | 84.7 lb | 150 m case needs 3.32 of 3.38 kWh: about 2% margin |
+| Same pack, radius 250 m or more | SA88 12S8P, 11.6 kg | 1.50 m² | 81.1 lb | DARPA publishes turns of 250 m or more |
+| **Rincell RC50T 12S8P** | 96 cells, **7.9 kg**, 1.80 kWh, 51.8 kW at 150 A | 2.75 m² | **77.4 lb** | Rincell confirms the 150 A pulse for 20–30 s **and** the turns are 250 m or more (a 150 m circuit needs 2.95 kWh: 39% short) |
+| RC50T, all radii | 7.9 kg | 4.0 m² (6.0 m span) | 81.8 lb | 150 A pulse confirmed; a 4 m² wing |
+
+The lightest battery that is actually available is therefore the RC50T pack at 7.9 kg, but it flies the full CD-1 mission only with two things not yet known: a pulse rating that lasts a hover block, and a course whose turns are 250 m or more (or a 4 m² wing). Until those are known, the SA88 pack is the lightest one that covers the whole mission on published ratings.
+
+**Superseded (Dec 13, later):** CD-1's semi-solid battery (GEB-HL-24S40000-SS class, 13.6 kg, 3.17 kWh) and its 89.9 lb aircraft estimate; the "Pick" bullet and the CD-1 table above keep the old values for the record.
 
 ### Revision 1 (superseded Dec 2: duct larger than the user's 6 in limit)
 

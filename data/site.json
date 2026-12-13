@@ -35,6 +35,7 @@
     "motorreq": {"title": "motor_req.py", "short": "motor_req.py", "file": "sources/code/motor_req.py", "code": true},
     "lane": {"title": "lane_energy.py", "short": "lane_energy.py", "file": "sources/code/lane_energy.py", "code": true},
     "circuitenergy": {"title": "circuit_energy.py", "short": "circuit_energy.py", "file": "sources/code/circuit_energy.py", "code": true},
+    "battsel": {"title": "battery_select.py", "short": "battery_select.py", "file": "sources/code/battery_select.py", "code": true},
     "circuit": {"title": "circuit_design.py", "short": "circuit_design.py", "file": "sources/code/circuit_design.py", "code": true},
     "cdcsv": {"title": "circuit_design_points.csv (CD-1 design points)", "short": "design-point data", "file": "data/circuit_design_points.csv", "code": true},
     "macro": {"title": "DuctedFanPropeller.FCMacro", "short": "macro", "file": "sources/code/DuctedFanPropeller.FCMacro", "code": true},

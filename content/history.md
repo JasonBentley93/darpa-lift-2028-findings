@@ -36,7 +36,9 @@ On December 8 the stand rotors were redesigned in response to the structural ana
 
 On December 13 DARPA's first release for the 2028 challenge was read. It describes the course as a closed circuit with turns of no more than about 15° of bank, rather than a lane, and gives the weight limit as "under 55 lbs."{{log#14}} The lane became the worst case instead of the expected one, which removes the energy, turn-thrust and motor-heat problems the lane had raised, as long as the circuit's turns are wide enough to fly on the wing.{{log#14}}{{>mission#course}}
 
-The same day the team chose a solid-state battery and asked for a design for the new course that keeps the same pods, rotors, nacelles and motors. The resulting circuit design, CD-1, takes a semi-solid pack of 13.6 kg, sized by the hover power it has to deliver, and grows the wing from 2.0 to 2.75 m² so that the pack also covers a tight 150 m circuit. It comes to about 89.9 lb, heavier than before, because semi-solid packs give less power per kilogram than the Li-ion cells assumed earlier.{{log#15}}{{>circuit-design}}
+The same day the team chose a solid-state battery and asked for a design for the new course that keeps the same pods, rotors, nacelles and motors. The resulting circuit design, CD-1, takes a semi-solid pack of 13.6 kg, sized by the hover power it has to deliver, and grows the wing from 2.0 to 2.75 m² so that the pack also covers a tight 150 m circuit. It came to about 89.9 lb, heavier than before, because semi-solid packs give less power per kilogram than the Li-ion cells assumed earlier.{{log#15}}
+
+Later the same day the team dropped the solid-state requirement and asked for the lightest battery that can fly the whole circuit mission. That is a pack of Amprius SA88 silicon-anode cells, 96 cells in all, weighing 11.6 kg. It is the only cell on the market strong in both power and energy, and it brings the aircraft to about 85.5 lb. A lighter 7.9 kg pack of Rincell cells would work if their pulse rating proves long enough and the course's turns are wide.{{log#15}}{{>circuit-design#battery}}
 
 ## First motor recommendation
 
@@ -54,6 +56,8 @@ The later rounds corrected the course and the rules. A 2026 lap is out and back,
 |---|---|---|---|---|
 | Dec 13 | Course assumption | 1,000 ft corridor or the 2026 lane, flown back and forth | closed circuit, turns at up to 15° of bank; racetrack of 150–500 m radius assumed | DARPA's DLC-2 course update {{log#14}} |
 | Dec 13 | 2028 weight limit wording | "55 lbs. or less" | "under 55 lbs." | DARPA's DLC-2 page {{log#14}} |
+| Dec 13 | Battery | semi-solid, 234 Wh/kg, 15C, 13.6 kg | Amprius SA88 silicon-anode Li-ion, 12S8P, 11.6 kg | solid-state dropped; lightest pack that flies the whole circuit mission {{log#15}} |
+| Dec 13 | Aircraft estimate | about 89.9 lb | about 85.5 lb | lighter battery {{log#15}} |
 | Dec 13 | Battery | high-power Li-ion, 210 Wh/kg, 7.9 kg | semi-solid, 234 Wh/kg, 15C, 13.6 kg | solid-state battery chosen; the pack is sized by power {{log#15}} |
 | Dec 13 | Wing area | 2.0 m² | 2.75 m² | lets the power-sized pack cover a 150 m circuit {{log#15}} |
 | Dec 13 | Aircraft estimate | about 74.6 lb | about 89.9 lb | battery and wing {{log#15}} |

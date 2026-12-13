@@ -24,9 +24,9 @@ The fourth is the open-rotor alternative. Four unducted rotors of 32–40 in clo
 
 **Turns on the lane (worst case only).** A 25 mph turn of 15 m radius needs about 1.21 times hover thrust, more than the motors have to spare at the sizing efficiency, so turns would have to be slower or the motors stronger. This feeds the control-margin decision.{{log#9}}{{!course}}{{!fm}} On the circuit DARPA has described, turns need at most about 1.02 times the weight.{{log#15}}
 
-**Battery.** The circuit design uses a semi-solid pack of 13.6 kg because semi-solid packs give about 3.5 kW/kg. Suppliers are to be asked for 20–30 s burst data at 20–25C: a confirmed 25C burst would cut the pack to about 8.1 kg on circuits of 250 m radius or more. The pack has to carry about 1,070–1,190 A at 12 cells, against which the speed controllers and wiring are still to be sized.{{log#15}}{{>circuit-design#battery}}
+**Battery.** The baseline is a pack of 96 Amprius SA88 cells, 11.6 kg. Amprius is to confirm availability, price and the cells' usable energy at high discharge, since the pack's energy margin on a tight circuit is 15%. Rincell is to be asked whether its RC50T cell's 150 A pulse lasts 20–30 seconds: if it does and the course's turns are wide, a 7.9 kg pack would do. Loaded takeoffs and landings must each stay under 30 seconds, and the speed controllers and wiring are still to be sized for about 1,070–1,190 A.{{log#15}}{{>circuit-design#battery}}
 
-**Weight and motor torque.** At its estimated 89.9 lb the circuit design would need 10.7–11.7 N·m per motor to hover, at or beyond the 11.0 N·m the chosen motor can give, so the motors work only if the aircraft comes close to 55 lb.{{log#15}}{{>circuit-design#weight-and-motor-loads}}
+**Weight and motor torque.** At its estimated 85.5 lb the circuit design would need 10.5–11.5 N·m per motor to hover, at or beyond the 11.0 N·m the chosen motor can give, so the motors work only if the aircraft comes close to 55 lb.{{log#15}}{{>circuit-design#weight-and-motor-loads}}
 
 **Tracker weight.** DARPA's 2026 guide put a 2.5 lb tracker on the unloaded leg; if the 2028 rules keep it, the empty aircraft flies at 57.5 lb rather than 55 lb.{{log#9}}
 

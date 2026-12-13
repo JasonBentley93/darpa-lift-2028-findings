@@ -12,7 +12,7 @@ Each pod is a 20.5 in duct containing two counter-rotating rotors, each turned b
 
 ## Does it close under 55 lb?
 
-The central question for the concept is whether the aircraft can be built within the 55 lb limit. On current estimates it cannot. The circuit design for the course DARPA described in November 2026, with a semi-solid battery and a 2.75 m² wing, comes to about 89.9 lb, about 34.9 lb over; before those changes, with 20.5 in ducts, the chosen motors and a Li-ion battery, the design came to about 74.6 lb, about 19.6 lb over.{{log#15}}{{log#10}}{{!course}}{{>circuit-design#figures-compared}} The original mass budget, made before the motors were chosen, gave 69.5 lb; the difference is the motors, which weigh 8.92 kg against the 6.6 kg budgeted, adding about 5.1 lb.{{vf#diameter-sweep-mass-budget}}{{motor#revision-2}}
+The central question for the concept is whether the aircraft can be built within the 55 lb limit. On current estimates it cannot. The circuit design for the course DARPA described in November 2026, with the lightest battery that flies the whole circuit mission and a 2.75 m² wing, comes to about 85.5 lb, about 30.5 lb over; before those changes, with 20.5 in ducts, the chosen motors and a Li-ion battery, the design came to about 74.6 lb, about 19.6 lb over.{{log#15}}{{log#10}}{{!course}}{{>circuit-design#figures-compared}} The original mass budget, made before the motors were chosen, gave 69.5 lb; the difference is the motors, which weigh 8.92 kg against the 6.6 kg budgeted, adding about 5.1 lb.{{vf#diameter-sweep-mass-budget}}{{motor#revision-2}}
 
 The overrun comes mainly from the cost of hovering at 280 lb. The ducts, motors, controllers and battery needed to hold that weight in the air take up most of the allowance, which leaves too little for the wing, frame, tilt mechanism, payload mount and electronics, which together need about 7.5 kg.{{vf#summary}}
 
@@ -22,14 +22,14 @@ An open-rotor version does much better. Four tilting rotors of 32–40 in withou
 |---|---|---|
 | Ducted, 20.5 in, budgeted motors | 69.5 lb | 14.5 lb over |
 | Ducted, with the chosen motors | about 74.6 lb | about 19.6 lb over |
-| Circuit design CD-1: chosen motors, 2.75 m² wing, semi-solid battery | about 89.9 lb | about 34.9 lb over |
-| Circuit design with Li-ion, turn radius 250 m or more | about 77.8 lb | about 22.8 lb over |
+| Circuit design CD-1: chosen motors, 2.75 m² wing, 11.6 kg Amprius SA88 battery | about 85.5 lb | about 30.5 lb over |
+| Circuit design with a 7.9 kg Rincell battery, turn radius 250 m or more | about 77.4 lb | about 22.4 lb over |
 | Ducted, one rotor and stator per duct | 67.4 lb | 12.4 lb over |
 | Four open rotors, 32–40 in | 53.9–54.2 lb | about 1 lb under |
 
 Source: {{vf#closure-scenarios}}{{motor#revision-2}}{{log#15}}
 
-Higher-energy battery cells do not rescue the ducted design, because its pack is sized by the peak power needed to hover rather than by the energy stored, and high-energy cells deliver less power for their weight.{{vf#closure-scenarios}} The same holds for the semi-solid "solid-state" packs now on sale, which is why the circuit design's battery is heavier than the earlier Li-ion one.{{log#15}}{{>circuit-design#battery}}
+Higher-energy battery cells do not rescue the ducted design, because its pack is sized by the peak power needed to hover rather than by the energy stored, and high-energy cells deliver less power for their weight.{{vf#closure-scenarios}} The same holds for the semi-solid "solid-state" packs now on sale. The circuit design therefore uses silicon-anode Li-ion cells, the only ones found that are strong in both power and energy.{{log#15}}{{>circuit-design#battery}}
 
 ## Duct diameter: power and energy
 

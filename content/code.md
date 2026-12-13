@@ -14,6 +14,7 @@ The table lists every script, macro and data file published with the site. Each 
 | `lane_energy.py` | Rough speed-profile check of lane-course energy for both legs; turn thrust check (Dec 2) | [view](#/source/lane) | [file](sources/code/lane_energy.py) |
 | `circuit_energy.py` | Turn radius at 15° of bank against speed; steady cruise power and energy on a circuit for both legs (Dec 13) | [view](#/source/circuitenergy) | [file](sources/code/circuit_energy.py) |
 | `circuit_design.py` | Circuit-course design CD-1: racetrack mission for both legs over turn radii of 150–500 m, battery options including semi-solid packs, wing sweep, mass budget; writes the design-point CSV (Dec 13) | [view](#/source/circuit) | [file](sources/code/circuit_design.py) |
+| `battery_select.py` | Lightest battery for the CD-1 mission: candidate cells and packs on one basis, power- and energy-sized pack mass, whole-cell 12S builds, wing variants (Dec 13) | [view](#/source/battsel) | [file](sources/code/battery_select.py) |
 | `DuctedFanPropeller.FCMacro` | FreeCAD macro that builds the propeller solid | [view](#/source/macro) | [file](sources/code/DuctedFanPropeller.FCMacro) |
 | `subscale.py` | Sub-scale stand sizing: scaled operating points, Reynolds numbers, ranking check (Dec 2) | [view](#/source/subscale) | [file](sources/code/subscale.py) |
 | `motor_compare.py` | Stand motor requirement against published motor data (revision 1, 0.561 scale; Dec 2) | [view](#/source/motorcmp) | [file](sources/code/motor_compare.py) |
@@ -43,6 +44,7 @@ python3 motor_req.py                    # writes motor_req.json
 python3 lane_energy.py                  # prints lane and corridor energy, sensitivity, turn check
 python3 circuit_energy.py               # turn radius at 15° of bank, circuit cruise energy
 python3 circuit_design.py               # circuit design CD-1: writes circuit_design_sweep.csv and circuit_design_points.csv
+python3 battery_select.py               # lightest battery for CD-1 (needs circuit_design.py); writes battery_select.csv
 python3 subscale.py --rank              # scaled operating points and ranking check
 python3 stand_6in.py                    # 6 in stand requirement, hub, tip gap, motor check
 python3 testplan_6in.py 1.225           # 25 pairs at sea level, writes a CSV
