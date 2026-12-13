@@ -12,6 +12,8 @@ The table lists every script, macro and data file published with the site. Each 
 | `validation.py` | Calibration and validation suite | [view](#/source/validation) | [file](sources/code/validation.py) |
 | `motor_req.py` | Motor requirement runs: hover, control and unloaded points, torque split, hub size | [view](#/source/motorreq) | [file](sources/code/motor_req.py) |
 | `lane_energy.py` | Rough speed-profile check of lane-course energy for both legs; turn thrust check (Dec 2) | [view](#/source/lane) | [file](sources/code/lane_energy.py) |
+| `circuit_energy.py` | Turn radius at 15° of bank against speed; steady cruise power and energy on a circuit for both legs (Dec 13) | [view](#/source/circuitenergy) | [file](sources/code/circuit_energy.py) |
+| `circuit_design.py` | Circuit-course design CD-1: racetrack mission for both legs over turn radii of 150–500 m, battery options including semi-solid packs, wing sweep, mass budget; writes the design-point CSV (Dec 13) | [view](#/source/circuit) | [file](sources/code/circuit_design.py) |
 | `DuctedFanPropeller.FCMacro` | FreeCAD macro that builds the propeller solid | [view](#/source/macro) | [file](sources/code/DuctedFanPropeller.FCMacro) |
 | `subscale.py` | Sub-scale stand sizing: scaled operating points, Reynolds numbers, ranking check (Dec 2) | [view](#/source/subscale) | [file](sources/code/subscale.py) |
 | `motor_compare.py` | Stand motor requirement against published motor data (revision 1, 0.561 scale; Dec 2) | [view](#/source/motorcmp) | [file](sources/code/motor_compare.py) |
@@ -28,6 +30,7 @@ The table lists every script, macro and data file published with the site. Each 
 | `coax_duct_cases.csv` | 108 model cases | [summary](#/rotor-trade/top-cases) | [file](data/coax_duct_cases.csv) |
 | `validation_results.csv` | 18 validation rows | [table](#/rotor-trade/validation) | [file](data/validation_results.csv) |
 | `testplan_6in.csv` | 25 stand rotor pairs at sea level | [view](#/source/tpcsv) | [file](data/testplan_6in.csv) |
+| `circuit_design_points.csv` | CD-1 and its variants on each assumed turn radius (Dec 13) | [view](#/source/cdcsv) | [file](data/circuit_design_points.csv) |
 
 ## Running them
 
@@ -38,6 +41,8 @@ python3 coax_duct_model.py              # writes coax_duct_cases.csv
 python3 coax_duct_model.py --validate   # writes validation_results.csv
 python3 motor_req.py                    # writes motor_req.json
 python3 lane_energy.py                  # prints lane and corridor energy, sensitivity, turn check
+python3 circuit_energy.py               # turn radius at 15° of bank, circuit cruise energy
+python3 circuit_design.py               # circuit design CD-1: writes circuit_design_sweep.csv and circuit_design_points.csv
 python3 subscale.py --rank              # scaled operating points and ranking check
 python3 stand_6in.py                    # 6 in stand requirement, hub, tip gap, motor check
 python3 testplan_6in.py 1.225           # 25 pairs at sea level, writes a CSV

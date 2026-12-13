@@ -1,10 +1,9 @@
 {
- "as_of": "2026-12-07",
+ "as_of": "2026-12-13",
  "status": {
-  "text": "The ducted aircraft does not yet close: with the proposed motors it weighs about 74.6 lb against the 55 lb limit, about 19.6 lb over.",
+  "text": "On the circuit course DARPA described for 2028, the circuit design CD-1 (same pods, 2.75 m² wing, semi-solid battery) weighs about 89.9 lb against the 55 lb limit, about 34.9 lb over.",
   "src": [
-   "log#10",
-   "motor#recommendation-hobbywing"
+   "log#15"
   ],
   "assume": [
    "course",
@@ -45,20 +44,22 @@
       "less than 55 lb"
      ],
      "src": [
-      "rules#3"
+      "rules#3",
+      "log#14"
      ]
     },
     {
      "cells": [
       "Aircraft mass now",
-      "about 74.6 lb"
+      "about 89.9 lb"
      ],
      "src": [
-      "log#10"
+      "log#15"
      ],
      "assume": [
       "course"
-     ]
+     ],
+     "note": "circuit design CD-1; 74.6 lb before Dec 13 (Li-ion battery, 2.0 m² wing)"
     }
    ]
   },
@@ -427,22 +428,25 @@
   {
    "title": "Energy for both legs",
    "link": "mission/energy-for-both-legs",
-   "note": "The straight-course figures were sized at 275 lb. The lane figures come from a rough speed-profile check at 280 lb and include takeoff and landing; because the turns and accelerations repeat every 1,000 ft or so, they are much higher. The 1,000 ft corridor comes out about 2% above the lane.",
+   "note": "The straight-course figures were sized at 275 lb. The lane figures come from a rough speed-profile check at 280 lb and include takeoff and landing; because the turns and accelerations repeat every 1,000 ft or so, they are much higher. The 1,000 ft corridor comes out about 2% above the lane. The circuit figures are for the circuit design CD-1 (2.75 m² wing) on an assumed racetrack with turns of 150–500 m radius at up to 15° of bank; the higher figure is the 150 m case.",
    "columns": [
     "",
     "Straight course",
-    "2026 lane reused"
+    "2026 lane reused",
+    "Circuit, CD-1"
    ],
    "rows": [
     {
      "cells": [
       "Loaded, 8 nm",
       "climb 0.18 + cruise 0.88 + landing 0.18 kWh",
-      "about 8 kWh (7–10)"
+      "about 8 kWh (7–10)",
+      "1.26–2.34 kWh"
      ],
      "src": [
       "vf#diameter-sweep-power",
-      "log#12"
+      "log#12",
+      "log#15"
      ],
      "assume": [
       "course",
@@ -453,11 +457,13 @@
      "cells": [
       "Unloaded, 2 nm",
       "0.13 kWh",
-      "about 0.2 kWh"
+      "about 0.2 kWh",
+      "0.11–0.12 kWh"
      ],
      "src": [
       "vf#diameter-sweep-power",
-      "log#12"
+      "log#12",
+      "log#15"
      ],
      "assume": [
       "course",
@@ -468,11 +474,13 @@
      "cells": [
       "Mission total",
       "1.37 kWh",
-      "about 8 kWh"
+      "about 8 kWh",
+      "1.39–2.46 kWh"
      ],
      "src": [
       "vf#diameter-sweep-power",
-      "log#12"
+      "log#12",
+      "log#15"
      ],
      "assume": [
       "course",
@@ -483,11 +491,13 @@
      "cells": [
       "With 20% reserve",
       "1.65 kWh",
-      "about 10 kWh"
+      "about 10 kWh",
+      "1.66–2.95 kWh"
      ],
      "src": [
       "vf#diameter-sweep-power",
-      "log#12"
+      "log#12",
+      "log#15"
      ],
      "assume": [
       "course",
@@ -498,11 +508,13 @@
      "cells": [
       "Battery",
       "7.9 kg",
-      "about 46 kg at 210 Wh/kg"
+      "about 46 kg at 210 Wh/kg",
+      "13.6 kg semi-solid (sized by power)"
      ],
      "src": [
       "vf#diameter-sweep-mass-budget",
-      "log#12"
+      "log#12",
+      "log#15"
      ],
      "assume": [
       "course"
@@ -590,11 +602,19 @@
    "link": "motor/bench-decision-gate"
   },
   {
-   "text": "Confirm the 2028 course geometry; a full lane-course mission simulation is still open.",
+   "text": "Get DARPA's circuit layout and turn radius (expected later in 2027): it sets the wing area and the battery.",
    "src": [
-    "log#9"
+    "log#14",
+    "log#15"
    ],
-   "link": "open-items/work-to-do"
+   "link": "circuit-design"
+  },
+  {
+   "text": "Ask semi-solid battery makers for 20–30 s burst data at 20–25C: a confirmed 25C burst cuts the pack from 13.6 to about 8.1 kg.",
+   "src": [
+    "log#15"
+   ],
+   "link": "circuit-design/battery"
   },
   {
    "text": "Choose best case or practical pick (recommendation: practical pick).",

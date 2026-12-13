@@ -1,6 +1,6 @@
 # Decision History
 
-The **decision history** traces how the design reached its present state, from the first sizing conversations in mid-November 2026 to the sub-scale simulations of December 7. Values that later work replaced are kept at the end of the page, alongside the reason they changed.
+The **decision history** traces how the design reached its present state, from the first sizing conversations in mid-November 2026 to the circuit-course design of December 13. Values that later work replaced are kept at the end of the page, alongside the reason they changed.
 
 ## Early sizing (Nov 15–19)
 
@@ -32,6 +32,12 @@ The same day the requirement for the flight blades changed from moulded carbon f
 
 On December 8 the stand rotors were redesigned in response to the structural analysis of the day before. Each conventional blade was given a fillet that widens it smoothly into the hub, which roughly halved the peak stress at the blade root and lifted the speed limit on the bottom rotor.{{log#13}}{{>test-stand#rotor-root-fillets-dec-8}} The first filleted version, v5, folded its surface at the trailing-edge root of the four-blade rotors, so the same day it was replaced by v6, which removes the fold at the cost of about 10% more stress on the bottom rotor than v5.{{log#13}}
 
+## DLC-2 course and circuit design (Dec 13)
+
+On December 13 DARPA's first release for the 2028 challenge was read. It describes the course as a closed circuit with turns of no more than about 15° of bank, rather than a lane, and gives the weight limit as "under 55 lbs."{{log#14}} The lane became the worst case instead of the expected one, which removes the energy, turn-thrust and motor-heat problems the lane had raised, as long as the circuit's turns are wide enough to fly on the wing.{{log#14}}{{>mission#course}}
+
+The same day the team chose a solid-state battery and asked for a design for the new course that keeps the same pods, rotors, nacelles and motors. The resulting circuit design, CD-1, takes a semi-solid pack of 13.6 kg, sized by the hover power it has to deliver, and grows the wing from 2.0 to 2.75 m² so that the pack also covers a tight 150 m circuit. It comes to about 89.9 lb, heavier than before, because semi-solid packs give less power per kilogram than the Li-ion cells assumed earlier.{{log#15}}{{>circuit-design}}
+
 ## First motor recommendation
 
 {{superseded 2026-11-24}} The first motor study recommended the T-Motor U13 II frame on both rotors with a custom winding of about KV95 for a 24-cell battery. It was the only catalogue frame found that fit the 103 mm hub and reached hover torque, but none of its stock windings could reach the required control speed late in the battery's discharge, so a custom winding was essential.{{motor#superseded-first-recommendation}} Eight of them would have weighed 7.9 kg, 1.3 kg over budget, and the bench plan called for a 7-minute hover run, later corrected to 15 minutes. The recommendation lapsed when custom windings were ruled out.{{log#10}}{{>motor#proposed-motor}}
@@ -46,6 +52,13 @@ The later rounds corrected the course and the rules. A 2026 lap is out and back,
 
 | Date | Item | Earlier value | Current value | Why it changed |
 |---|---|---|---|---|
+| Dec 13 | Course assumption | 1,000 ft corridor or the 2026 lane, flown back and forth | closed circuit, turns at up to 15° of bank; racetrack of 150–500 m radius assumed | DARPA's DLC-2 course update {{log#14}} |
+| Dec 13 | 2028 weight limit wording | "55 lbs. or less" | "under 55 lbs." | DARPA's DLC-2 page {{log#14}} |
+| Dec 13 | Battery | high-power Li-ion, 210 Wh/kg, 7.9 kg | semi-solid, 234 Wh/kg, 15C, 13.6 kg | solid-state battery chosen; the pack is sized by power {{log#15}} |
+| Dec 13 | Wing area | 2.0 m² | 2.75 m² | lets the power-sized pack cover a 150 m circuit {{log#15}} |
+| Dec 13 | Aircraft estimate | about 74.6 lb | about 89.9 lb | battery and wing {{log#15}} |
+| Dec 13 | Expected loaded-leg energy | about 8 kWh (lane) | 1.26–2.34 kWh (circuit) | circuit course {{log#15}} |
+| Dec 13 | Thrust in turns | about 1.21 × weight (lane) | at most 1.02 × weight (circuit) | 15° bank limit {{log#15}} |
 | Dec 8 | Stand rotor fillets | v5: trailing edge also lengthened along the chord near the hub | v6: no lengthening; flare kept clear of the hub's solid end face | the v5 surface folded at the trailing-edge root of the four-blade rotors {{log#13}} |
 | Dec 8 | Stand rotor blade roots | sharp corner at the hub (v4) | 1.5–2.5 mm root fillets (v6) | root/hub corner near the material strength on the bottom rotor {{log#13}} |
 | Dec 8 | Bottom-rotor root stress | 31.4 MPa at hover, 37.9 MPa at 10 kW (v4) | 14.3 MPa and 17.3 MPa (v6) | root fillets {{log#13}} |

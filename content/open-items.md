@@ -6,7 +6,7 @@ The **open items** are the decisions and work still standing between the current
 
 Four decisions are open. The first is whether to build the "practical pick" rotor pair or the slightly better "best case". The recommendation is the practical pick: the best case's advantage is below what the model can resolve, and since the motors no longer force the choice, the simpler design wins.{{log#9}}{{>rotor-trade#bottom-line}}
 
-The second, and the most important, is the course. Its shape decides whether a wing pays for itself, whether energy or power sizes the battery, and whether the ducted design is worth pursuing at all, so it is to be settled first.{{log#9}}{{vf#recommendations}}{{!course}}
+The second, and the most important, is the course. DARPA has said it will be a circuit with turns of no more than about 15° of bank, but not how tight those turns are. The turn radius decides the wing area and whether energy or power sets the size of the battery, so the design covers radii of 150–500 m until DARPA publishes the layout, expected later in 2027.{{log#14}}{{log#15}}{{>circuit-design}}{{!course}}
 
 The third is the control margin. The motors were sized for 1.3 times hover thrust, but that figure is an assumption; a simulation of gusts and attitude control on the four-pod layout is needed to set it properly.{{log#9}}
 
@@ -20,9 +20,13 @@ The fourth is the open-rotor alternative. Four unducted rotors of 32–40 in clo
 
 **Hub and blade root.** Each top blade pulls on its root with about 490 lbf at full power because of its spin. With printed PPA-CF blades that load passes through a metal insert bonded and keyed into the blade, plus a carbon-rod spar. The joint between insert and hub, a stress analysis of it, and fatigue tests of the printed material and root joint are still to do.{{log#7}}{{>pod-baseline#manufacturing}}
 
-**Mission simulation.** A rough speed-profile check on the 2026 lane gives about 8 kWh for both legs, about 10 kWh with reserve, which would need about 46 kg of battery against 7.9 kg budgeted.{{log#12}}{{>mission#energy-for-both-legs}} A full simulation with tilt, transition and the losses of a duct moving edgewise is still needed.{{log#9}}{{!course}}
+**Mission simulation.** A racetrack speed-profile model of the circuit gives 1.66–2.95 kWh with reserve for the circuit design, depending on the turn radius; the 2026 lane, now the worst case, would need about 10 kWh.{{log#15}}{{log#12}}{{>circuit-design#mission-on-each-turn-radius}} A full simulation with tilt, transition and the losses of a duct moving edgewise is still needed.{{log#9}}{{!course}}
 
-**Turns on the lane.** A 25 mph turn of 15 m radius needs about 1.21 times hover thrust, more than the motors have to spare at the sizing efficiency, so turns would have to be slower or the motors stronger. This feeds the control-margin decision.{{log#9}}{{!course}}{{!fm}}
+**Turns on the lane (worst case only).** A 25 mph turn of 15 m radius needs about 1.21 times hover thrust, more than the motors have to spare at the sizing efficiency, so turns would have to be slower or the motors stronger. This feeds the control-margin decision.{{log#9}}{{!course}}{{!fm}} On the circuit DARPA has described, turns need at most about 1.02 times the weight.{{log#15}}
+
+**Battery.** The circuit design uses a semi-solid pack of 13.6 kg because semi-solid packs give about 3.5 kW/kg. Suppliers are to be asked for 20–30 s burst data at 20–25C: a confirmed 25C burst would cut the pack to about 8.1 kg on circuits of 250 m radius or more. The pack has to carry about 1,070–1,190 A at 12 cells, against which the speed controllers and wiring are still to be sized.{{log#15}}{{>circuit-design#battery}}
+
+**Weight and motor torque.** At its estimated 89.9 lb the circuit design would need 10.7–11.7 N·m per motor to hover, at or beyond the 11.0 N·m the chosen motor can give, so the motors work only if the aircraft comes close to 55 lb.{{log#15}}{{>circuit-design#weight-and-motor-loads}}
 
 **Tracker weight.** DARPA's 2026 guide put a 2.5 lb tracker on the unloaded leg; if the 2028 rules keep it, the empty aircraft flies at 57.5 lb rather than 55 lb.{{log#9}}
 
@@ -45,8 +49,8 @@ Because the design grew over several studies, some figures appear in more than o
 | # | Topic | One side | Other side | Where |
 |---|---|---|---|---|
 | 1 | Gross weight | 275 lb (verified findings) | 280 lb (pod studies) | [Mission](#/mission/design-load-and-gross-weight) |
-| 2 | Weight cap | "less than 55 pounds" (2026 rule 3.1) | "55 lbs. or less" (2028 preview) | [Mission](#/mission/rules-baseline) |
-| 3 | Course | 1,000 ft corridor (project brief) | straight course or 2026 lane (energy estimates) | [Mission](#/mission/course) |
+| 2 | Weight cap | "less than 55 pounds" (2026 rule 3.1); "under 55 lbs." (DLC-2 page, Nov 2026) | "55 lbs. or less" (2028 preview, now superseded) | [Mission](#/mission/rules-baseline) |
+| 3 | Course | 1,000 ft corridor (project brief) | closed circuit with turns of up to 15° of bank (DARPA, Nov 2026); racetrack of 150–500 m radius assumed | [Circuit design](#/circuit-design) |
 | 4 | Pylon lift | pylons act as wings (project brief) | separate 2 m² wing and tail (sizing) | [Vehicle](#/vehicle/layout) |
 | 5 | Best case's thrust edge | 0.3% (trade study) | 0.6% (design log open items) | [Pod baseline](#/pod-baseline/blade-shape) |
 | 6 | Best case's blade stress | lower on the top rotor (design log open items) | higher (blade shape tables) | [Pod baseline](#/pod-baseline/blade-shape) |
@@ -57,7 +61,7 @@ Because the design grew over several studies, some figures appear in more than o
 | 11 | T-Motor U15 II winding | KV80 | KV100 | [Motor](#/motor/other-frames-checked) |
 | 12 | U13 II KV65 full-load speed | 4,397 rpm | 4,654 rpm | [Motor](#/motor/other-frames-checked) |
 | 13 | Toroidal thrust spread | 4.2% (current) | 4.4% (first reported) | [Rotor trade](#/rotor-trade/bottom-line) |
-| 14 | Turn thrust | about 1.21 × hover (lane turn) | 1.06–1.16 × motor headroom | [Mission](#/mission/course) |
+| 14 | Turn thrust | about 1.21 × hover (lane turn, now the worst case) | 1.06–1.16 × motor headroom; at most 1.02 × on a circuit | [Circuit design](#/circuit-design/figures-compared) |
 | 15 | Rotor thrust split on the stand | about even (rotor model) | top rotor carries more (CFD) | [Test stand](#/test-stand/cfd-of-the-nacelle-dec-6-7) |
 | 16 | Penalty of a small inlet lip | +6% power (rotor model) | +16% (CFD) | [Test stand](#/test-stand/cfd-of-the-nacelle-dec-6-7) |
 

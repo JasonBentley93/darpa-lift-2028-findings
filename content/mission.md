@@ -19,14 +19,14 @@ DARPA has not yet published the full 2028 rules, so the design follows the 2026 
 
 | Rule | 2026 (DLC-1) | 2028 (announced) | What it means for the design |
 |---|---|---|---|
-| Aircraft weight | under 55 lb, including batteries | 55 lb or less | A hard cap on everything except the payload plates |
+| Aircraft weight | under 55 lb, including batteries | under 55 lb | A hard cap on everything except the payload plates |
 | Minimum payload | 110 lb | 220 lb | At least 4:1 payload to aircraft weight |
 | Score | Payload ÷ aircraft weight | Assumed the same | Weight matters far more than speed |
-| Course | 4 nmi loaded, 1 nmi unloaded, in a 100 × 1,100 ft lane | 8 nmi loaded, 2 nmi unloaded, "a new course design" | The course shape is still unknown |
+| Course | 4 nmi loaded, 1 nmi unloaded, in a 100 × 1,100 ft lane | A continuous 10 nmi circuit: 8 nmi loaded, payload deposited, 2 nmi unloaded; turns of no more than about 15° of bank | Gentle turns favour cruising on the wing; the turn radius is not yet published |
 | Takeoff and landing | Vertical, no rolling starts | Assumed the same | The aircraft must hover at full weight |
 | Altitude | 150 ft ± 50 ft | Assumed the same | — |
 
-Source: {{vf#rules-baseline}}{{rules}}
+Source: {{vf#rules-baseline}}{{rules}}{{log#14}}
 
 Because the payload plates must be carried at one point and cannot be used as structure, any fairing or mount around them counts toward the aircraft's 55 lb.{{vf#rules-baseline}}
 
@@ -38,9 +38,9 @@ DARPA's 2026 competitor guide also required a 2.5 lb tracker that counts as payl
 
 ## Course
 
-The 2028 course has not been released, so the design works from an assumed course: a corridor about 1,000 ft long, 150 ft high and 100 ft wide that the aircraft flies back and forth until it has covered the distance. That means about 49 one-way legs when loaded and about 12 when empty, each ending in a turnaround.{{brief#course}}{{!course}}
+In November 2026 DARPA described the 2028 course as a circuit: a closed loop that starts and finishes at the same place, with curves gentle enough to be flown at no more than about 15° of bank in either direction. Its layout, turn radius and lap length depend on a venue that has not been chosen, and DARPA expects to give details later in 2027.{{log#14}} The design therefore works from an assumed racetrack of two 300 m straights joined by half-circles of 150–500 m radius; the [circuit course design](#/circuit-design) page sets out what that means for the aircraft.{{log#15}}{{!course}}
 
-The assumption is based on the 2026 event, which used a lane 100 ft wide and 1,100 ft long. Teams flew 12 laps out and back with the payload, dropped it, and flew 3 more laps empty, all within a 30-minute window.{{vf#rules-baseline}} DARPA describes the 2028 course as "a new course design", so the lane may not be reused.{{audit#corrections}}
+Before that announcement the design used a corridor about 1,000 ft long, 150 ft high and 100 ft wide, flown back and forth, which meant about 49 one-way legs when loaded and about 12 when empty, each ending in a turnaround.{{brief#course}} That assumption came from the 2026 event, which used a lane 100 ft wide and 1,100 ft long. Teams flew 12 laps out and back with the payload, dropped it, and flew 3 more laps empty, all within a 30-minute window.{{vf#rules-baseline}} The lane figures below are kept as a worst case until DARPA publishes the layout.{{log#14}}
 
 ## Energy for both legs
 
@@ -58,6 +58,8 @@ If the 2026 lane is reused, the loaded leg becomes about 48 short runs of about 
 | Battery at 210 Wh/kg | 7.9 kg | about 46 kg |
 
 Source: {{vf#course-geometry-check}}{{log#12}}
+
+On the circuit DARPA has described, the energy is close to the straight-course figure as long as the turns are wide. With a 2.75 m² wing the whole mission needs 1.66–1.69 kWh with reserve on turns of 250–500 m radius. On a tight 150 m circuit it needs 2.95 kWh, because a 15° bank holds the turns to 44 mph, below the speed at which the wing can carry the loaded aircraft, so the ducts take part of the weight for much of each lap. The unloaded leg needs only about 0.1 kWh on any circuit.{{log#15}}{{circuit}}{{!course}}
 
 On the lane the battery would weigh about 46 kg, almost twice the whole aircraft's weight limit, so a reused lane would make the current design impossible.{{log#12}} The turns are also demanding: rounding a 15 m radius at 25 mph pulls about 0.85 g sideways and needs about 1.21 times hover thrust for a few seconds, more than the proposed motors can comfortably deliver.{{log#12}}{{>motor#top-versus-bottom-motor}} A wing-borne aircraft at 80 mph would need a turn radius of about 75 m, far wider than the lane, which is why a narrow course favours slow, efficient hovering over fast cruise.{{vf#course-geometry-check}}
 

@@ -8,6 +8,7 @@
     {"id": "baseline", "title": "Baseline data", "file": "data/baseline.json"},
     {"id": "mission", "title": "Mission & Requirements", "file": "content/mission.md"},
     {"id": "vehicle", "title": "Vehicle Concept", "file": "content/vehicle.md"},
+    {"id": "circuit-design", "title": "Circuit Course Design (DLC-2)", "file": "content/circuit-design.md"},
     {"id": "pod-baseline", "title": "Pod Propulsion Baseline", "file": "content/pod-baseline.md"},
     {"id": "rotor-trade", "title": "Rotor Trade Study", "file": "content/rotor-trade.md"},
     {"id": "motor", "title": "Motor Selection", "file": "content/motor.md"},
@@ -33,6 +34,9 @@
     "validation": {"title": "validation.py", "short": "validation code", "file": "sources/code/validation.py", "code": true},
     "motorreq": {"title": "motor_req.py", "short": "motor_req.py", "file": "sources/code/motor_req.py", "code": true},
     "lane": {"title": "lane_energy.py", "short": "lane_energy.py", "file": "sources/code/lane_energy.py", "code": true},
+    "circuitenergy": {"title": "circuit_energy.py", "short": "circuit_energy.py", "file": "sources/code/circuit_energy.py", "code": true},
+    "circuit": {"title": "circuit_design.py", "short": "circuit_design.py", "file": "sources/code/circuit_design.py", "code": true},
+    "cdcsv": {"title": "circuit_design_points.csv (CD-1 design points)", "short": "design-point data", "file": "data/circuit_design_points.csv", "code": true},
     "macro": {"title": "DuctedFanPropeller.FCMacro", "short": "macro", "file": "sources/code/DuctedFanPropeller.FCMacro", "code": true},
     "subscale": {"title": "subscale.py", "short": "subscale.py", "file": "sources/code/subscale.py", "code": true},
     "motorcmp": {"title": "motor_compare.py", "short": "motor_compare.py", "file": "sources/code/motor_compare.py", "code": true},
@@ -56,7 +60,7 @@
   },
   "assumptions": {
     "fm": {"label": "FM 0.80", "text": "Hover power and motor torque use a figure of merit of 0.80, referenced to an ideal open rotor."},
-    "course": {"label": "course", "text": "Uses the assumed course: a corridor about 1,000 ft long, 150 ft high and 100 ft wide, flown back and forth."},
+    "course": {"label": "course", "text": "Uses an assumed course. Since Dec 13, 2026: a closed circuit as DARPA described for DLC-2, taken as a racetrack with 300 m straights and turns of 150–500 m radius flown at up to 15° of bank. Earlier figures used a corridor about 1,000 ft long, 150 ft high and 100 ft wide, flown back and forth, or the 2026 lane."},
     "res": {"label": "±1%", "text": "Thrust differences under about 1% are within the rotor model's resolution."},
     "gross": {"label": "gross wt", "text": "Gross weight 280 lb (225 lb payload plus 55 lb aircraft); the earlier sizing study uses 275 lb."}
   }

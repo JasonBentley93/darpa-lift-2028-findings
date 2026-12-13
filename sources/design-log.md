@@ -1,6 +1,6 @@
 # Pod Propulsion Design Log: ducted coaxial fan, rotor, blade, motor and structure decisions
 
-> Public copy of the project document `claude/Pod Propulsion Design Log.md`, updated Dec 9, 2026. Private links, local file paths and personal handles are removed. Public copies of the CFD scripts are in `sources/code/cfd/`.
+> Public copy of the project document `claude/Pod Propulsion Design Log.md`, updated Dec 9, 2026; sections 14 (DLC-2 first release) and 15 (circuit-course design CD-1) added Dec 13, 2026; the Dec 13 notes in sections 2, 9 and 10 (open items 13 and 14) are in the project copy only. Private links, local file paths and personal handles are removed. Public copies of the CFD scripts are in `sources/code/cfd/`.
 
 Last updated Dec 9, 2026 (reference website updated with the v5/v6 stand-rotor fillets and FEA; FEA scripts added to the project as `claude/code/fea/`; section 1 rows, and a note on root/hub junctions for the flight blades in section 5 and open item 3. Earlier, Dec 8 (later): stand rotors rebuilt as v6 to remove a surface fold that v5's fillet made at the trailing-edge root of the 4-blade rotors; FEA at the 10 kW equivalent: rotor A 12.6 MPa, rotor B 17.3 MPa at the root/hub junction, against 34 MPa; print the v6 files; sections 1 and 13, open item 11. Earlier Dec 8: stand rotors rebuilt as v5 with blade-root fillets after the Dec 7 FEA; re-run FEA puts rotor B's root/hub junction at 12.9 MPa at the loaded-hover equivalent, down from 31.4 MPa, and rotor A's at 10.5 MPa, down from 20.8 MPa; print the v5 files, not v4; sections 1 and 13, open item 11. Earlier, Dec 7: FEA of the D0 stand rotors and nacelle in PETG HF added to section 13, with notes in open item 11 and the stand-rotor printing notes: rotor B's blade-root/hub junction on the 2 mm pocket skirt is at about the material strength already at the loaded-hover equivalent, and the planned 22,750 rpm proof spin would break both rotors; earlier the same day: 3D views of the D0 and L1 CFD added to section 13, with an interactive D0 scene on the website; earlier the same day: CFD learnings carried into sections 2, 3, 9, 10 and the trade study, motor study and verified-findings docs: keep the lip at 0.07 D or larger, the model's top/bottom rotor split is uncertain; CFD images and run practicalities added to section 13; earlier the same day: CFD of the 6 in nacelle complete for D0, G2 and L1: the 0.03 D lip costs about 16% power at equal thrust in CFD against 5.6% in the model, section 13; earlier the same day: flight-blade material changed to printed PPA-CF on the P1S with a metal root insert and carbon-rod spar, pending fatigue coupon tests and proof spins; moulded carbon/epoxy kept as the superseded fallback; section 7, open item 3). Earlier, Dec 6: 6 in stand nacelle designed and built in FreeCAD: split core with both motors, three lips, three diffusers and a 2% R tip-gap core, giving 6 duct configurations × 25 rotor pairs = 150 test configurations; all rotors given one uniform hub (v4); section 13, open item 11). Earlier, Dec 2: load-cell assembly for the 6 in stand built from COTS parts instead of the Tyto Series 1585, section 13 test setup; open item 11). Earlier the same day: 6 in stand rotors A–E built in FreeCAD for the XRotor 2807 and FDM printing on the user's Bambu Lab P1S + AMS, section 13; open item 11). Earlier the same day: sub-scale stand revision 2: 6 in duct, Hobbywing XRotor 2807 1300KV, hub 0.26 R on the stand, section 13. Earlier Dec 2 updates: sub-scale stand revision 1 (0.561 scale, superseded); website verification, section 12: lane-course energy re-run, open item 8; reference website and repo added to section 1; project description now gives 2 nm unloaded, open item 7. Previous update Nov 27, 2026 (verification audit corrections, section 11). This summarizes the propulsion-pod work done so far so that new chats in this project can carry on from it. Detailed method, validation and the 108-case results are in **"Dual-Rotor Ducted Fan Trade Study (108 cases)"**; baseline sizing assumptions are in **"DARPA Lift 2028 Tilt-Duct Study Verified Findings"**; the motor work is in **"Pod Motor Selection Study"**; the Nov 27 re-check is in **"Trade Study Verification Audit (Nov 27 2026)"**.
 
@@ -598,6 +598,160 @@ Practicalities learned (Dec 7):
 - `p` in this solver is kinematic pressure (Pa ÷ ρ); multiply by 1.225 for Pa. Velocity in the rotor zones is absolute (MRF), so it includes swirl.
 
 Next (optional): L3 (largest expected change after L1), X0 and X2; a refined mesh across D0's tip gap; an unsteady (sliding-mesh) check of L1.
+
+## 14. DLC-2 first release (read Dec 13, 2026)
+
+Sources read: DARPA's DLC-2 page and its Resources page (both darpa.mil), the SAM.gov special notice DARPA-SN-27-16 (web page only), and the captions of DARPA's video "DLC-2: Course & FAA exemption update" (8:42, Nov 2026; the captions are auto-generated). Not read: the special notice PDF (`DARPA-SN-27-16.pdf`, 147 KB, attached to the SAM.gov notice; the download could not be opened from this chat) and FAA Exemption No. 26706 on regulations.gov (the page did not load). The eligibility and "empty takeoff weight" lines below come from HigherGov's summary of the notice, a third-party paraphrase, and need checking against the PDF.
+
+**What DARPA has published**
+
+| Item | DLC-2 as published | Source | Was assumed here |
+|---|---|---|---|
+| Aircraft weight | VTOL drone "under 55 lbs." (HigherGov's summary: "empty takeoff weight under 55 pounds") | DLC-2 page; notice summary | "55 lbs. or less" (2028 preview) |
+| Payload | "a 220-pound payload" (summary: at least 220 lb) | DLC-2 page; notice summary | 220 lb minimum; design payload 225 lb (kept) |
+| Distance | 10 nm: 8 nm loaded, payload deposition, 2 nm unloaded, ending in a safe landing | Video; notice summary | Same |
+| Course | "a continuous 10 nm circuit". Video: a circuit-style course, a closed-loop track that starts and finishes at the same place, with curvature that supports no more than about 15° of bank, in both left and right turns. DARPA says it chose this "to open up the design space" | DLC-2 page; video | Corridor of about 1,000 ft, flown back and forth: about 49 loaded and 12 unloaded legs, each with a 180° turn |
+| Course detail | Not final: it depends on the venue, which is not chosen. More "later in 2027" | Video | — |
+| Event | Tentatively summer 2028, venue to be determined | SAM.gov notice | Summer 2028 |
+| Applications | Open in early 2027. Special notice response date Dec 29, 2027, 3:00 pm EST (published Nov 23, 2026) | DLC-2 page; SAM.gov | — |
+| Rules, prizes, eligibility | Not published. The video says they follow "over the coming weeks". The page says only that "millions of dollars are at stake"; the notice summary says several prizes for payload-to-weight performance and for subjective categories | Video; DLC-2 page | Score and rules assumed as DLC-1 |
+| Eligibility (summary only) | Team lead a US citizen, permanent resident or representative of a US entity; cash prizes to US-based entities or US citizens and permanent residents | HigherGov summary | — |
+| FAA, under 55 lb | Part 107: Remote Pilot Certificate (commercial), DroneZone registration, unaided visual line of sight | Resources page | Same as DLC-1 |
+| FAA, over 55 lb (any loaded flight) | Exemption No. 26706, valid to Jan 31, 2029, 33 conditions: Part 107 plus no night flying, below 250 ft AGL, a NOTAM, safety barricades, at least one visual observer, continuous two-way voice contact. Each team files a new Letter of Intent in the FAA docket before its first flight over 55 lb; DLC-1 letters expired in August 2026 | Resources page; video | DARPA holds the waiver (DLC-1 rule 3.5) |
+
+Not stated anywhere in this release: altitude band, lap length or number of laps, lane or boundary widths, time limit, scoring formula, the government tracker, how the payload is deposited, and whether DLC-1's payload-plate and no-rolling-start rules carry over.
+
+**What changes in our assumptions**
+
+1. **Course: circuit, not lane.** The working assumption is now a closed-loop circuit with gentle turns. The 1,000 ft corridor of the project description and the reused 2026 lane (sections 9, 10 and 12) become a worst case, kept until the layout is published. DARPA's wording is a stated direction, not a rule, and gives no radius, lap length or speed.
+2. **Aircraft weight: less than 55 lb.** 55 lb stays as the upper bound in the load cases.
+3. **Payload: 225 lb design payload kept** against the published 220 lb.
+4. **Everything else in the DLC-1 rules is still assumed**, not confirmed, for DLC-2.
+
+**What a 15° bank limit means** (`claude/code/circuit_energy.py`, run Dec 13; same first-order model and constants as `lane_energy.py`: four 20.5 in pods, FM 0.80 on induced power, cruise propulsive efficiency 0.65, drivetrain 0.88, 2.0 m² wing at usable CL 1.1, faired payload, sea level)
+
+- Load factor in a coordinated 15° turn: 1 / cos 15° = 1.035. Lateral acceleration: tan 15° = 0.268 g.
+- Turn radius r = V² / (g tan 15°):
+
+| Speed | Turn radius at 15° bank |
+|---|---|
+| 25 mph | 48 m (156 ft) |
+| 50 mph | 190 m (624 ft) |
+| 65 mph | 321 m (1,054 ft) |
+| 70 mph | 373 m (1,223 ft) |
+| 80 mph | 487 m (1,597 ft) |
+
+- Which speed DARPA's "about 15°" refers to is not stated, so the circuit's radius is unknown. The table reads both ways: a circuit with 190 m turns holds a 15° bank only up to 50 mph.
+- Wing-borne limit with the 2.0 m² wing at 280 lb: V = √(2 n W / (ρ S CL)) = √(2 × 1.035 × 1,245.5 N / (1.225 kg/m³ × 2.0 m² × 1.1)) = 30.9 m/s = 69 mph in the turn (68 mph straight). At 69 mph a 15° turn has a radius of about 365 m (1,200 ft). On tighter turns the loaded aircraft must slow below wing-borne speed and carry part of its weight on the ducts, or bank more than 15° if the rules allow it, or carry a larger wing.
+
+Steady cruise power and energy, whole aircraft, electrical:
+
+| Leg | Speed | Time | Straight | Whole leg at 15° bank |
+|---|---|---|---|---|
+| Loaded, 280 lb, 8 nm | 65 mph | 8.5 min | 6.2 kW, 0.88 kWh | 6.5 kW, 0.92 kWh |
+| Loaded, 280 lb, 8 nm | 70 mph | 7.9 min | 7.1 kW, 0.93 kWh | 7.3 kW, 0.96 kWh |
+| Loaded, 280 lb, 8 nm | 80 mph | 6.9 min | 8.4 kW, 0.97 kWh | 8.6 kW, 0.99 kWh |
+| Unloaded, 55 lb, 2 nm | 65 mph | 2.1 min | 2.3 kW, 0.08 kWh | 2.3 kW, 0.08 kWh |
+| Unloaded, 55 lb, 2 nm | 80 mph | 1.7 min | 4.1 kW, 0.12 kWh | 4.1 kW, 0.12 kWh |
+
+- Flying the whole loaded leg in a 15° bank costs 2.5–4% more than flying it straight at 65–80 mph, so the circuit's exact shape matters little as long as it can be flown wing-borne. At 60 mph the wing is at its CL limit and the penalty is 9%.
+- Mission total (rough): loaded cruise 0.9–1.0 kWh + unloaded cruise about 0.1 kWh + takeoff and landing 0.22 + 0.05 kWh (section 12) + acceleration and climb about 0.14 kWh (verified-findings transition table) ≈ 1.4–1.5 kWh; × 1.2 reserve ≈ 1.7–1.8 kWh; ÷ 210 Wh/kg ≈ 8.0–8.6 kg. That is close to the 7.9 kg battery in the verified-findings budget (1.37 kWh, 1.65 kWh with reserve, straight course) and far from the 46 kg of the lane case. The pack is again sized by hover power: 43.2 kW × 1.10 ÷ 6 kW/kg = 7.9 kg.
+- Check: the script gives 8.33 kW for 275 lb straight at 80 mph (verified findings 8.1 kW, `lane_energy.py` 8.3 kW).
+- Not modelled: takeoff, transition and climb dynamics, wind, speed changes between straights and turns, and the limits a venue sets (visual line of sight, the 250 ft ceiling, boundary widths).
+
+**Effect on the design, both legs**
+
+- **Loaded leg (225 lb, 8 nm):** the lane's three problems ease if the circuit can be flown wing-borne: energy (about 8 kWh → about 1 kWh), turn thrust (1.21× → 1.035×, inside the motor's 1.06–1.16× headroom) and motor heat (about 14 min near hover torque → tens of seconds). Hover power, control margin in hover and transition, and aircraft weight are unchanged: the 20.5 in design is still about 74.6 lb with the proposed motors, about 19.6 lb over (section 10). The circuit removes the energy objection to the tilt-duct with a wing; it does not close the weight.
+- **Unloaded leg (0 lb, 2 nm):** small on either course (about 0.1 kWh in cruise). At 55 lb the 2.0 m² wing is wing-borne above about 30 mph, so the unloaded aircraft can hold a 15° bank on turns as tight as about 70 m (30 mph).
+- **Transitions:** one takeoff and one landing per leg instead of about 48 turnarounds, so transition quality matters less for energy and more for control and safety. Whether the payload drop needs a landing is not stated.
+- **No pod baseline value changes** (rotor pair, motor, hub, blade shape, duct). The 6 in stand's "1.21× turn" test point is now optional.
+
+**Depends on the course, still an assumption:** every energy, turn and thermal figure in this section assumes the circuit can be flown at 65–80 mph with turns of 365 m radius or more. If the venue forces tighter turns, redo this with the published radius.
+- *Dec 13, later (section 15):* done for radii of 150–500 m with a racetrack model. The figures above hold at 365 m and more (2.0 m² wing: 1.80–1.81 kWh with reserve). At 250 m it is 2.19 kWh and at 150 m 4.22 kWh, because the 15° bank holds turns to 57 and 44 mph, below the speed at which the 2.0 m² wing carries 280 lb (68 mph). The design response is in section 15.
+
+## 15. Circuit-course design CD-1 with a solid-state battery (Dec 13, 2026)
+
+**Constraints from the user (Dec 13):** keep the quad tilt-duct architecture; keep the rotor geometry and the pod and nacelle configuration (maximum lift); assume a solid-state battery. So the pods, rotors, ducts, motors and ESCs do not change. What changes is the battery, the wing area, the flight speeds and every mission figure.
+
+**Model:** `claude/code/circuit_design.py` (run Dec 13). Same first-order model and constants as `lane_energy.py` and `circuit_energy.py`: ISA sea level, four 20.5 in pods, FM 0.80 (open-rotor referenced) on induced power, cruise propulsive efficiency 0.65, drivetrain 0.88, wing AR 9, e 0.8, usable CL 1.1, verified-findings drag areas, 280 lb loaded and 55 lb unloaded (the rule cap, as elsewhere in this log). Checks: loaded hover 43.2 kW, unloaded hover 3.76 kW, 275 lb straight at 80 mph 8.33 kW (verified findings 8.1 kW).
+
+**Course assumptions (my picks; DARPA has published only "circuit" and "about 15° of bank"):**
+- Racetrack: two 300 m straights and two semicircles of radius R = 150, 250, 365 or 500 m.
+- Coordinated turns at no more than 15° of bank, so turn speed = min(cruise speed, √(g R tan 15°)) = 44.4 / 57.3 / 69.3 / 81.1 mph.
+- Lap 1,542 / 2,171 / 2,893 / 3,742 m, so 8 nm is 9.6 / 6.8 / 5.1 / 4.0 laps and 2 nm is 2.4 / 1.7 / 1.3 / 1.0 laps.
+- The payload is deposited after a landing.
+- Each leg: 3 s hover pop, accelerate at 0.2 g to cruise speed, climb to 150 ft (potential energy ÷ 0.65 ÷ 0.88), laps with 0.15 g speed changes into and out of each turn (straight-line speed capped so that they fit in 300 m), decelerate at 0.2 g, 15.5 s of hover to land; unloaded 22.5 s of hover at each end (45 s in all, as in the verified findings).
+- Not modelled: tilt and transition dynamics, edgewise duct losses, wind, and the venue's limits (visual line of sight, 250 ft ceiling, boundaries).
+
+### Solid-state battery options
+
+What the pack must do: give 1.10 × hover = 1.10 × 43.2 = **47.5 kW** (the simulated peak is 44.7 kW), and store **1.66–2.95 kWh** including the 20% reserve on the circuit (CD-1, below). That is a power-to-energy ratio of about 16–29C, so **power sizes the pack**, as it did on the straight course.
+
+"Solid-state" drone packs on sale in 2026 are semi-solid: a gel or solid electrolyte with a small liquid fraction. The all-solid-state cells now in production publish no discharge rate (see the last rows below), so none of them can be sized for a 47.5 kW hover yet.
+
+| Option (pack level) | Type | Wh/kg | kW/kg used for sizing | Pack for 47.5 kW | Notes |
+|---|---|---|---|---|---|
+| High-power Li-ion (current assumption) | liquid Li-ion | 210 | 6.0 | 7.9 kg | Verified-findings budget |
+| **GEB-HL-24S40000-SS** | semi-solid pack | 234 (3,552 Wh ÷ 15.2 kg) | **3.51** (600 A × 88.8 V ÷ 15.2 kg; 15C continuous) | **13.6 kg** | Chosen. Listed as 15C continuous, 25C burst. 24S as sold; needs a 12S build for these motors |
+| Same, at its 25C burst | semi-solid pack | 234 | 5.84 | 8.1 kg | Unconfirmed: the listed 600 A peak is only 15C, and no burst duration is given |
+| XINGTO 14S 36 Ah | semi-solid pack | 330 | 3.30 (10C, 360 A) | 14.4 kg | From a third-party article; 14S |
+| Grepow 10C cell GRP9067124 (13.7 Ah, 157 g) | semi-solid cell | 274 (323 cell × 0.85 pack factor) | 2.74 (10C for ≤15 s); 1.20 continuous (60 A) | 17.3 kg | Pulse shorter than one takeoff or landing block |
+| Tattu 380 Wh/kg 15 Ah 8S | semi-solid pack | 380 | 1.90 (90 A for ≤15 s); 0.95 continuous (45 A) | 25.0 kg | An endurance pack: highest Wh/kg, lowest power |
+| Amprius SiCore SA88 (10.2 Ah) | silicon-anode Li-ion, **not** solid-state (reference) | 292 (365 cell × 0.80) | 4.38 (15C for ≤30 s); 2.92 continuous (10C) | 10.9 kg | Needs 30 psi cell compression |
+| ProLogium Gen 3.5 (185.4 Ah) | all-solid-state | 381 cell (TÜV) | not published | — | Mass production since Sep 2026; automotive format |
+| Ganfeng 500 Wh/kg-class (10 Ah) | solid-state lithium metal | about 500 cell | not published | — | Small-batch production 2026 |
+| Enpower "Sky Series" | solid-state, for drones | 403 cell | not published | — | — |
+
+- Pack mass for power = 47.5 kW ÷ (kW/kg); for energy = kWh with reserve ÷ (Wh/kg ÷ 1,000); the larger one sizes the pack. The pack factors (0.85 for cells, 0.80 for Amprius with its compression fixture) are my assumptions. Wh/kg is quoted at a low discharge rate; at 10–15C usable energy is lower.
+- The packs with the most Wh/kg have the least power (Tattu 380 Wh/kg: 1.90 kW/kg). For this aircraft, shop on kW/kg for 20–30 s, not on Wh/kg.
+- Pulse length: the loaded leg spends about 32 s above 0.7 × hover power, in two blocks (takeoff and transition; landing). A ≤15 s pulse rating (Grepow, Tattu) is shorter than one block.
+- Current at 12S: 47.5 kW ÷ 44.4 V = 1,071 A in all (134 A per motor); 1,189 A (149 A per motor) at 40 V late in the pack. This matches the 123–147 A DC per motor in section 10.
+- **Pick: a high-rate semi-solid pack of at least 15C continuous, GEB-HL-24S40000-SS class, built as 12S: 13.6 kg, 3.17 kWh, 47.7 kW.** If the 25C burst is confirmed for about 20 s, the same chemistry gives 8.1 kg (open item 14).
+
+### CD-1: the circuit design (proposed Dec 13)
+
+| | Old design (straight-course budget, verified findings) | **CD-1** |
+|---|---|---|
+| Pods, rotors, ducts, nacelles, motors, ESCs | Practical pick, 20.5 in, 8 × C8030-160KV | Unchanged |
+| Wing (lifting pylons) | 2.0 m² (3.2 kg) | **2.75 m²** (4.4 kg; span 5.0 m at AR 9, was 4.2 m) |
+| Battery | High-power Li-ion, 210 Wh/kg, 6 kW/kg: 7.9 kg | **Semi-solid 15C, 234 Wh/kg, 3.51 kW/kg: 13.6 kg, 3.17 kWh** |
+| Battery sized by | Hover power | Hover power |
+| Aircraft | 74.6 lb | **89.9 lb** (34.9 lb over the cap) |
+
+Mass: motors 8.92 + ESCs 2.2 + wiring 1.0 + ducts and rotors 6.4 + rest of aircraft without wing 4.3 + wing 4.4 + battery 13.6 = 40.8 kg = 89.9 lb.
+
+**Why 2.75 m².** The course radius is unknown, so the pack has to cover every assumed radius. The 13.6 kg pack is fixed by power and holds 3.17 kWh. 2.75 m² is the smallest wing (in 0.25 m² steps) whose 150 m case fits in that: it needs 2.95 kWh. With the old 2.0 m² wing the 150 m case needs 4.22 kWh, which would make the pack 18.0 kg (energy-sized) and the aircraft 97.1 lb. On a 150 m circuit the 15° bank holds turns to 44.4 mph, below the speed at which the wing carries 280 lb (2.0 m²: 68 mph; 2.75 m²: 58 mph), and the turns are 61% of each lap (942 of 1,542 m), so the ducts carry the shortfall for most of the leg.
+
+CD-1 on each assumed radius (cruise speed chosen for least energy):
+
+| Turn radius | Cruise / turns | Loaded leg (225 lb, 8 nm) | Unloaded leg (0 lb, 2 nm) | Mission with 20% reserve | Fits 3.17 kWh |
+|---|---|---|---|---|---|
+| 150 m | 55 / 44.4 mph | 2.34 kWh, 12.2 min | 0.11 kWh, 3.9 min | 2.95 kWh | Yes |
+| 250 m | 55 / 55 mph | 1.29 kWh, 10.6 min | 0.12 kWh, 3.5 min | 1.69 kWh | Yes |
+| 365 m | 55 / 55 mph | 1.27 kWh, 10.6 min | 0.12 kWh, 3.5 min | 1.67 kWh | Yes |
+| 500 m | 55 / 55 mph | 1.26 kWh, 10.6 min | 0.12 kWh, 3.5 min | 1.66 kWh | Yes |
+
+- Energy is flat from 55 to 75 mph on radii of 250 m or more (250 m: 1.41 kWh at 55 mph and 1.49 kWh at 70 mph for both legs), so the spare energy in the power-sized pack lets the aircraft fly faster for the time tie-break.
+- Loads: thrust at most 1.02 × weight in the simulation (1.035 in a 15° turn flown wholly on the ducts), inside the motor's 1.06–1.16× headroom. About 32 s per loaded leg above 0.7 × hover power (the lane case was about 14 min).
+- Unloaded leg: small on every radius (0.11–0.12 kWh); the 55 lb aircraft is wing-borne above about 30 mph.
+
+**Variants**
+
+| Variant | Battery | Wing | Aircraft | Radii covered |
+|---|---|---|---|---|
+| **CD-1** | Semi-solid 15C, 13.6 kg (power-sized) | 2.75 m² | **89.9 lb** | 150–500 m |
+| CD-1 if the published radius is 250 m or more | Semi-solid 15C, 13.6 kg (power-sized) | 1.5 m² | 85.5 lb | 250–500 m |
+| CD-1 if the 25C burst is confirmed | Semi-solid, 12.6 kg (energy-sized) | 2.75 m² | 87.8 lb | 150–500 m |
+| Same, radius 250 m or more | Semi-solid, 8.1 kg (power-sized) | 2.75 m² | 78.0 lb | 250–500 m |
+| Li-ion instead (reference) | 210 Wh/kg, 14.0 kg (energy-sized) | 2.75 m² | 90.9 lb | 150–500 m |
+| Li-ion, radius 250 m or more (reference) | 210 Wh/kg, 8.1 kg | 2.75 m² | 77.8 lb | 250–500 m |
+| Amprius SA88 (not solid-state) | 14.4 kg (energy-sized) | 2.0 m² | 89.2 lb | 150–500 m |
+
+**What solid-state costs or saves here.** On circuits of 250 m radius or more the pack is sized by power, and semi-solid packs give about 3.5 kW/kg against 6 kW/kg for high-power Li-ion: the semi-solid design is 85.5 lb against 77.8 lb (+7.7 lb). On a 150 m circuit, where energy grows, the two are about equal (89.9 against 90.9 lb). On the 2026 lane (9.7 kWh with reserve) semi-solid would save weight (25.5–41.5 kg of pack, energy-sized, against 46.2 kg for Li-ion), but nothing closes there. Solid-state pays on this aircraft only if its power density reaches about 6 kW/kg for 20–30 s.
+
+**Weight check.** CD-1 is 34.9 lb over the 55 lb cap, and every variant is at least 22.8 lb over. All power figures here assume the rule-cap gross of 280 lb. At the estimated aircraft weight the gross is higher: at 89.9 lb it is 314.9 lb (×1.125), so 78.7 lbf per pod, 51.5 kW of hover power and 10.7–11.7 N·m of hover torque against the C8030's 11.0 N·m. Already at 74.6 lb (gross 299.6 lb) hover torque is 10.2–11.1 N·m. The pods and motors work only if the aircraft gets close to 55 lb, so the weight problem comes before the battery choice (open item 14).
+
+**Not changed:** rotor pair, blades, hub, duct, nacelle, motors, the 6 in stand. **Superseded:** the old design's battery (high-power Li-ion, 7.9 kg) and wing (2.0 m²) as the current aircraft baseline; section 14's mission total of 1.4–1.5 kWh, which holds only at radii of 365 m or more with the 2.0 m² wing.
 
 ### Revision 1 (superseded Dec 2: duct larger than the user's 6 in limit)
 
