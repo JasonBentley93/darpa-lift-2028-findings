@@ -1,6 +1,6 @@
 # Decision History
 
-The **decision history** traces how the design reached its present state, from the first sizing conversations in mid-November 2026 to the circuit-course design of December 13. Values that later work replaced are kept at the end of the page, alongside the reason they changed.
+The **decision history** traces how the design reached its present state, from the first sizing conversations in mid-November 2026 to the circuit-course design and the redesigned stand rotors of December 13. Values that later work replaced are kept at the end of the page, alongside the reason they changed.
 
 ## Early sizing (Nov 15–19)
 
@@ -40,6 +40,12 @@ The same day the team chose a solid-state battery and asked for a design for the
 
 Later the same day the team dropped the solid-state requirement and asked for the lightest battery that can fly the whole circuit mission. That is a pack of Amprius SA88 silicon-anode cells, 96 cells in all, weighing 11.6 kg. It is the only cell on the market strong in both power and energy, and it brings the aircraft to about 85.5 lb. A lighter 7.9 kg pack of Rincell cells would work if their pulse rating proves long enough and the course's turns are wide.{{log#15}}{{>circuit-design#battery}}
 
+## Stand rotors in carbon-fibre nylon (Dec 13)
+
+Later on December 13 the team asked for the stand's reference rotors, A and B, to be redesigned for PAHT-CF, a carbon-fibre-filled nylon, printed through a 0.4 mm hardened nozzle, without changing anything that would make them a different design from the flight blades. A Bambu Lab H3C, whose heated chamber suits such materials, had become available alongside the P1S.{{log#13}}{{log#7}} A first attempt gave the trailing edge a flat 0.40 mm, one bead across, but section CFD put its cost at 28–45% more drag. Since the rotor prints flat with its blade sections slanting across the layers, a much thinner edge still prints as one bead, and v7 uses that.{{log#13}}{{>test-stand#rotors-v7-dec-13}}
+
+The same work simulated the printed surface itself. The layer steps would move the stand's balanced speed ratio about as far as the differences the stand is meant to measure, so the reference rotors are to be printed with 0.08 mm layers and sanded. Full-size flight blades printed flat would lose about 4% of hover power to the same steps, so a surface finish was added to the flight-blade plan.{{log#13}}{{log#7}}{{>test-stand#what-it-means-for-the-stand}} The v7 macro was run in FreeCAD that evening and produced valid parts.{{log#13}}
+
 ## First motor recommendation
 
 {{superseded 2026-11-24}} The first motor study recommended the T-Motor U13 II frame on both rotors with a custom winding of about KV95 for a 24-cell battery. It was the only catalogue frame found that fit the 103 mm hub and reached hover torque, but none of its stock windings could reach the required control speed late in the battery's discharge, so a custom winding was essential.{{motor#superseded-first-recommendation}} Eight of them would have weighed 7.9 kg, 1.3 kg over budget, and the bench plan called for a 7-minute hover run, later corrected to 15 minutes. The recommendation lapsed when custom windings were ruled out.{{log#10}}{{>motor#proposed-motor}}
@@ -54,6 +60,12 @@ The later rounds corrected the course and the rules. A 2026 lap is out and back,
 
 | Date | Item | Earlier value | Current value | Why it changed |
 |---|---|---|---|---|
+| Dec 13 | Stand rotors A and B | v6 in PETG HF for a 0.2 mm nozzle; 22.4 / 21.6 g | v7 in PAHT-CF through a 0.4 mm hardened nozzle, sanded; 18.3 / 17.6 g | stiffer, stronger material; blade shape unchanged {{log#13}} |
+| Dec 13 | Stand rotor trailing edge (A and B) | 3.5% of chord, 0.25–0.61 mm | one bead per layer, 1.15 × 0.34 mm × sin(pitch): 0.12–0.32 mm | thinnest edge a 0.4 mm nozzle prints; sanded, within 0.2% of the design's hover power {{log#13}} |
+| Dec 13 | First v7 trailing edge | 0.40 mm, one bead across the edge | one bead per layer (above) | 0.40 mm cost 28% (A) and 45% (B) more section drag and 2.7% more hover power {{log#13}} |
+| Dec 13 | Rotor A print orientation | motor pocket facing up | suction side up, pocket face on the bed | no support material on a suction surface {{log#13}} |
+| Dec 13 | Stand rotor tip growth at hover | 0.13–0.14 mm (PETG HF) | 0.05 mm (PAHT-CF) | stiffer material {{log#13}} |
+| Dec 13 | Printers | every part must print on the P1S | the P1S or the H3C | H3C available {{log#7}} |
 | Dec 13 | Course assumption | 1,000 ft corridor or the 2026 lane, flown back and forth | closed circuit, turns at up to 15° of bank; racetrack of 150–500 m radius assumed | DARPA's DLC-2 course update {{log#14}} |
 | Dec 13 | 2028 weight limit wording | "55 lbs. or less" | "under 55 lbs." | DARPA's DLC-2 page {{log#14}} |
 | Dec 13 | Battery | semi-solid, 234 Wh/kg, 15C, 13.6 kg | Amprius SA88 silicon-anode Li-ion, 12S8P, 11.6 kg | solid-state dropped; lightest pack that flies the whole circuit mission {{log#15}} |
