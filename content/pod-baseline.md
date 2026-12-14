@@ -83,7 +83,7 @@ Mounting the two motors back to back puts the rotors about 0.28 duct diameters a
 
 ## Manufacturing
 
-The flight blades are 3D-printed in PPA-CF, a carbon-fibre-filled engineering plastic, on the team's own printer.{{log#7}} The team wanted the best material it could print itself, and PPA-CF is the stiffest of those options, which matters because a spinning blade tends to untwist and stretch. A PPA-CF blade untwists by only about 0.2° and grows by about 0.06 mm at the tip, a small fraction of the 1.9 mm tip gap.{{log#7}}
+The flight blades are 3D-printed in PPA-CF, a carbon-fibre-filled engineering plastic, on the team's own printers.{{log#7}} The team wanted the best material it could print itself, and PPA-CF is the stiffest of those options, which matters because a spinning blade tends to untwist and stretch. A PPA-CF blade untwists by only about 0.2° and grows by about 0.06 mm at the tip, a small fraction of the 1.9 mm tip gap.{{log#7}}
 
 | Printable material | Untwist, top blade | Tip growth | Weight of 48 blades |
 |---|---|---|---|
@@ -96,7 +96,9 @@ Source: {{log#7}}
 
 At the 10 kW operating point the root stress is only about 8–11% of the material's strength, and about a quarter to a third of it during the 9,000 rpm proof spin.{{log#7}} Printed parts are weaker between their layers than along them, so each blade is printed lying flat with its fibres running from root to tip, has a metal insert at the root to carry the pull into the hub, and has a carbon rod bonded along its length as a spar.{{log#7}} Metal-printed blades would be stiffer but two to three-and-a-half times heavier, and moulded carbon blades, the earlier plan, would be about 0.4 kg heavier across the aircraft; they remain the fallback.{{log#7}}
 
-Resin printing is used only for fit checks, low-speed tests, fixtures and moulds, because resin parts are brittle and creep under load.{{log#7}}
+Printing also leaves a surface of small steps, one for each layer. A simulation of a full-size blade section printed flat with 0.08 mm layers gives it about 60–70% more drag than the smooth design, almost all of it pressure on the faces of the steps; in the rotor model that costs about 4.3% of hover power and 2.7% of thrust at the same power. The flight blades are therefore to be finished smooth, by sanding or a thin coat, and the specimens for the proof spins and fatigue tests are to carry the same finish.{{log#7}}{{>test-stand#the-printed-surface-in-cfd}} Because a blade printed flat has its thickness in the build direction, its trailing edge can be as thin as about one layer, 0.08–0.16 mm, rather than the width of a printed bead.{{log#7}}
+
+The team prints on a Bambu Lab P1S and, since December 2026, a Bambu Lab H3C, a toolchanger whose actively heated chamber suits carbon-filled nylons such as PPA-CF better than the P1S's passively warmed one.{{log#7}} Resin printing is used only for fit checks, low-speed tests, fixtures and moulds, because resin parts are brittle and creep under load.{{log#7}}
 
 ## CAD model
 

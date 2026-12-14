@@ -20,6 +20,8 @@ The fourth is the open-rotor alternative. Four unducted rotors of 32–40 in clo
 
 **Hub and blade root.** Each top blade pulls on its root with about 490 lbf at full power because of its spin. With printed PPA-CF blades that load passes through a metal insert bonded and keyed into the blade, plus a carbon-rod spar. The joint between insert and hub, a stress analysis of it, and fatigue tests of the printed material and root joint are still to do.{{log#7}}{{>pod-baseline#manufacturing}}
 
+**Flight blade finish.** Unfinished, the printed layer steps would cost the flight blades about 4% of hover power, so a finish, sanding or a thin coat, is to be chosen, and the proof-spin and fatigue specimens are to carry it too.{{log#7}}{{>pod-baseline#manufacturing}}
+
 **Mission simulation.** A racetrack speed-profile model of the circuit gives 1.66–2.95 kWh with reserve for the circuit design, depending on the turn radius; the 2026 lane, now the worst case, would need about 10 kWh.{{log#15}}{{log#12}}{{>circuit-design#mission-on-each-turn-radius}} A full simulation with tilt, transition and the losses of a duct moving edgewise is still needed.{{log#9}}{{!course}}
 
 **Turns on the lane (worst case only).** A 25 mph turn of 15 m radius needs about 1.21 times hover thrust, more than the motors have to spare at the sizing efficiency, so turns would have to be slower or the motors stronger. This feeds the control-margin decision.{{log#9}}{{!course}}{{!fm}} On the circuit DARPA has described, turns need at most about 1.02 times the weight.{{log#15}}
@@ -30,9 +32,9 @@ The fourth is the open-rotor alternative. Four unducted rotors of 32–40 in clo
 
 **Tracker weight.** DARPA's 2026 guide put a 2.5 lb tracker on the unloaded leg; if the 2028 rules keep it, the empty aircraft flies at 57.5 lb rather than 55 lb.{{log#9}}
 
-**Building the sub-scale stand.** The 6 in stand needs its motors and controllers bought and measured, its nacelle and rotors printed, each duct's tip gap measured, its frame designed and its load cells calibrated.{{log#9}}{{log#13}}{{>test-stand}}
+**Building the sub-scale stand.** The 6 in stand needs its motors and controllers bought and measured, its nacelle and rotors printed, each duct's tip gap measured, its frame designed and its load cells calibrated.{{log#9}}{{log#13}}{{>test-stand}} The reference rotors A and B are to be printed in PAHT-CF with 0.08 mm layers and sanded; the first test proposed runs one sanded and one unsanded pair on the baseline duct to measure the effect of the printed surface directly.{{log#9}}{{>test-stand#printing-and-finishing}}
 
-**Stand rotor checks.** The rotors' blade roots now have fillets that halve the peak stress at the hub, which settles the problem the first structural analysis found.{{log#13}}{{>test-stand#rotor-root-fillets-dec-8}} Three checks remain before the stand results are relied on: a proof spin of every printed rotor at 1.2 times the highest speed it will run, fatigue of the printed material at the 250–320 Hz loading of the test points, and a CFD run with the flared roots, whose effect on thrust and power has not yet been computed.{{log#13}}
+**Stand rotor checks.** The rotors' blade roots now have fillets that halve the peak stress at the hub, and the reference pair, redesigned in carbon-fibre nylon, keeps a factor of at least 4.3 on its strength at the proof spin.{{log#13}}{{>test-stand#rotor-root-fillets-dec-8}}{{>test-stand#strength-in-carbon-fibre-nylon}} Three checks remain before the stand results are relied on: a proof spin of every printed rotor at 1.2 times the highest speed it will run; fatigue of the printed materials at the 250–320 Hz loading of the test points; and the three-dimensional CFD of the sanded v7 pair against v6, queued on the team's laptop, which is also the first CFD of the filleted roots.{{log#13}}{{>test-stand#what-it-means-for-the-stand}}
 
 **Further CFD.** Useful next cases are the large lip L3, the two exit variants, a finer mesh across the baseline's tip gap and an unsteady check of the lip separation seen on L1.{{log#13}}{{>test-stand#cfd-of-the-nacelle-dec-6-7}}
 
@@ -40,7 +42,7 @@ The fourth is the open-rotor alternative. Four unducted rotors of 32–40 in clo
 
 ## Not yet modelled
 
-Several flight conditions are outside the current models: forward flight, transition, edgewise flow in turns, crosswind, ground effect and the unsteady passing of blades.{{log#9}} Some effects need CFD: stall and radial flow at the bottom rotor's hub, the effect of rotor spacing, flow between toroidal loops and the duct, and thrust pulsation as the blades pass.{{trade#how-much-to-trust}} The CFD of December 7 has covered lip separation and the duct's share of thrust at sub-scale, for the practical pick in three ducts; the rest remains open.{{log#13}}
+Several flight conditions are outside the current models: forward flight, transition, edgewise flow in turns, crosswind, ground effect and the unsteady passing of blades.{{log#9}} Some effects need CFD: stall and radial flow at the bottom rotor's hub, the effect of rotor spacing, flow between toroidal loops and the duct, and thrust pulsation as the blades pass.{{trade#how-much-to-trust}} The CFD of December 7 has covered lip separation and the duct's share of thrust at sub-scale, for the practical pick in three ducts, and a two-dimensional CFD of December 13 the printed surface of the stand rotors' blades; the rest remains open.{{log#13}}
 
 ## Conflicts between documents
 

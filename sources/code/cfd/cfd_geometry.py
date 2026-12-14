@@ -1,6 +1,9 @@
 # Baseline D0 duct + rotors A (top, CCW) / B (bottom, CW) as CFD bodies, simplified for meshing:
 # no fastener holes, wire channels or windows; centre body solid; rotor hubs filled (pocket, bore, nut seat).
 # Coordinates as installed: z = 0 at the motor mid-plane, thrust +Z (flow towards -Z), mm.
+# Dec 13, 2026: rotor variants added. VARIANT "V6" = v6 rotors (root fillets, PETG/0.2 mm trailing edge), "V7" = v7 rotors
+# (PAHT-CF / 0.4 mm trailing edge), "V7R" = v7 rotors with rough rotor walls (set in cfd_solve.py). All three use the D0 duct.
+# The duct variants D0, G2, L1 still use the v4 rotors, as in the Dec 6-7 runs.
 import os, math, json, FreeCAD as App, Part
 from FreeCAD import Vector
 HOME = os.path.expanduser("~")
@@ -19,6 +22,7 @@ VARIANT = App.ParamGet("User parameter:BaseApp/DLC").GetString("VARIANT", "D0") 
 G2 = VARIANT == "G2"
 LIP = 0.03 if VARIANT == "L1" else 0.07
 RW = ns["RI_G2"] if G2 else RI      # duct wall radius at the rotor tips
+ROTOR_DIR = {"V6": "rotors_v6", "V7": "rotors_v7", "V7R": "rotors_v7"}.get(VARIANT, "rotors_v4")
 
 def P(rz):
     return Vector(rz[0], 0, rz[1])
@@ -55,7 +59,7 @@ duct = core_t.multiFuse([core_b, lip, dif] + struts).removeSplitter()
 centre = cyl(HUB_R, -15.5, 15.5)            # static centre body, ends flush with the rotor hubs
 rot = {}
 for key, fn, zr, sign in (("rotorTop", "A_top_CCW.step", ZR_TOP, 1), ("rotorBot", "B_bottom_CW.step", -ZR_BOT, -1)):
-    s = Part.read(os.path.join(STAND, "rotors_v4", fn))
+    s = Part.read(os.path.join(STAND, ROTOR_DIR, fn))
     s.translate(Vector(0, 0, zr))
     hub = cyl(HUB_R, zr + HUB_ZB, zr + HUB_ZT)  # fills motor pocket, bore and nut seat
     f = s.fuse(hub)
@@ -101,7 +105,8 @@ info = {k: dict(valid=o.Shape.isValid(), solids=len(o.Shape.Solids), faces=len(o
 info["clearance_tip_to_duct_mm"] = round(rot["rotorTop"].distToShape(duct)[0], 3), round(rot["rotorBot"].distToShape(duct)[0], 3)
 info["clearance_rotor_to_centre_mm"] = round(rot["rotorTop"].common(centre).Volume, 1), round(rot["rotorBot"].common(centre).Volume, 1)
 info["ZR"] = (ZR_TOP, -ZR_BOT)
+info["rotor_dir"] = ROTOR_DIR
 doc.saveAs(os.path.join(CFD, doc_name + ".FCStd"))
 info["variant"] = VARIANT
 open(os.path.join(CFD, "geometry_%s.json" % VARIANT), "w").write(json.dumps(info, indent=1))
-print("CFD geometry done", info["clearance_tip_to_duct_mm"])
+print("CFD geometry done", VARIANT, ROTOR_DIR, info["clearance_tip_to_duct_mm"])

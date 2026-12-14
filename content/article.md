@@ -64,7 +64,7 @@ Each rotor is driven by its own Hobbywing C8030-160KV motor, running on a 12-cel
 
 ### Blades
 
-The blades narrow from root to tip, ending at 60% of their root width, and they become thinner toward the tip, from 16% to 9% of their width. Making the blades this way barely changes the thrust, but because most of the bending and pulling force is concentrated near the root, it cuts the stress in the blade by a factor of three to eight.{{>pod-baseline#blade-shape}} The flight blades are 3D-printed in a carbon-fibre-filled nylon-type plastic (PPA-CF), chosen because it is the stiffest material the team can print. Each blade has a metal insert at the root and a bonded carbon rod running along its length to carry the high spinning loads into the hub, and the full set of 48 blades weighs 1.76 kg.{{>pod-baseline#manufacturing}}
+The blades narrow from root to tip, ending at 60% of their root width, and they become thinner toward the tip, from 16% to 9% of their width. Making the blades this way barely changes the thrust, but because most of the bending and pulling force is concentrated near the root, it cuts the stress in the blade by a factor of three to eight.{{>pod-baseline#blade-shape}} The flight blades are 3D-printed in a carbon-fibre-filled nylon-type plastic (PPA-CF), chosen because it is the stiffest material the team can print. Each blade has a metal insert at the root and a bonded carbon rod running along its length to carry the high spinning loads into the hub, and the full set of 48 blades weighs 1.76 kg.{{>pod-baseline#manufacturing}} A simulation of the printed surface showed that the small step left by each printed layer would cost about 4% of hover power, so the blades are to be sanded or coated smooth.{{>pod-baseline#manufacturing}}
 
 ## Performance
 
@@ -93,6 +93,12 @@ No battery on the market matches the 6 kW per kilogram assumed in that budget. T
 Because building and testing a full-size pod is expensive, the team designed a 6 in model of one pod, about 0.29 times full size, to compare designs against each other on a bench. The model spins its blades at the same tip speed as the full-size pod, so the airflow and blade stresses are similar, and it sits on a load-cell stand that measures its thrust and torque without flying.{{>test-stand#scale-and-operating-points}} The pod is built from interchangeable parts, so 5 rotor designs can be tried in 25 top-and-bottom pairings, each with 6 different duct shapes, 150 combinations in all.{{>test-stand#nacelle-and-duct-variants}} It uses two small Hobbywing XRotor 2807 motors, chosen as scaled-down counterparts of the flight motors, and its rotors and ducts are 3D-printed.{{>test-stand#motor-and-controller}}
 
 Because the printed rotors spin at full-size tip speed, they were checked with a structural analysis before printing. The blades are lightly loaded, but the corner where each blade root met the hub was close to the strength of the printed plastic on the bottom rotor, whose blade roots sit on a thin motor-pocket wall.{{>test-stand#structural-analysis-dec-7}} The roots were therefore given fillets that widen each blade smoothly into the hub; they halve the peak stress, so the rotors can run the whole test range.{{>test-stand#rotor-root-fillets-dec-8}}
+
+In December the reference pair of test rotors was redesigned in a stiffer carbon-fibre-filled nylon, keeping the blade shape of the flight blades. A two-dimensional simulation of the printed blade surface showed that the step left by each layer would cost about 4% of power and shift the balance between the two rotors by about as much as the differences the stand is meant to measure, so these rotors are sanded smooth before testing.{{>test-stand#rotors-v7-dec-13}}
+
+![The v7 stand rotors in FreeCAD](assets/img/v7/rotor_renders.png)
+
+The redesigned stand rotors, the 4-blade top rotor and the 8-blade bottom rotor, with close-ups of a blade root and of a blade tip; the trailing edge at the tip is about 0.13 mm thick.{{>test-stand#rotors-v7-dec-13}}
 
 ### Simulation
 

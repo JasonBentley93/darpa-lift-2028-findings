@@ -1,10 +1,18 @@
 # Write the CfdOF solver case, then add what CfdOF's menus don't offer: two MRF zones (counter-rotating),
 # MRFnoSlip on the rotor walls, and force/torque logging per patch. Then start Allrun.bat in the background.
+# Dec 13, 2026: VARIANT "V7R" also sets rough-wall turbulence boundary conditions on both rotors: nut ->
+# nutkRoughWallFunction with equivalent sand-grain height KS_M. The 2D calibration (design log section 13, "Rotors v7") found
+# that this model reaches only about 20-40% of the resolved layer-step drag increase, so V7R is a lower bound and is not queued by default.
+# All other variants keep CfdOF's smooth wall functions.
 import os, re, json, math, FreeCAD as App
 from CfdOF import CfdTools
 from CfdOF.Solve import CfdCaseWriterFoam
 CFD = os.path.join(os.path.expanduser("~"), "Documents", "DLC_6in_stand", "cfd")
 VARIANT = App.ParamGet("User parameter:BaseApp/DLC").GetString("VARIANT", "D0") or "D0"
+KS_M = {"A": 150e-6, "B": 150e-6}   # V7R only (not queued by default): equivalent sand-grain roughness (m). A lower bound:
+                                    # in 2D this adds 11-24% section drag against about 56% for the resolved 0.08 mm
+                                    # layer steps (design log section 13, "Rotors v7")
+CS = 0.5                         # roughness constant (OpenFOAM default)
 doc = App.getDocument("DLC_6in_CFD_%s_AB" % VARIANT)
 an = [o for o in doc.Objects if o.Name.startswith("CfdAnalysis")][0]
 CfdTools.setActiveAnalysis(an)
@@ -78,6 +86,16 @@ for p, zn in (("rotorTop", "MRF_top"), ("rotorBot", "MRF_bot")):
     if n != 1:
         raise RuntimeError("could not set MRFnoSlip on " + p)
 open(uf, "w").write(s)
+if VARIANT == "V7R":
+    nf = os.path.join(case, "0", "nut"); s = open(nf).read()
+    for p, key in (("rotorTop", "A"), ("rotorBot", "B")):
+        s, n = re.subn(r"(\n\s*%s\s*\n\s*\{)[^{}]*(\})" % p,
+                       r"\1\n        type            nutkRoughWallFunction;\n        Ks              uniform %.3e;\n"
+                       r"        Cs              uniform %.2f;\n        value           uniform 0;\n    \2" % (KS_M[key], CS), s, count=1)
+        if n != 1:
+            raise RuntimeError("could not set the rough wall on " + p)
+    open(nf, "w").write(s)
+    print("rough rotor walls: Ks A %.1f um, B %.1f um, Cs %.2f" % (1e6 * KS_M["A"], 1e6 * KS_M["B"], CS))
 ar = os.path.join(case, "Allrun.ps1"); s = open(ar).read()
 if "topoSetDict.MRF" not in s:
     s = s.replace("runCommand createPatch -overwrite", "runCommand createPatch -overwrite\n\n# MRF cell zones (added for the DLC rotor case)\nrunCommand topoSet -dict system/topoSetDict.MRF", 1)
@@ -86,7 +104,8 @@ if "topoSetDict.MRF" not in s:
     runCommand decomposePar -force
 }""", "runCommand decomposePar -force")
     open(ar, "w").write(s)
-json.dump({"case": case, "rpm_top": RPM_TOP, "rpm_bot": RPM_BOT, "zone_top_m": top, "zone_bot_m": bot, "zone_r_m": RZONE},
+json.dump({"case": case, "rpm_top": RPM_TOP, "rpm_bot": RPM_BOT, "zone_top_m": top, "zone_bot_m": bot, "zone_r_m": RZONE,
+           "variant": VARIANT, "rough_Ks_m": KS_M if VARIANT == "V7R" else None},
           open(os.path.join(CFD, "solve_setup_%s.json" % VARIANT), "w"), indent=1)
 fs = os.path.join(case, "system", "fvSolution"); t = open(fs).read()
 open(fs, "w").write(t.replace("nNonOrthogonalCorrectors 5;", "nNonOrthogonalCorrectors 1;", 1))

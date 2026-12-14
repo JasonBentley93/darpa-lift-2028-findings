@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-13",
+ "as_of": "2026-12-14",
  "status": {
   "text": "On the circuit course DARPA described for 2028, the circuit design CD-1 (same pods, 2.75 m² wing, 11.6 kg silicon-anode battery) weighs about 85.5 lb against the 55 lb limit, about 30.5 lb over.",
   "src": [
@@ -294,7 +294,7 @@
      "src": [
       "log#7"
      ],
-     "note": "Dec 7; pending fatigue coupon tests and proof spins. Was moulded carbon/epoxy."
+     "note": "Dec 7; pending fatigue coupon tests and proof spins. Was moulded carbon/epoxy. Dec 13: to be finished smooth; unfinished 0.08 mm layers cost about +4.3% hover power (2D CFD with the rotor model)."
     }
    ]
   },
@@ -551,6 +551,28 @@
     },
     {
      "cells": [
+      "Reference rotors A and B",
+      "v7: PAHT-CF, 0.4 mm nozzle, 0.08 mm layers, sanded; 18.3 / 17.6 g"
+     ],
+     "src": [
+      "log#13"
+     ]
+    },
+    {
+     "cells": [
+      "Printed surface left unsanded (model)",
+      "+4.2% hover power, speed ratio −0.022"
+     ],
+     "src": [
+      "log#13"
+     ],
+     "assume": [
+      "res"
+     ],
+     "note": "Sanded: +0.2%, −0.003. 2D section CFD at 0.75 R with the rotor model."
+    },
+    {
+     "cells": [
       "Loaded-hover equivalent",
       "26.7 N at about 15,230 rpm"
      ],
@@ -624,7 +646,7 @@
    "link": "open-items/decisions-waiting"
   },
   {
-   "text": "Build the 6 in stand and measure the rotor trim ratio, the check that separates the model from CFD.",
+   "text": "Print the v7 A/B stand rotors in PAHT-CF (one pair sanded, one not), build the 6 in stand and measure the rotor trim ratio, the check that separates the model from CFD.",
    "src": [
     "log#13"
    ],

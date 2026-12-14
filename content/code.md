@@ -1,6 +1,6 @@
 # Models & Code
 
-The **models and code** of the project are a small set of Python scripts and FreeCAD macros that produce every number on this site.{{log#1}} At their centre is a blade-element model of the ducted coaxial pod, which runs the 108-case rotor trade study and supplies the motor requirement; the other scripts size the sub-scale test stand, estimate the energy on the 2026 lane, build the CAD parts and set up the CFD.{{trade#files-and-re-running}}{{log#13}} All of them are public, and the main results have been reproduced exactly by an independent audit.{{audit#reproduced}}
+The **models and code** of the project are a small set of Python scripts and FreeCAD macros that produce every number on this site.{{log#1}} At their centre is a blade-element model of the ducted coaxial pod, which runs the 108-case rotor trade study and supplies the motor requirement; the other scripts size the sub-scale test stand, estimate the energy on the 2026 lane and on a circuit, build the CAD parts, set up the CFD and model the printed surface of the stand rotors.{{trade#files-and-re-running}}{{log#13}} All of them are public, and the main results have been reproduced exactly by an independent audit.{{audit#reproduced}}
 
 ## Files
 
@@ -21,7 +21,13 @@ The table lists every script, macro and data file published with the site. Each 
 | `stand_6in.py` | 6 in stand: requirement, hub size, tip-gap sensitivity, motor check (Dec 2) | [view](#/source/stand) | [file](sources/code/stand_6in.py) |
 | `testplan_6in.py` | 6 in stand test matrix: 5 designs, 25 pairs, writes a CSV (Dec 2) | [view](#/source/testplan) | [file](sources/code/testplan_6in.py) |
 | `duct_variants_6in.py` | 6 in stand duct variants D0, L1, L3, X0, X2, G2 (Dec 6) | [view](#/source/ductvar) | [file](sources/code/duct_variants_6in.py) |
-| `DLC_6in_Rotors.FCMacro` | FreeCAD macro: the 10 stand rotors A–E with the uniform hub and the v6 blade-root fillets; STEP and print STL per part (Dec 8) | [view](#/source/rotormacro) | [file](sources/code/DLC_6in_Rotors.FCMacro) |
+| `DLC_6in_Rotors.FCMacro` | FreeCAD macro: the 10 stand rotors A–E with the uniform hub and the v6 blade-root fillets; STEP and print STL per part (Dec 8). A and B in carbon-fibre nylon come from the v7 macro | [view](#/source/rotormacro) | [file](sources/code/DLC_6in_Rotors.FCMacro) |
+| `DLC_6in_Rotors_v7.FCMacro` | FreeCAD macro: stand rotors A and B, v7, for PAHT-CF through a 0.4 mm nozzle: one-bead trailing edge, sanding allowance, suction side up in the print files; STEP, print STL and build report (Dec 13) | [view](#/source/rotormacro7) | [file](sources/code/DLC_6in_Rotors_v7.FCMacro) |
+| `v7/sections.py`, `cfd2d.py`, `make_cases.py`, `make_calib.py`, `op_points.json` | Stand-rotor and flight-blade sections with each trailing-edge option, an emulation of the slicer's printed surface, 2D section CFD in OpenFOAM with the layer steps in the mesh, the sand-grain roughness calibration, and the hover operating points they start from (Dec 13) | [sections](#/source/sections7), [cfd2d](#/source/cfd2d) | [folder](https://github.com/JasonBentley93/darpa-lift-2028-findings/tree/main/sources/code/v7) |
+| `v7/stand.py`, `bemt_printed.py` | Stand and full-size operating points from the BEMT model, and the rotor-level effect of each printed section (Dec 13) | [bemt_printed](#/source/bemtprinted) | [folder](https://github.com/JasonBentley93/darpa-lift-2028-findings/tree/main/sources/code/v7) |
+| `v7/fea7.py`, `fea_run.py` | FEA of the v7 rotors in PAHT-CF: geometry rebuilt in gmsh from the macro's sections, CalculiX one-blade sector (Dec 13) | [fea7](#/source/fea7) | [folder](https://github.com/JasonBentley93/darpa-lift-2028-findings/tree/main/sources/code/v7) |
+| `v7/render_v7.py`, `README_v7.md` | FreeCAD renders of the built v7 rotors; build, print, finishing and laptop-CFD steps (Dec 13) | [render](#/source/render7), [readme](#/source/v7readme) | [folder](https://github.com/JasonBentley93/darpa-lift-2028-findings/tree/main/sources/code/v7) |
+| `cfd/queue_v7.py` | 3D CFD queue for the v7 and v6 rotor pairs on the laptop; `cfd_geometry.py` and `cfd_solve.py` now take the rotor variant (Dec 13) | [queue](#/source/queue7) | [folder](https://github.com/JasonBentley93/darpa-lift-2028-findings/tree/main/sources/code/cfd) |
 | `DLC_6in_Nacelle.FCMacro` | FreeCAD macro: split nacelle cores, lips and diffusers, D0 reference assembly (Dec 6) | [view](#/source/nacellemacro) | [file](sources/code/DLC_6in_Nacelle.FCMacro) |
 | `cfd/cfd_geometry.py`, `cfd_case.py`, `cfd_mesh.py`, `cfd_solve.py`, `variant_setup.py` | CFD of the 6 in nacelle: geometry, CfdOF case, mesh, MRF solve setup, one-call duct variant (run from FreeCAD's Python console; Dec 6) | [geometry](#/source/cfdgeom), [case](#/source/cfdcase), [solve](#/source/cfdsolve) | [folder](https://github.com/JasonBentley93/darpa-lift-2028-findings/tree/main/sources/code/cfd) |
 | `cfd/bg.py`, `queue.py`, `mpi_env.py`, `ps_check.py` | Run helpers: background launch of the OpenFOAM scripts, the G2/L1 queue, MS-MPI path, process check (Dec 6) | — | [folder](https://github.com/JasonBentley93/darpa-lift-2028-findings/tree/main/sources/code/cfd) |
@@ -54,6 +60,17 @@ python3 duct_variants_6in.py            # duct variants against D0
 The trade study's scoring weights and inputs can be changed from the command line, for example `--w-thrust 0.5 --w-eff 0.3 --w-unloaded 0.2` or `--set P0_shaft_W=12000`.{{trade#files-and-re-running}} The model reports hover efficiency in two ways. Referenced to an open rotor of the same diameter, a duct can score above 1 because the duct itself adds thrust; referenced to the duct's exit area, the figure must stay below 1. The project's sizing rule of 80% uses the first definition.{{trade#files-and-re-running}}{{!fm}}
 
 The CFD runs on Windows. Its setup scripts are run from FreeCAD's Python console with the CfdOF add-on, which writes an OpenFOAM case that is then meshed and solved in the background; the images are made from ParaView's Python shell.{{log#13}}{{cfdcase}}{{pvcompare}}
+
+The v7 stand-rotor scripts run on Linux with gmsh, OpenFOAM v1912 and CalculiX, as they did in the cloud workspace where the results on the test stand page were produced. They expect `coax_duct_model.py` and the v7 macro in the same folder, and the section geometry needs the shapely package. The 2D section runs take one case list per rotor, and the rotor-level step reads all the results files in the folder:{{log#13}}{{cfd2d}}
+
+```
+python3 make_cases.py                                       # writes cases_sa_A.json and cases_sa_B.json
+python3 cfd2d.py cases_sa_A.json results2d_sa_A.jsonl       # one worker per rotor (and B)
+python3 bemt_printed.py                                     # rotor-level effect of the printed sections
+FEA_CASES=hover python3 fea_run.py v7 PAHT_CF A             # FEA of rotor A in PAHT-CF (and B)
+```
+
+The v7 macro and its render script run in FreeCAD, from the macro menu or the Python console.{{v7readme}}
 
 ## Calibration and reproducibility
 

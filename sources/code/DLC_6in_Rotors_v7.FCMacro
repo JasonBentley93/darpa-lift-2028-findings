@@ -1,0 +1,399 @@
+# DLC Lift 2028 - 6 in static test stand rotors, v7: rotors A (top) and B (bottom) for PAHT-CF on a 0.4 mm hardened nozzle
+# (design log section 13). Builds the practical-pick pair only: A top CCW and B bottom CW. C, D and E stay as the v6 PETG HF
+# parts (DLC_6in_Rotors_v6.FCMacro).
+# Each rotor mates to the Hobbywing XRotor 2807 1300KV (D5 shaft + M5 nut, bell D34 mm). Thrust is toward +Z for every rotor
+# as installed. The top rotor's motor is below it (motor pocket on the -Z face); the bottom rotor's motor is above it (pocket
+# on +Z), because the two motors sit back to back in the centre body.
+#
+# v7 (Dec 13, 2026): same aerodynamic design as v6 and as the flight blades (planform, twist, pitch, camber, t/c, stacking,
+# hub, root fillets, tip). Only what printing with a 0.4 mm nozzle forces is changed:
+#   * Trailing edge: the thinnest edge that prints as one bead per layer. The rotor prints flat, so each blade section is
+#     inclined at its pitch to the layers and a layer cuts the trailing edge obliquely: an edge of thickness t is
+#     t / sin(pitch) wide in the layer. With Bambu Studio's minimum bead width (85% of the 0.4 mm nozzle = 0.34 mm) the edge
+#     is t = TE_MARGIN x TE_BEAD_MM x sin(pitch): 0.12-0.32 mm (1.25-2.6% c; 1.3-1.7% c at 0.75 R), added only over the aft part of the
+#     chord (TE_BLEND_X0 to the TE) so the leading edge and the maximum-thickness region keep the design shape. v6 used
+#     3.5% c added linearly over the whole chord (0.25-0.61 mm). A 0.40 mm edge (one bead normal to the edge) was tried in
+#     2D CFD and costs about 45% section drag on rotor B (design log section 13, "Rotors v7").
+#   * Print orientation (PRINT_SUCTION_UP): both rotors print with the suction side (+Z as installed) up, so no support
+#     touches a suction surface. B prints as in v6 (flat solid face on the bed, pocket up). A prints the other way up from v6:
+#     the motor-pocket face on the bed, with support (Support for PA/PET interface) inside the 35.3 mm pocket.
+#   * Sanding allowance (SAND_ALLOWANCE_MM): the 0.08 mm layer steps are sanded off after printing (in 2D CFD the unsanded
+#     steps add about 60% section drag); the surfaces are printed 0.025 mm proud so the sanded blade lands on the design.
+#   * Material PAHT-CF (1.06 g/cm3) for the mass estimate.
+# Print set-up (see design log section 13, "Rotors v7"): Bambu Lab H3C (heated chamber) or P1S, 0.4 mm hardened steel nozzle,
+# Bambu PAHT-CF dried at 80 C for 8-12 h, chamber 45-60 C, 100% infill, LAYER_MM layers in the blade region, Bambu
+# Support for PA/PET as the support interface (separate tool on the H3C, second AMS slot on the P1S), tree supports under
+# the pressure side only, Z seam aligned to the trailing edge, remove supports within 2 h of printing.
+# Outputs (v7): Documents/DLC_6in_stand/rotors_v7/ -> one .FCStd with both parts; per part a STEP (as installed, thrust +Z)
+# and an STL in print orientation.
+# Units: mm, degrees. Edit the parameters below and run again to regenerate.
+import math
+import os
+
+# ---------------------------------------------------------------- rotor / duct (unchanged from v6)
+DUCT_D = 152.4                      # 6.00 in duct inner diameter
+TIP_GAP_FRAC = 0.0075               # tip gap / R (baseline 0.75% R)
+R_TIP = DUCT_D / 2 / (1 + TIP_GAP_FRAC)   # 75.63 mm
+HUB_R = 0.26 * R_TIP                # 19.66 mm (stand hub, 0.26 R; baseline aircraft is 0.20 R)
+TC_ROOT, TC_TIP = 0.16, 0.09        # thickness/chord at hub and tip
+CAMBER, CAMBER_POS = 0.04, 0.40     # NACA 44xx-type camber
+STACK = 0.25                        # conventional blades: stacking at quarter chord
+TAPER_ROOT, TAPER_TIP = 1.385, 0.830  # taper 0.6 at equal thrust-weighted solidity (x rect.-equivalent chord)
+N_SECTIONS = 16                     # conventional blade sections
+N_PTS = 40                          # points per airfoil surface
+TOR_STATIONS = 49                   # (toroid E is not built by v7)
+# ---------------------------------------------------------------- v7 print parameters
+NOZZLE_MM = 0.40                    # hardened steel nozzle
+LAYER_MM = 0.08                     # layer height in the blade region (set in the slicer; variable layer height elsewhere)
+TE_BEAD_MM = 0.85 * NOZZLE_MM       # v7: slicer minimum bead width (Bambu Studio / Arachne default 85% of the nozzle)
+TE_MARGIN = 1.15                    # v7: edge prints 15% wider than the minimum bead, so the slicer keeps it
+TE_FRAC = 0.0                       # floor on the TE thickness as a fraction of chord (v6: 0.035)
+TE_MIN_MM = 0.0                     # floor on the TE thickness in mm (a 0.40 mm floor was the first v7 trial)
+TE_BLEND_X0 = 0.60                  # v7: TE thickness added from this chord fraction to the TE (quadratic, C1 at X0);
+                                    # None = v6 behaviour (added linearly over the whole chord)
+PRINT_SUCTION_UP = True             # v7: both rotors print suction side up (A pocket-face down, B as v6)
+SAND_ALLOWANCE_MM = 0.025           # v7: blade surfaces offset outward by this much (both sides, fading to 0 from 85% chord
+                                    # to the TE), so sanding the 0.08 mm layer steps down to their valleys (about half the
+                                    # step height, 0.05 mm peak to valley) leaves the design surface. 0 = print to design.
+# v5/v6 root fillet (unchanged): every blade surface point within FILLET_SPAN of the hub cylinder is moved outward (normal to
+# the section) by g(d) = ROOT_FILLET * (1 - d / FILLET_SPAN)^3, d = radial distance above the hub surface.
+ROOT_FILLET = {4: 2.5, 6: 2.0, 8: 1.5}   # mm at the hub surface, by blade count
+FILLET_SPAN = 5.0
+FILLET_INNER_MIN = 0.3
+FILLET_TE_FADE = (0.60, 0.95)
+FILLET_TE_KEEP = 0.7
+HUB_END_CLEAR = 0.5
+TIP_OVERRUN = 1.0
+
+DESIGNS = [
+    # name, kind, blades, rect.-equivalent chord / R, theta at 0.75 R  (v7 builds the practical-pick pair only)
+    ("A", "conv", 4, 0.168, 25.5),   # practical-pick top rotor
+    ("B", "conv", 8, 0.112, 22.5),   # practical-pick bottom rotor
+]
+HANDS = {"A": ("top", "CCW", -1), "B": ("bottom", "CW", +1)}   # position, rotation seen from above, pocket side
+
+# ------------------------------------------------- Hobbywing XRotor 2807 1300KV (unchanged from v6)
+BORE_D = 5.20
+POCKET_D = 35.30
+POCKET_MAX = 9.0
+WEB_ENGAGE = 7.0
+NUT_CB_D = 10.5
+HUB_MARGIN = 1.0
+HUB_ENVELOPE = (-11.30, 4.30)       # v4 uniform hub: z -12.30 .. +5.30 (17.6 mm), same rotor planes for every design
+
+DENSITY_G_MM3 = 0.00106  # PAHT-CF (Bambu TDS), for the mass estimate (print solid: 100% infill)
+OUT_DIR = os.environ.get("DLC_OUT") or os.path.join(os.path.expanduser("~"), "Documents", "DLC_6in_stand", "rotors_v7")
+ONLY = [x for x in os.environ.get("DLC_ONLY", "").split(",") if x]
+
+
+# ---------------------------------------------------------------- geometry (pure Python)
+def te_thickness(c, th):
+    """Trailing-edge thickness as a fraction of chord for a section of chord c (mm) at pitch th (rad, = its inclination to
+    the layers when the rotor prints flat)."""
+    return max(TE_FRAC, TE_MIN_MM / c, TE_MARGIN * TE_BEAD_MM * math.sin(th) / c)
+
+
+def te_ramp(x):
+    if TE_BLEND_X0 is None:
+        return x
+    t = min(max((x - TE_BLEND_X0) / (1.0 - TE_BLEND_X0), 0.0), 1.0)
+    return t * t
+
+
+def yt(x, tc, te, allow=0.0):
+    """NACA 4-digit half-thickness, closed TE, plus 0.5 * te * ramp(x) (te: TE thickness as a fraction of chord), plus the
+    sanding allowance (fraction of chord), full forward of 85% chord and fading to zero at the TE."""
+    x = min(max(x, 0.0), 1.0)
+    a = allow * (1.0 - smoothstep(0.85, 1.0, x)) if allow > 0 else 0.0
+    return (5 * tc * (0.2969 * math.sqrt(x) - 0.1260 * x - 0.3516 * x ** 2 + 0.2843 * x ** 3 - 0.1036 * x ** 4)
+            + 0.5 * te * te_ramp(x) + a)
+
+
+def yc(x):
+    m, p = CAMBER, CAMBER_POS
+    x = min(max(x, 0.0), 1.0)
+    return m / p ** 2 * (2 * p * x - x ** 2) if x < p else m / (1 - p) ** 2 * ((1 - 2 * p) + 2 * p * x - x ** 2)
+
+
+def naca_loop(tc, n, te, allow=0.0):
+    """Open-TE NACA 4-digit: TE (upper) -> LE -> TE (lower), (x from LE, y), in chord units."""
+    up, lo = [], []
+    for i in range(n + 1):
+        b = math.pi * i / n
+        x = 0.5 * (1 - math.cos(b))
+        t = yt(x, tc, te, allow)
+        if x < CAMBER_POS:
+            dy = 2 * CAMBER / CAMBER_POS ** 2 * (CAMBER_POS - x)
+        else:
+            dy = 2 * CAMBER / (1 - CAMBER_POS) ** 2 * (CAMBER_POS - x)
+        th = math.atan(dy)
+        up.append((x - t * math.sin(th), yc(x) + t * math.cos(th)))
+        lo.append((x + t * math.sin(th), yc(x) - t * math.cos(th)))
+    return list(reversed(up)) + lo[1:]
+
+
+def pitch(r, theta75):
+    return math.atan(math.tan(math.radians(theta75)) * 0.75 * R_TIP / max(r, HUB_R))
+
+
+def fillet_offset(d, rf):
+    if rf <= 0 or d >= FILLET_SPAN:
+        return 0.0
+    if d >= 0:
+        return rf * (1 - d / FILLET_SPAN) ** 3
+    return rf * max(FILLET_INNER_MIN, 1 + d / 2.0)
+
+
+def conv_stations(rf):
+    r_end = R_TIP + TIP_OVERRUN
+    if rf <= 0:
+        r0 = 0.85 * HUB_R
+        return [r0 + (r_end - r0) * i / (N_SECTIONS - 1) for i in range(N_SECTIONS)]
+    rs = [HUB_R - 3.0, HUB_R - 1.8, HUB_R - 0.8, HUB_R]
+    h = 0.9
+    while True:
+        r = rs[-1] + h
+        if r_end - r < 3.5 * 1.25:
+            break
+        rs.append(r)
+        if rs[-1] > HUB_R + FILLET_SPAN:
+            h = min(h * 1.25, 3.5)
+    n = max(1, round((r_end - rs[-1]) / 3.5))
+    r1 = rs[-1]
+    return rs + [r1 + (r_end - r1) * i / n for i in range(1, n + 1)]
+
+
+def smoothstep(e0, e1, x):
+    t = min(max((x - e0) / (e1 - e0), 0.0), 1.0)
+    return t * t * (3 - 2 * t)
+
+
+def conv_sections(chord_R, theta75, sgn, rf=0.0, stations=None, pocket_side=0):
+    """Tapered blade along +Y, planar sections at y = r; as v6 except the v7 trailing edge (te_thickness, te_ramp)."""
+    c_rect = chord_R * R_TIP
+    c_root, c_tip = TAPER_ROOT * c_rect, TAPER_TIP * c_rect
+    x_hub = HUB_R / R_TIP
+    out = []
+    zlo, zhi = HUB_ENVELOPE[0] - HUB_MARGIN, HUB_ENVELOPE[1] + HUB_MARGIN
+    for r in (stations if stations is not None else conv_stations(rf)):
+        xr = r / R_TIP
+        xe = min(max(xr, x_hub if rf <= 0 else xr), 1.0)
+        f = (xe - x_hub) / (1 - x_hub)
+        c = c_root + (c_tip - c_root) * f
+        tc = TC_ROOT + (TC_TIP - TC_ROOT) * f
+        th = pitch(xe * R_TIP, theta75)
+        loop = naca_loop(tc, N_PTS, te_thickness(c, th), SAND_ALLOWANCE_MM / c)
+        sn = [((u - STACK) * c, v * c) for (u, v) in loop]
+        if rf > 0 and r < HUB_R + FILLET_SPAN:
+            m = len(sn)
+            moved = []
+            for i in range(m):
+                a, b = sn[max(i - 1, 0)], sn[min(i + 1, m - 1)]
+                tx, ty = b[0] - a[0], b[1] - a[1]
+                L = math.hypot(tx, ty) or 1.0
+                nx, ny = ty / L, -tx / L
+                s0, n0 = sn[i]
+                X0 = s0 * math.cos(th) + n0 * math.sin(th)
+                Z0 = -s0 * math.sin(th) + n0 * math.cos(th)
+                g = fillet_offset(math.hypot(X0, r) - HUB_R, rf)
+                g *= 1.0 - (1.0 - FILLET_TE_KEEP) * smoothstep(FILLET_TE_FADE[0], FILLET_TE_FADE[1], loop[i][0])
+                if pocket_side < 0:
+                    e = zhi - Z0
+                elif pocket_side > 0:
+                    e = Z0 - zlo
+                else:
+                    e = min(zhi - Z0, Z0 - zlo)
+                g *= smoothstep(0.0, rf, e - HUB_END_CLEAR)
+                moved.append((s0 + g * nx, n0 + g * ny))
+            sn = moved
+        pts = []
+        for (s_, n_) in sn:
+            X = sgn * (s_ * math.cos(th) + n_ * math.sin(th))
+            Z = -s_ * math.sin(th) + n_ * math.cos(th)
+            pts.append((X, r, Z))
+        out.append(pts)
+    return out
+
+
+def root_z_extent(sections_pts, all_pts=False):
+    zs = [p[2] for pts in sections_pts for p in pts if all_pts or math.hypot(p[0], p[1]) <= HUB_R + 1e-6]
+    return min(zs), max(zs)
+
+
+def hub_plan(z0, z1):
+    H = (z1 - z0) + 2 * HUB_MARGIN
+    pocket = min(POCKET_MAX, max(0.0, H - WEB_ENGAGE))
+    web = H - pocket
+    cb = max(0.0, web - WEB_ENGAGE)
+    return H, pocket, web, cb
+
+
+def section_report(chord_R, theta75):
+    """Printed-geometry table: chord, t/c, max thickness, TE thickness (mm) along the span."""
+    c_rect = chord_R * R_TIP
+    rows = []
+    for xr in (0.26, 0.45, 0.6, 0.75, 0.9, 1.0):
+        f = (xr - HUB_R / R_TIP) / (1 - HUB_R / R_TIP)
+        c = TAPER_ROOT * c_rect + (TAPER_TIP - TAPER_ROOT) * c_rect * f
+        tc = TC_ROOT + (TC_TIP - TC_ROOT) * f
+        th = pitch(xr * R_TIP, theta75)
+        rows.append((xr, c, tc, tc * c, te_thickness(c, th) * c, math.degrees(th)))
+    return rows
+
+
+# ---------------------------------------------------------------- FreeCAD build
+def run():
+    import FreeCAD as App
+    import Part
+    from FreeCAD import Vector
+    try:
+        import FreeCADGui as Gui
+    except Exception:
+        Gui = None
+
+    def V(p):
+        return Vector(p[0], p[1], p[2])
+
+    def wire_conv(pts):
+        sp = Part.BSplineCurve()
+        sp.interpolate([V(p) for p in pts])
+        te = Part.LineSegment(V(pts[-1]), V(pts[0]))
+        return Part.Wire([sp.toShape(), te.toShape()])
+
+    def chk(s):
+        if s.isValid():
+            return "ok"
+        try:
+            s.check(True)
+        except Exception as e:
+            return "INVALID(" + " ".join(str(e).split())[:90] + ")"
+        return "INVALID"
+
+    def finish(shape, dims, pocket_side):
+        H, pocket, web, cb, zb = dims
+        zt = zb + H
+        cutters = [Part.makeCylinder(BORE_D / 2, H + 2, Vector(0, 0, zb - 1))]
+        if pocket_side < 0:
+            if pocket > 0:
+                cutters.append(Part.makeCylinder(POCKET_D / 2, pocket + 1, Vector(0, 0, zb - 1)))
+            if cb > 0:
+                cutters.append(Part.makeCylinder(NUT_CB_D / 2, cb + 1, Vector(0, 0, zt - cb)))
+        else:
+            if pocket > 0:
+                cutters.append(Part.makeCylinder(POCKET_D / 2, pocket + 1, Vector(0, 0, zt - pocket)))
+            if cb > 0:
+                cutters.append(Part.makeCylinder(NUT_CB_D / 2, cb + 1, Vector(0, 0, zb - 1)))
+        cut = cutters[0]
+        for cc in cutters[1:]:
+            cut = cut.fuse(cc)
+        out = shape.cut(cut)
+        try:
+            rs = out.removeSplitter()
+            if rs.isValid() or not out.isValid():
+                out = rs
+        except Exception:
+            pass
+        return out
+
+    def build(name, nb, chord_R, theta75, rot, pocket_side):
+        sgn = 1.0 if rot == "CCW" else -1.0
+        rf = ROOT_FILLET.get(nb, 0.0)
+        stations = conv_stations(rf)
+        secs = conv_sections(chord_R, theta75, sgn, rf, stations, pocket_side)
+        blade = Part.makeLoft([wire_conv(p) for p in secs], True, False)
+        blade = blade.common(Part.makeCylinder(R_TIP, 200, Vector(0, 0, -100)))
+        plain = conv_sections(chord_R, theta75, sgn, 0.0)
+        z0, z1 = root_z_extent([s for s in plain if s[0][1] <= HUB_R + 1e-6], all_pts=True)
+        if z0 < HUB_ENVELOPE[0] - 1e-6 or z1 > HUB_ENVELOPE[1] + 1e-6:
+            raise ValueError("blade root z %.2f..%.2f outside the uniform hub envelope" % (z0, z1))
+        parts = []
+        for k in range(nb):
+            b = blade.copy()
+            b.rotate(Vector(0, 0, 0), Vector(0, 0, 1), 360.0 * k / nb)
+            parts.append(b)
+        stages = "blade %s" % chk(parts[0])
+        H, pocket, web, cb = hub_plan(*HUB_ENVELOPE)
+        zb = HUB_ENVELOPE[0] - HUB_MARGIN
+        dims = (H, pocket, web, cb, zb)
+        long_hub = Part.makeCylinder(HUB_R, H + 20.0, Vector(0, 0, zb - 10.0))
+        fused = long_hub.fuse(parts)
+        if not fused.isValid() or len(fused.Solids) != 1:
+            fused = long_hub.fuse(parts, 1e-3)
+        fused = fused.common(Part.makeCylinder(R_TIP + 5.0, H, Vector(0, 0, zb)))
+        stages += ", fuse %s" % chk(fused)
+        shape = finish(fused, dims, pocket_side)
+        if not shape.isValid():
+            fixed = shape.copy()
+            fixed.fix(1e-4, 1e-4, 1e-3)
+            if fixed.isValid():
+                shape = fixed
+                stages += ", repaired"
+        stages += ", final %s" % chk(shape)
+        return shape, dims, ", root fillet %.1f mm; %s" % (rf, stages)
+
+    if not os.path.isdir(OUT_DIR):
+        os.makedirs(OUT_DIR)
+    for dn in list(App.listDocuments()):
+        if dn.startswith("DLC_6in_Rotors"):
+            App.closeDocument(dn)
+    doc = App.newDocument("DLC_6in_Rotors_v7")
+    report = []
+    for col, (name, kind, nb, chord_R, theta75) in enumerate(DESIGNS):
+        pos, rot, pocket_side = HANDS[name]
+        label = "%s_%s_%s" % (name, pos, rot)
+        if ONLY and label not in ONLY:
+            continue
+        try:
+            shape, dims, extra = build(name, nb, chord_R, theta75, rot, pocket_side)
+            ok = shape.isValid() and shape.ShapeType in ("Solid", "Compound") and len(shape.Solids) == 1
+            shape.exportStep(os.path.join(OUT_DIR, label + ".step"))
+            pr = shape.copy()
+            flip = (pocket_side < 0) != PRINT_SUCTION_UP       # v6 flipped A (pocket up); v7 keeps suction side (+Z) up
+            if flip:
+                pr.rotate(Vector(0, 0, 0), Vector(1, 0, 0), 180)
+            pr.translate(Vector(0, 0, -pr.BoundBox.ZMin))
+            stl = os.path.join(OUT_DIR, label + "_print.stl")
+            try:
+                import MeshPart
+                msh = MeshPart.meshFromShape(Shape=pr, LinearDeflection=0.005,
+                                             AngularDeflection=math.radians(4), Relative=False)
+                msh.write(stl)
+            except Exception:
+                pr.exportStl(stl)
+            obj = doc.addObject("Part::Feature", label)
+            obj.Shape = shape
+            obj.Placement.Base = Vector(180.0 * col, 0, 0)
+            bb = shape.BoundBox
+            rmax = max(math.hypot(v.X, v.Y) for v in shape.Vertexes)
+            H, pocket, web, cb, zb = dims
+            report.append("%-14s valid=%s solids=%d  mass %.1f g PAHT-CF  hub L %.1f, pocket %.1f (%s), web %.1f, nut cb %.1f mm,"
+                          " height %.1f mm, max vertex r %.2f mm, print: %s face on the bed%s"
+                          % (label, ok, len(shape.Solids), shape.Volume * DENSITY_G_MM3, H, pocket,
+                             "-Z" if pocket_side < 0 else "+Z", web, cb, bb.ZLength, rmax,
+                             "pocket" if (pocket_side < 0) == PRINT_SUCTION_UP else "solid", extra))
+            for (xr, c, tc, t, te, th) in section_report(chord_R, theta75):
+                report.append("    r/R %.2f  chord %5.2f  t/c %4.1f%%  t %.2f  TE %.2f mm (%.1f%% c)  pitch %.1f deg"
+                              % (xr, c, 100 * tc, t, te, 100 * te / c, th))
+        except Exception as e:
+            report.append("%-14s FAILED: %s" % (label, e))
+        App.Console.PrintMessage(report[-1] + "\n")
+        if Gui and hasattr(Gui, 'updateGui'):
+            Gui.updateGui()
+    doc.recompute()
+    doc.saveAs(os.path.join(OUT_DIR, "DLC_6in_Rotors_v7.FCStd"))
+    with open(os.path.join(OUT_DIR, "build_report.txt"), "w") as f:
+        f.write("v7 PAHT-CF / 0.4 mm nozzle. R_TIP %.3f mm, HUB_R %.3f mm, TE = max(%.1f%% c, %.2f mm, %.2f x %.2f mm x sin(pitch)),"
+                " added from x/c %s, layer %.2f mm\n" % (R_TIP, HUB_R, 100 * TE_FRAC, TE_MIN_MM, TE_MARGIN, TE_BEAD_MM,
+                                                       TE_BLEND_X0, LAYER_MM))
+        f.write("\n".join(report) + "\n")
+    if Gui and hasattr(Gui, 'activeDocument'):
+        try:
+            Gui.activeDocument().activeView().viewIsometric()
+            Gui.SendMsgToActiveView("ViewFit")
+        except Exception:
+            pass
+    App.Console.PrintMessage("DLC rotors v7 done -> %s\n" % OUT_DIR)
+
+
+if os.environ.get("DLC_GEOM_TEST") != "1":
+    run()
