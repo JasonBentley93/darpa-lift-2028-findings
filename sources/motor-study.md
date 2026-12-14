@@ -1,8 +1,8 @@
 # Pod Motor Selection Study
 
-> Public copy of the project document `claude/Pod Motor Selection Study.md`, updated Dec 7, 2026. Private links, local file paths and personal handles are removed.
+> Public copy of the project document `claude/Pod Motor Selection Study.md`, as of Dec 14, 2026. Private links, local file paths and personal handles are removed.
 
-Nov 24, 2026 (revision 2: off-the-shelf only; corrections Nov 27 from the verification audit) · motor pick for the 20.5 in ducted coaxial pod (8 motors, 4 pods). Builds on "Pod Propulsion Design Log", "Dual-Rotor Ducted Fan Trade Study (108 cases)" and "DARPA Lift 2028 Tilt-Duct Study Verified Findings". Model runs: `claude/code/motor_req.py` (uses `coax_duct_model.py` unchanged). All model numbers below reproduced on Nov 27. *Dec 7: CFD note on the top/bottom torque split added (sections "Top versus bottom" and 2).*
+Nov 24, 2026 (revision 2: off-the-shelf only; corrections Nov 27 from the verification audit) · motor pick for the 20.5 in ducted coaxial pod (8 motors, 4 pods). Builds on "Pod Propulsion Design Log", "Dual-Rotor Ducted Fan Trade Study (108 cases)" and "DARPA Lift 2028 Tilt-Duct Study Verified Findings". Model runs: `claude/code/motor_req.py` (uses `coax_duct_model.py` unchanged). All model numbers below reproduced on Nov 27. *Dec 7: CFD note on the top/bottom torque split added (sections "Top versus bottom" and 2). Dec 13: circuit-course note (duty cycle) and a gross-weight warning (Recommendation, Thermal).*
 
 ## Revision 2 (Nov 24): off-the-shelf motors only
 
@@ -29,6 +29,8 @@ The user ruled out custom windings, so the U13 II at KV95 (first recommendation,
   - *Phase current (added Nov 27):* Hobbywing's 100%-throttle points give 0.055 N·m per amp (11.00 N·m / 201.1 A, 9.68 / 175.7, 6.62 / 121.0). Hover torque of 9.5–10.4 N·m therefore needs about **174–190 A in the windings**, 86–95% of the highest published point. Copper loss and ESC heating follow phase current, so the thermal margin is thinner than the DC figures suggest.
   - Hobbywing recommends its XRotor Pro H200A 14S ESC. Eight ESCs at that rating plus 12S wiring are heavier than the 24S plan; the ESC and wiring budget needs redoing.
 - **Thermal:** Hobbywing gives no duration for the 201 A point (its lab stops tests at a coil temperature of 180 °C). The continuous rating (1,430 W) is a cruise rating. A straight course (about 40 s of hover torque per loaded sortie) is probably fine. The lane course (about 14 minutes near hover torque loaded, see duty cycle) is a real risk until benched.
+  - *Dec 13 (design log sections 14 and 15):* DARPA now describes a circuit course with turns of no more than about 15° of bank, so the lane case applies only if a lane course returns. On a circuit the loaded leg spends about 32 s above 0.7 × hover power (racetrack model, turn radius 150–500 m), and turns need at most 1.02 × weight of thrust.
+- **Gross-weight warning (Dec 13, design log section 15):** every torque figure here assumes the 280 lb rule-cap gross (55 lb aircraft). Torque ∝ thrust at fixed pitch, so at the current aircraft estimates hover torque is 10.2–11.1 N·m (74.6 lb aircraft, gross 299.6 lb) and 10.7–11.7 N·m (89.9 lb, circuit design CD-1 with a semi-solid battery), against the C8030-160KV's 11.0 N·m. The motor choice holds only if the aircraft comes close to 55 lb. The 47.5 kW battery at 12S also means about 1,070–1,190 A in all (134–149 A per motor).
 - **Packaging:** two 69.5 mm motors back to back put the rotor planes about 0.28 D apart (vs 0.20 D baseline).
 
 ### Stock candidates compared (practical pick, balanced torque)
@@ -121,6 +123,7 @@ Electrical per motor, practical pick, motor plus ESC efficiency 0.86 (U13 II dat
 | Course | Loaded hover-level time | Thermal requirement |
 |---|---|---|
 | Straight (verified-findings assumption) | 3 s pop + 18 s running climb + 15.5 s landing ≈ 40 s per loaded sortie; cruise about 1 kW per rotor | 180 s rating is plenty; motors spend most of the mission at 10–25% torque |
+| Circuit, turns of at most about 15° of bank (DARPA's DLC-2 direction, Dec 13; racetrack model, radius 150–500 m) | About 32 s above 0.7 × hover power per loaded leg; cruise and turns at 1.02 × weight of thrust or less | Close to the straight-course case |
 | Lane, 100 × 1,100 ft (2026 lane reused) | **About 13.7 min loaded** (about 48 one-way legs and 48 turns for 8 nm), plus about 3.4 min unloaded (about 12 legs for 2 nm). Mostly duct-borne, with turns at about 25 mph on duct thrust. *Superseded Nov 27:* "about 24 loaded laps, about 7.4 min", which treated each out-and-back lap as one leg | Near-hover torque for over 10 minutes: needs a continuous rating of roughly 8–10 N·m |
 
 Lane-course times are rough kinematics (25 mph turns of about 15 m radius, 72 mph peak, about 0.33 g acceleration), not a mission simulation.

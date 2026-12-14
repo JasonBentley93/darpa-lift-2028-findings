@@ -5,7 +5,7 @@
 ## Pages
 
 - **[Baseline data](#/baseline)**: the current numbers in one place.
-- **Topic pages**: [mission](#/mission), [vehicle](#/vehicle), [pod propulsion](#/pod-baseline), [rotor trade study](#/rotor-trade), [motors](#/motor), [sub-scale test stand](#/test-stand) and the [verification audit](#/audit). They hold the derivations, tables and calculations.
+- **Topic pages**: [mission](#/mission), [vehicle](#/vehicle), [circuit course design](#/circuit-design), [pod propulsion](#/pod-baseline), [rotor trade study](#/rotor-trade), [motors](#/motor), [sub-scale test stand](#/test-stand) and the [verification audit](#/audit). They hold the derivations, tables and calculations.
 - **[Sources](#/sources)**: public copies of the project documents and code.
 - **[Decision history](#/history)**, **[open items](#/open-items)** and the **[changelog](#/changelog)**: how the design got here and what is left.
 
