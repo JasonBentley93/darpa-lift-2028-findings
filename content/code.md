@@ -19,7 +19,7 @@ The table lists every script, macro and data file published with the site. Each 
 | `subscale.py` | Sub-scale stand sizing: scaled operating points, Reynolds numbers, ranking check (Dec 2) | [view](#/source/subscale) | [file](sources/code/subscale.py) |
 | `motor_compare.py` | Stand motor requirement against published motor data (revision 1, 0.561 scale; Dec 2) | [view](#/source/motorcmp) | [file](sources/code/motor_compare.py) |
 | `stand_6in.py` | 6 in stand: requirement, hub size, tip-gap sensitivity, motor check (Dec 2) | [view](#/source/stand) | [file](sources/code/stand_6in.py) |
-| `testplan_6in.py` | 6 in stand test matrix: 5 designs, 25 pairs, writes a CSV (Dec 2) | [view](#/source/testplan) | [file](sources/code/testplan_6in.py) |
+| `testplan_6in.py` | 6 in stand test matrix: 5 designs, 25 pairs, writes a CSV (Dec 2); with `--runsheet`, the first campaign's 23 runs with set points and expected results (Dec 14) | [view](#/source/testplan) | [file](sources/code/testplan_6in.py) |
 | `duct_variants_6in.py` | 6 in stand duct variants D0, L1, L3, X0, X2, G2 (Dec 6) | [view](#/source/ductvar) | [file](sources/code/duct_variants_6in.py) |
 | `DLC_6in_Rotors.FCMacro` | FreeCAD macro: the 10 stand rotors A–E with the uniform hub and the v6 blade-root fillets; STEP and print STL per part (Dec 8). A and B in carbon-fibre nylon come from the v7 macro | [view](#/source/rotormacro) | [file](sources/code/DLC_6in_Rotors.FCMacro) |
 | `DLC_6in_Rotors_v7.FCMacro` | FreeCAD macro: stand rotors A and B, v7, for PAHT-CF through a 0.4 mm nozzle: one-bead trailing edge, sanding allowance, suction side up in the print files; STEP, print STL and build report (Dec 13) | [view](#/source/rotormacro7) | [file](sources/code/DLC_6in_Rotors_v7.FCMacro) |
@@ -27,6 +27,7 @@ The table lists every script, macro and data file published with the site. Each 
 | `v7/stand.py`, `bemt_printed.py` | Stand and full-size operating points from the BEMT model, and the rotor-level effect of each printed section (Dec 13) | [bemt_printed](#/source/bemtprinted) | [folder](https://github.com/JasonBentley93/darpa-lift-2028-findings/tree/main/sources/code/v7) |
 | `v7/fea7.py`, `fea_run.py` | FEA of the v7 rotors in PAHT-CF: geometry rebuilt in gmsh from the macro's sections, CalculiX one-blade sector (Dec 13) | [fea7](#/source/fea7) | [folder](https://github.com/JasonBentley93/darpa-lift-2028-findings/tree/main/sources/code/v7) |
 | `v7/render_v7.py`, `README_v7.md` | FreeCAD renders of the built v7 rotors; build, print, finishing and laptop-CFD steps (Dec 13) | [render](#/source/render7), [readme](#/source/v7readme) | [folder](https://github.com/JasonBentley93/darpa-lift-2028-findings/tree/main/sources/code/v7) |
+| `cfd/cfd_rotor_variants.py` | Force analysis of the v4, v6 and v7 rotor CFD runs: averages, changes, comparison figure (Dec 14) | [view](#/source/cfdvariants) | [file](sources/code/cfd/cfd_rotor_variants.py) |
 | `cfd/queue_v7.py` | 3D CFD queue for the v7 and v6 rotor pairs on the laptop; `cfd_geometry.py` and `cfd_solve.py` now take the rotor variant (Dec 13) | [queue](#/source/queue7) | [folder](https://github.com/JasonBentley93/darpa-lift-2028-findings/tree/main/sources/code/cfd) |
 | `DLC_6in_Nacelle.FCMacro` | FreeCAD macro: split nacelle cores, lips and diffusers, D0 reference assembly (Dec 6) | [view](#/source/nacellemacro) | [file](sources/code/DLC_6in_Nacelle.FCMacro) |
 | `cfd/cfd_geometry.py`, `cfd_case.py`, `cfd_mesh.py`, `cfd_solve.py`, `variant_setup.py` | CFD of the 6 in nacelle: geometry, CfdOF case, mesh, MRF solve setup, one-call duct variant (run from FreeCAD's Python console; Dec 6) | [geometry](#/source/cfdgeom), [case](#/source/cfdcase), [solve](#/source/cfdsolve) | [folder](https://github.com/JasonBentley93/darpa-lift-2028-findings/tree/main/sources/code/cfd) |
@@ -54,6 +55,7 @@ python3 battery_select.py               # lightest battery for CD-1 (needs circu
 python3 subscale.py --rank              # scaled operating points and ranking check
 python3 stand_6in.py                    # 6 in stand requirement, hub, tip gap, motor check
 python3 testplan_6in.py 1.225           # 25 pairs at sea level, writes a CSV
+python3 testplan_6in.py --runsheet 1.225   # first campaign: 23 runs, set points and expectations (needs duct_variants_6in.py)
 python3 duct_variants_6in.py            # duct variants against D0
 ```
 

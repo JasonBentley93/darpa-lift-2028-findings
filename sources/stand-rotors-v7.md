@@ -32,6 +32,11 @@ blades (+4.3%) but their k moves only +0.004. Print at 0.08 mm, sand the stand b
 plan the same finish for the flight blades. In PAHT-CF the FEA margins are at least 4.3 on X-Y strength and 5.4 on
 between-layer strength at the 1.2× proof spin. Tip growth falls from 0.13-0.14 mm (PETG HF) to 0.05 mm.
 
+*Dec 14, 3D CFD in the D0 nacelle (section "3D CFD in the D0 nacelle" below):* the v7 pair needs 3.5% less shaft power at
+equal thrust than the v6 pair (model: 1.6%), and the root fillets cost nothing measurable (v6 against v4: +0.5%). CFD's
+balanced speed ratio for the v7 pair is about 1.045, against 0.983 in the model. Because C and D keep the v6 trailing edge,
+mixing them with the v7 A/B pair puts a trailing-edge difference of 1.6-3.5% power into the test matrix's comparisons.
+
 ## Printers and material
 
 - Bambu PAHT-CF (PA12 + carbon fibre), Bambu TDS v3, dry, annealed:
@@ -141,7 +146,7 @@ between-layer strength at the 1.2× proof spin. Tip growth falls from 0.13-0.14 
 | Flight blades as printed flat, 0.08 mm layers | +4.3% | -2.7% | +0.004 |
 
 The model resolves about 1% in thrust. The stand's measured k (CFD expects 1.05-1.10, the model 0.986) is the stand's main
-check of the torque split. An unsanded print would move it by about as much as the gap between pairs the test matrix is
+check of the torque split. *Dec 14:* with the v7 rotors the 3D CFD expects about 1.045, the model 0.983 (next section). An unsanded print would move it by about as much as the gap between pairs the test matrix is
 meant to separate.
 
 ### Printed-surface size (slicer emulation, 95th-percentile deviation from the outline)
@@ -165,6 +170,81 @@ A 2D calibration ran SST with wall functions on the same 0.31 mm wall cells as t
 and Ks 20-150 µm. Drag rose only 11-24%, against the 56% the resolved steps add to the same smooth section. A sand-grain
 model does not represent these steps: they are about 15-20% of the boundary-layer thickness and act as form drag. The laptop
 runs therefore compare V7 (smooth, as sanded) with V6. V7R (rough walls, Ks 150 µm) stays available as a lower bound only.
+
+### 3D CFD in the D0 nacelle (run Dec 14)
+
+**Setup.** As the Dec 6-7 D0 run (design log section 13):
+- Solver: FreeCAD 1.1.4 + CfdOF, OpenFOAM 12, steady MRF, k-ω SST, 12 cores on the laptop.
+- Operating point: D0 duct, top 15,230 rpm and bottom 15,016.8 rpm (k 0.986, the model's loaded-hover trim).
+- Cases: `cfd\cases_V7\` and `cfd\cases_V6\`, queued by `queue_v7.py`. Queue started 05:53, V7 done 08:31, V6 done 11:07.
+- Meshes: 1.82 M cells (V7) and 1.83 M (V6), against 1.84 M (D0). Wall cells 0.31 mm.
+- Averaging: 1,500 iterations each, forces averaged over the last 150; D0 over iterations 1,151-1,300, as on Dec 7.
+- Rotors:
+  - D0: v4 rotors, no fillets, 3.5% c trailing edge.
+  - V6: v6 rotors, root fillets, 3.5% c trailing edge.
+  - V7: v7 rotors, bead-limited trailing edge and the 0.025 mm sanding allowance, smooth walls.
+
+| Case | Total thrust | Top A | Bottom B | Duct | Duct share | Torque top / bottom | Shaft power | Power at D0 thrust vs D0 |
+|---|---|---|---|---|---|---|---|---|
+| D0 (v4 rotors) | 25.63 N | 7.66 N | 5.43 N | 12.56 N | 0.490 | 0.222 / 0.182 N·m | 640 W | — |
+| V6 | 25.72 N | 7.49 N | 5.64 N | 12.59 N | 0.489 | 0.219 / 0.189 N·m | 646 W | +0.5% |
+| V7 | 25.87 N | 7.36 N | 5.78 N | 12.73 N | 0.492 | 0.210 / 0.187 N·m | 629 W | -3.0% |
+
+Power at equal thrust = P × (T_ref / T)^1.5 at fixed rpm. For example, V7 against V6:
+629.37 × (25.7207 / 25.8678)^1.5 = 624.0 W, against 646.33 W, so -3.45%. Centre body about -0.01 N in every case.
+
+**Trailing edge (V7 against V6):**
+- At fixed rpm: thrust +0.6%, power -2.6%.
+- At equal thrust: **-3.5% power**. At equal power: +2.4% thrust.
+- Torque: top rotor -4.1%, bottom -0.9%. A's v6 edge is the thicker one in mm, and in the 2D section CFD A also gained more
+  (+29% → +4% section drag, against +23% → +5% on B).
+- The rotor-level model predicted -1.6% and +1.1% (table above: v7 sanded against v6). Same direction; the CFD change is
+  about twice the model's.
+- The mesh resolves neither edge the way the 2D section CFD did. Wall cells are 0.31 mm, so the v6 edge (0.25-0.62 mm) is
+  one to two cells across and the v7 edge (0.12-0.32 mm) less than one. Take the trailing-edge effect as 1.6-3.5% of power
+  until a finer trailing-edge mesh or the stand settles it.
+
+**Root fillets (V6 against D0):**
+- Totals: +0.5% power at equal thrust and -0.3% thrust at equal power. That is below resolution: the fillets, which thicken
+  the inner 9% of span, cost nothing measurable.
+- The split moved: top rotor thrust -2.1% and torque -1.3%; bottom rotor thrust +4.0% and torque +3.9%. With only one mesh
+  per case, part of this may be mesh-to-mesh variation; it is not established.
+
+**Torque split and the stand's speed ratio:**
+- Top/bottom torque ratio at k 0.986: 1.22 (D0), 1.16 (V6), 1.12 (V7).
+- Rough balanced k, taking torque ∝ rpm² for each rotor and ignoring their interaction (k = 0.986 × √ratio): 1.091, 1.063
+  and **1.045**.
+- The rotor-level model trims the sanded v7 pair at 0.983.
+- So the stand's measured k for the v7 pair should land near 1.04-1.05 if the CFD is right and near 0.98 if the model is.
+  The 6% gap is well within what the stand resolves.
+
+**Against the BEMT model at the same rpm** (26.66 N, 638 W; design log section 13):
+- V7: thrust -3.0%, power -1.4%, power at the model's thrust +3.2%.
+- D0: +6.4% power at the model's thrust.
+- With the thin edge the CFD comes closer to the model, whose sections have no thick edge. The FM 0.80 sizing rule is
+  unchanged.
+
+**Convergence:**
+- Means drift by under 0.13% between the last two 150-iteration windows. Windows 1,151-1,300 and 1,351-1,500 differ by under
+  0.13%, so D0's earlier window does not bias the comparison.
+- Iteration-to-iteration scatter is 0.1-0.3% in V6 and V7 (D0: 0.01-0.06%). It is much smaller than the differences above.
+
+**Consequence for the test matrix** (*decision open on Dec 14; settled the same day for the first campaign, design log section
+16: the rotor-design runs use the ten v6 PETG HF rotors, and the v7 pair is for the finish, speed-ratio and duct runs*):
+- C and D stay v6 in PETG HF with the 3.5% c edge. Against the v7 A/B pair, the edge alone moves power by about 1.6% (model)
+  to 3.5% (CFD) when both rotors change.
+- That is more than the spread the matrix compares between conventional pairs: ±1.1% thrust at equal power, and -1.3% to
+  +1.8% hover power.
+- Thrust and power comparisons between v7 A/B and C/D would therefore mix design and trailing edge. k comparisons are less
+  affected: the edge moves k by about 0.02, against a 0.81-1.09 spread.
+- Options:
+  - Rebuild C and D with the v7 bead-limited edge in PAHT-CF.
+  - Keep a v6 A/B pair in PETG HF as the matrix's reference, and use the v7 pair for the surface-finish and k checks.
+- E (toroid) has a closed edge printed at minimum line width and is not on the 3.5% c rule.
+
+Files: script `cfd\scripts\cfd_rotor_variants.py` on the laptop (project copy `claude/code/cfd/cfd_rotor_variants.py`).
+It writes `cfd\cfd_rotor_variants_summary.csv`, `cfd\cfd_rotor_variants_changes.csv` and
+`cfd\images\cfd_rotor_variants_D0_V6_V7.png` (convergence and component changes).
 
 ### FEA, PAHT-CF (hover computed; 10 kW and 1.2× proof scaled by rpm²)
 
@@ -215,14 +295,24 @@ The full procedure is in `README_v7.md`.
 
 ## Suggested stand check of this study
 
-Print two A/B pairs and sand one. Run both on D0 at the loaded-hover and 10 kW points; also run the v6 PETG pair if printed.
+~~Print two A/B pairs and sand one. Run both on D0 at the loaded-hover and 10 kW points; also run the v6 PETG pair if printed.~~
+*Superseded Dec 14 by the design log, section 16 (first test campaign):*
+- **Runs 2.1-2.4:** the same v7 pair runs unsanded, then again after sanding. This leaves out print-to-print differences.
+- **Runs 1.1-1.3 and the brackets:** the v6 PETG HF pair is run too.
+
 The model expects the unsanded pair to need about 4% more power and to trim about 0.02 lower in k. That measures the printed
 surface directly, which is the least certain number here.
 
+Comparing v7 with v6 (run 2.3 against 1.1) also includes the material. The PETG HF tip grows about 0.09 mm more at hover, and
+that smaller running gap is worth about 0.9% power. So expect v7 to need about 0.7% (model) to 2.6% (CFD) less power than v6.
+
 ## Not done or uncertain
 
-- **3D CFD:** not yet run. V7 and V6 are queued for the laptop (`queue_v7.py`); the cloud workspace (2 cores) cannot run the
-  1.8 M-cell rotor cases.
+- ~~**3D CFD:** not yet run. V7 and V6 are queued for the laptop (`queue_v7.py`); the cloud workspace (2 cores) cannot run the
+  1.8 M-cell rotor cases.~~ *Done Dec 14 on the laptop (section "3D CFD in the D0 nacelle").* Still open from it:
+  - A finer mesh at the trailing edge.
+  - The unloaded-hover equivalent.
+  - An as-printed (stepped) rotor, which a sand-grain wall model cannot represent.
 - **One radius, one angle:** each blade is represented by 0.75 R at the hover angle. TE and step effects vary along the
   span, stronger at B's tip (TE 1.65% c, steps 0.68% c).
 - **RANS on resolved steps:** gives the right drag mechanism (step form drag). The size of the lift change on the stand

@@ -1,6 +1,6 @@
 # Dual-Rotor Ducted Fan Trade Study: 108 Configurations
 
-> Public copy of the project document `claude/Dual-Rotor Ducted Fan Trade Study (108 cases).md`, updated Dec 7, 2026. Private links, local file paths and personal handles are removed.
+> Public copy of the project document `claude/Dual-Rotor Ducted Fan Trade Study (108 cases).md`, updated Dec 14, 2026. Private links, local file paths and personal handles are removed.
 
 Nov 18, 2026 · first-principles BEMT study for the DARPA Lift 2028 tilt-duct pod. *Re-run and corrected Nov 27 (see "Trade Study Verification Audit (Nov 27 2026)"): every model result below reproduced; corrections are marked. CFD check added Dec 7, 2026 (steady RANS of the 6 in sub-scale nacelle, design log section 13): see "CFD check (Dec 7, 2026)" after the validation table.*
 
@@ -10,7 +10,7 @@ Nov 18, 2026 · first-principles BEMT study for the DARPA Lift 2028 tilt-duct po
 - **What the split does change is the RPM ratio and torque balance.** At equal RPM, the natural torque imbalance ranges from −142% to +107%. The trimmed RPM ratio (bottom/top) ranges from 0.64 to 1.41. This decides whether both motors can be identical and run at the same operating point, and whether the lower rotor stalls at the hub.
 - **Best case for thrust, efficiency and the combined score (same case for all three): A, top < bottom blades, top < bottom pitch, top > bottom chord.** Top rotor: 4 blades, 22.5°, 43.4 mm chord. Bottom rotor: 8 blades, 25.5°, 28.9 mm chord. It gives 87.1 lbf at 10 kW shaft, 7.21 kW shaft to hover at 70 lbf, duct-referenced FM 0.711 and 0.635 kW unloaded. It wins by only 0.3% over the next nine cases.
 - **Practical pick: A, top < bottom blades, top > bottom pitch, top > bottom chord.** Top: 4 blades, 25.5°, 43.4 mm. Bottom: 8 blades, 22.5°, 28.9 mm. It is 0.3% below the best, but it trims at an RPM ratio of 0.987 with almost no natural torque imbalance (−5%). Both motors can be the same part at the same RPM.
-  - *Dec 7, CFD at 6 in scale:* at the model's trimmed speeds the CFD top rotor makes 11% more thrust and 22% more torque than the model, and the bottom rotor 22% less thrust. If that holds at full size, torque balance needs the bottom rotor faster than the top (rough estimate k ≈ 1.05–1.10, not 0.987). The split between rotors is the least certain model output; the stand's measured trim ratio decides it.
+  - *Dec 7, CFD at 6 in scale:* at the model's trimmed speeds the CFD top rotor makes 11% more thrust and 22% more torque than the model, and the bottom rotor 22% less thrust. If that holds at full size, torque balance needs the bottom rotor faster than the top (rough estimate k ≈ 1.05–1.10, not 0.987). The split between rotors is the least certain model output; the stand's measured trim ratio decides it. *Dec 14:* 3D CFD with the v7 stand rotors (thin trailing edge, design log section 13) narrows the top rotor's torque excess to 12% and the rough estimate to k ≈ 1.045. The first stand campaign measures it directly (design log section 16, runs 1.1 and 2.3).
 - **Toroidal rotors don't pay off inside a duct.** Their main benefit, removing the tip vortex, is already mostly provided by a tight tip gap. Their extra drag and interference losses remain. The nominal penalty is 1–2.5% thrust at equal power. The pessimistic case, which matches the one quantitative toroidal dataset found, costs up to about 15% for toroidal/toroidal (13% for the best toroidal/toroidal case). No published data exists for toroidal rotors in a duct or in a coaxial stack.
   - *Superseded Nov 27:* "costs up to 13% for toroidal/toroidal" (that figure was the best D case, not the worst).
 - **Duct geometry matters far more than the rotor split.** In the model, lip radius 0.03D → 0.13D raises duct FM from 0.67 to 0.73 (+9%), and tip gap 3% R → 0.3% R raises it from 0.63 to 0.74 (+19%).
@@ -194,6 +194,11 @@ Not validation data: a model-to-model check at the 6 in sub-scale stand (s = 0.2
 - **Don't trust:** absolute power to better than about ±30%, or any ranking among cases within 2% of each other. *Dec 7:* also not the size of the lip penalty (CFD about 3× larger for a 0.03 D lip) or the thrust and torque split between top and bottom rotor (CFD differs by 11–22%).
 - **Check with CFD** (unsteady RANS or LES of the top 2–3 conventional cases and one toroidal-bottom case): lower-rotor hub stall and radial flow, duct lip separation and real duct thrust share, the effect of rotor spacing, loop-to-duct flow for toroidal rotors, and blade-passage thrust pulsation.
   - *Dec 7: partly done* at 6 in scale with steady RANS for the practical pick only: duct lip separation and real duct thrust share are covered for three ducts (above). Still open: full-size Reynolds number, unsteady effects, hub stall, spacing, toroidal rotors, other rotor pairs.
+  - *Dec 14:* the same steady RANS with the printable stand rotors (design log section 13): root fillets cost nothing measurable, and a thin trailing edge needs 3.5% less power than a 3.5%-of-chord one.
+- *Dec 14:* the first 6 in stand campaign (design log section 16) tests, at stand scale:
+  - bench test 4: lips 0.03 / 0.07 / 0.13 D and a 2% R gap;
+  - part of bench test 2: the speed ratio that balances torque, for six pairs;
+  - one conventional-against-toroidal pair (E/E).
 
 ## Bench tests that would confirm the top results
 

@@ -2,7 +2,7 @@
 
 > Public copy of the project document `claude/Pod Motor Selection Study.md`, as of Dec 14, 2026. Private links, local file paths and personal handles are removed.
 
-Nov 24, 2026 (revision 2: off-the-shelf only; corrections Nov 27 from the verification audit) · motor pick for the 20.5 in ducted coaxial pod (8 motors, 4 pods). Builds on "Pod Propulsion Design Log", "Dual-Rotor Ducted Fan Trade Study (108 cases)" and "DARPA Lift 2028 Tilt-Duct Study Verified Findings". Model runs: `claude/code/motor_req.py` (uses `coax_duct_model.py` unchanged). All model numbers below reproduced on Nov 27. *Dec 7: CFD note on the top/bottom torque split added (sections "Top versus bottom" and 2). Dec 13: circuit-course note (duty cycle) and a gross-weight warning (Recommendation, Thermal).*
+Nov 24, 2026 (revision 2: off-the-shelf only; corrections Nov 27 from the verification audit) · motor pick for the 20.5 in ducted coaxial pod (8 motors, 4 pods). Builds on "Pod Propulsion Design Log", "Dual-Rotor Ducted Fan Trade Study (108 cases)" and "DARPA Lift 2028 Tilt-Duct Study Verified Findings". Model runs: `claude/code/motor_req.py` (uses `coax_duct_model.py` unchanged). All model numbers below reproduced on Nov 27. *Dec 7: CFD note on the top/bottom torque split added (sections "Top versus bottom" and 2). Dec 13: circuit-course note (duty cycle) and a gross-weight warning (Recommendation, Thermal). Dec 14: v7 stand-rotor CFD and the stand test plan (section "Top versus bottom").*
 
 ## Revision 2 (Nov 24): off-the-shelf motors only
 
@@ -54,6 +54,10 @@ T-Motor publishes 180 s ratings; Hobbywing publishes a maximum current at 25 °C
 - At FM 0.80: headroom is 0.95–1.05×, which isn't enough.
 - So the mixed pair is worth it only if the bench shows hover torque close to the model.
 - *Dec 7, CFD of the 6 in sub-scale nacelle (design log section 13):* at the model's balanced speeds (k = 0.986) the CFD top rotor carries 22% more torque than the bottom (0.222 / 0.182 N·m scaled), not equal torque. If that holds at full size, equal torque needs the bottom rotor faster than the top (rough estimate k ≈ 1.05–1.10), and the top-heavy split that the mixed pair needs comes with less speed offset than the model's k ≈ 0.93. The bench gate should therefore record each rotor's torque and the trimmed k, not only the balanced torque. Fully turbulent RANS at Re 55–83k: a direction to check, not a number to size on.
+- *Dec 14 (design log sections 13 and 16):*
+  - The same CFD with the printable v7 stand rotors (thin trailing edge) narrows the top rotor's torque excess to 12%, and the rough balanced k to about 1.045.
+  - The first 6 in stand campaign measures the balanced k directly for A/B and five other pairs (runs 1.1, 2.3 and 4.1-4.6).
+  - The stand is not a substitute for this bench gate: hover torque at full size still needs the single-rotor bench.
 
 ### Bench decision gate (measured hover torque per rotor at 70 lbf, balanced)
 

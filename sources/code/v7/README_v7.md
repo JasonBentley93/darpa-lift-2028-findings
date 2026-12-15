@@ -26,6 +26,10 @@ Dec 13, 2026. Design log section 13, "Rotors v7".
 
 ## 3. Finish
 
+*Dec 14, first test campaign (design log section 16):* run the pair unsanded first (runs 2.1-2.2), then sand it and run it
+again (2.3 onward). Sand the v6 PETG HF rotors the same way before they run. Print the second A and B as spares. Every
+print file and its settings are in `DLC_6in_stand\DLC_6in_stand_print_package.zip` on the laptop.
+
 Sand both blade surfaces lightly along the chord (400 then 800 grit) until the layer steps are just gone, without rounding
 the leading edge and without sanding the last 15% of chord or the trailing edge. The macro prints the surfaces 0.025 mm
 proud (`SAND_ALLOWANCE_MM`, about half the 0.05 mm peak-to-valley step height) so a blade sanded down to the step valleys
