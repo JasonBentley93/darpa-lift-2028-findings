@@ -525,7 +525,7 @@
   {
    "title": "Sub-scale test stand",
    "link": "test-stand",
-   "note": "A static 6 in stand for comparing rotors and ducts against each other rather than measuring full-size efficiency. It is designed but not yet printed or tested.",
+   "note": "A static 6 in stand for comparing rotors and ducts against each other rather than measuring full-size efficiency. Designed; the first campaign's test plan and print package are ready (Dec 14), not yet printed or tested.",
    "columns": [
     "",
     "Value"
@@ -586,11 +586,13 @@
     {
      "cells": [
       "Configurations",
-      "6 ducts × 25 rotor pairs = 150"
+      "First campaign: 13 in 23 runs (full matrix 150)"
      ],
      "src": [
+      "log#16",
       "log#13"
-     ]
+     ],
+     "note": "The full matrix is 6 ducts × 25 rotor pairs; most of its comparisons fall below what the stand resolves."
     },
     {
      "cells": [
@@ -611,6 +613,26 @@
       "log#13"
      ],
      "note": "Keep the full-size lip at 0.07 D or larger."
+    },
+    {
+     "cells": [
+      "CFD, v7 against v6 rotors",
+      "−3.5% power at equal thrust (model −1.6%)"
+     ],
+     "src": [
+      "log#13"
+     ],
+     "note": "Thinner trailing edge; root fillets (v6 against v4) +0.5%, below resolution."
+    },
+    {
+     "cells": [
+      "Balanced speed ratio, v7 pair",
+      "CFD about 1.045, model 0.983"
+     ],
+     "src": [
+      "log#13"
+     ],
+     "note": "Rough CFD estimate (torque ∝ rpm²); the stand's first measurement settles it."
     }
    ]
   }
@@ -646,11 +668,11 @@
    "link": "open-items/decisions-waiting"
   },
   {
-   "text": "Print the v7 A/B stand rotors in PAHT-CF (one pair sanded, one not), build the 6 in stand and measure the rotor trim ratio, the check that separates the model from CFD.",
+   "text": "Print the stand parts (print package), design the frame and nacelle adapter, then run the 23-run first campaign: the speed ratio that balances torque is the check that separates the model from CFD.",
    "src": [
-    "log#13"
+    "log#16"
    ],
-   "link": "test-stand"
+   "link": "test-plan"
   }
  ]
 }

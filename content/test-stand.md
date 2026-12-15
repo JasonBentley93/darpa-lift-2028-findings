@@ -2,7 +2,7 @@
 
 The **sub-scale test stand** is a small static rig for comparing rotor and duct designs before any full-size hardware is built.{{log#13}} It holds one nacelle, about a third of full size, on a set of load cells and measures thrust, torque and electrical power. Because both designs in any comparison run on the same stand, most of the stand's own errors cancel, so it is built to answer "is A better than B, and by how much?" rather than to measure full-size efficiency. That absolute number still has to come from a single full-size ducted rotor on a bench.{{log#13}}
 
-The stand was designed between December 2 and 7, 2026. Its geometry was also simulated with computational fluid dynamics (CFD) before anything was printed, which produced the project's first independent check on the rotor model.{{log#13}} On December 13 its reference rotors were redesigned for a stiffer carbon-fibre-filled nylon, after a simulation of the printed blade surface showed that unsanded layer steps would distort the very measurement the stand is built to make.{{log#13}}{{>test-stand#rotors-v7-dec-13}}
+The stand was designed between December 2 and 7, 2026. Its geometry was also simulated with computational fluid dynamics (CFD) before anything was printed, which produced the project's first independent check on the rotor model.{{log#13}} On December 13 its reference rotors were redesigned for a stiffer carbon-fibre-filled nylon, after a simulation of the printed blade surface showed that unsanded layer steps would distort the very measurement the stand is built to make.{{log#13}}{{>test-stand#rotors-v7-dec-13}} Three-dimensional CFD of the new rotors on December 14 confirmed that their thinner trailing edge saves power, and the first test campaign was then cut from 150 configurations to 13, chosen for the effects the stand can actually resolve.{{log#13}}{{log#16}}{{>test-plan}}
 
 ## Scale and operating points
 
@@ -42,6 +42,8 @@ Five rotor designs, labelled A to E, are combined into 25 top-and-bottom pairs. 
 The rotor model expects every conventional pair to give nearly the same thrust for the same power, within about 1%, which is below what either the model or the stand can rank.{{log#13}}{{!res}} The more useful check is the speed ratio needed to balance the two rotors' torques: the model predicts it varies by about 30% across the pairs, from 0.81 to 1.09, and that is easy to measure.{{log#13}} The toroidal rotor is expected to lose 1–3% when paired with a conventional rotor and up to about 16% as a pair of two, large enough to show up clearly.{{log#13}}
 
 Each pair is trimmed at the unloaded-hover, loaded-hover and high-power points, and the reference pair A/B is repeated after every five pairs so that drift in the stand can be removed.{{log#13}}
+
+On December 14 the first campaign was reduced to 13 configurations in 23 runs: the reference pairs, the printed-surface check, the five duct variants and six rotor pairs. Most of the full matrix's comparisons fall below what the stand can resolve, and the reduced plan keeps those that change a full-size decision. The full matrix remains available. The schedule, expected results and print list are on the [test plan](#/test-plan) page.{{log#16}}{{>test-plan}}
 
 ## Rotors
 
@@ -248,7 +250,7 @@ The rotor model's change in hover power (a) and in the speed ratio at which the 
 
 Sanded, the v7 pair matches the design within what the model can resolve, so it is a faithful copy of the flight blades apart from its size.{{log#13}} Unsanded, it costs about as much power as unfinished flight blades, but it also moves the balanced speed ratio about five times as far. That ratio is the stand's main check on how the two rotors share the load, and the shift is about as large as the differences between rotor pairs that the stand is meant to measure.{{log#13}}{{>test-stand#test-matrix}} The reference rotors are therefore printed with 0.08 mm layers and sanded.{{log#13}} The underlying cause is scale: printed with the same layers, a blade a third of full size is about three and a half times rougher in proportion to its chord, and no layer height the printers offer closes that gap. At 0.16 mm the trailing-edge layers also drop out, which rules that option out, sanded or not.{{log#13}}{{v7study#printed-surface}}
 
-The usual way of modelling roughness in CFD, as an equivalent layer of sand grains on the wall, was also tried on the same section. It added only 11–24% drag, against about 56% from the steps drawn into the mesh, because the steps are a sizeable fraction of the boundary layer's thickness and act through their shape rather than as roughness. The three-dimensional CFD of the stand rotors, queued on the team's laptop, therefore compares the sanded v7 pair with v6 rather than trying to model the unsanded surface.{{log#13}}{{v7study#roughness-model}}{{queue7}}
+The usual way of modelling roughness in CFD, as an equivalent layer of sand grains on the wall, was also tried on the same section. It added only 11–24% drag, against about 56% from the steps drawn into the mesh, because the steps are a sizeable fraction of the boundary layer's thickness and act through their shape rather than as roughness. The three-dimensional CFD of the stand rotors, run on the team's laptop on December 14, therefore compared the sanded v7 pair with v6 rather than trying to model the unsanded surface.{{log#13}}{{v7study#roughness-model}}{{queue7}}{{>test-stand#3d-cfd-of-the-v7-and-v6-rotors-dec-14}}
 
 ### Strength in carbon-fibre nylon
 
@@ -269,7 +271,33 @@ The v7 macro was run in FreeCAD on December 13. Both rotors came out as single v
 
 ### Printing and finishing
 
-The rotors are printed solid with 0.08 mm layers in the blade region, from PAHT-CF dried beforehand, in a printer chamber at 45–60 °C, with support material only under the lower surfaces. The blades are then sanded along the chord until the steps are just gone, leaving the leading edge unrounded and the last 15% of the chord untouched, and finished like v6: bore reamed, tip diameter measured, balanced and proof-spun.{{log#13}}{{v7study#print-and-finish}}{{v7readme}} The first test proposed runs one sanded and one unsanded pair on the baseline duct, which would measure the effect of the printed surface directly.{{log#13}}{{v7study#suggested}}
+The rotors are printed solid with 0.08 mm layers in the blade region, from PAHT-CF dried beforehand, in a printer chamber at 45–60 °C, with support material only under the lower surfaces. The blades are then sanded along the chord until the steps are just gone, leaving the leading edge unrounded and the last 15% of the chord untouched, and finished like v6: bore reamed, tip diameter measured, balanced and proof-spun.{{log#13}}{{v7study#print-and-finish}}{{v7readme}} The test plan measures the effect of the printed surface directly by running the same pair first as printed and then again after sanding, so that no difference between two prints enters the comparison.{{log#16}}{{v7study#suggested}}{{>test-plan#reading-the-results}}
+
+## 3D CFD of the v7 and v6 rotors (Dec 14)
+
+On December 14 the v7 and v6 rotor pairs were run in the same three-dimensional CFD as the baseline duct in December, at the same speeds and with the same mesh settings. The baseline run had used the v4 rotors, which have neither root fillets nor the thin trailing edge.{{log#13}}{{v7study#3d-cfd-in-the-d0-nacelle-run-dec-14}} The comparison separates two changes: the root fillets added in v6, and the thinner trailing edge of v7.{{log#13}}
+
+| Rotors | Total thrust | Top / bottom rotor torque | Shaft power | Power at the baseline's thrust |
+|---|---|---|---|---|
+| v4 (baseline run, Dec 7) | 25.63 N | 0.222 / 0.182 N·m | 640 W | — |
+| v6, root fillets | 25.72 N | 0.219 / 0.189 N·m | 646 W | +0.5% |
+| v7, thin trailing edge | 25.87 N | 0.210 / 0.187 N·m | 629 W | −3.0% |
+
+Source: {{log#13}}{{v7study#3d-cfd-in-the-d0-nacelle-run-dec-14}}{{cfdvariants}}
+
+![CFD force comparison of the v4, v6 and v7 rotors](assets/img/v7/cfd_rotor_variants_D0_V6_V7.png)
+
+Total thrust (a) and shaft power (b) through each run, with the iterations averaged shaded, and (c) the change each step makes, with the rotor model's prediction for the trailing edge as diamonds.{{log#13}}{{cfdvariants}}
+
+**Root fillets.** The fillets cost about 0.5% of power at equal thrust, which is within what the model can resolve, so they are aerodynamically free.{{log#13}}{{!res}} They thicken only the slowest-moving tenth of the blade.
+
+**Trailing edge.** The thinner trailing edge of v7 saves about 3.5% of power at equal thrust compared with v6, mostly on the top rotor. The rotor model, built from a two-dimensional simulation of one blade section, predicted 1.6%.{{log#13}} The two agree on the direction, but the three-dimensional mesh is too coarse to settle the size. Its cells at the blade surface are 0.31 mm across, so the v6 trailing edge is only one or two cells thick and the v7 edge less than one. The effect is therefore taken as 1.6–3.5%.{{log#13}}
+
+**Torque split.** With the v7 rotors the top rotor carries 12% more torque than the bottom at the model's balance speeds, against 22% with the v4 rotors. To balance the torques the bottom rotor would have to run about 4.5% faster than the top, against about 2% slower in the model.{{log#13}} This rough estimate assumes each rotor's torque grows with the square of its speed. The 6% gap between the two is the clearest thing the stand can check.{{>test-plan#reading-the-results}}
+
+**Consequence for testing.** Because the trailing edge alone shifts power by more than the differences between rotor designs, the comparisons between designs on the stand are made within the v6 family. All of those rotors share the same edge, and the v7 pair is kept for the speed-ratio, finish and duct runs.{{log#16}}{{>test-plan#rotors-and-finish}}
+
+The run has the same limits as the December 7 CFD: steady, fully turbulent, a single mesh and the stand's low Reynolds number. Its total thrust is 3% below the rotor model's, and its power at the model's thrust 3% above.{{log#13}}
 
 ## What a 6 in stand costs in fidelity
 

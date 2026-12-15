@@ -90,7 +90,7 @@ No battery on the market matches the 6 kW per kilogram assumed in that budget. T
 
 ### Sub-scale stand
 
-Because building and testing a full-size pod is expensive, the team designed a 6 in model of one pod, about 0.29 times full size, to compare designs against each other on a bench. The model spins its blades at the same tip speed as the full-size pod, so the airflow and blade stresses are similar, and it sits on a load-cell stand that measures its thrust and torque without flying.{{>test-stand#scale-and-operating-points}} The pod is built from interchangeable parts, so 5 rotor designs can be tried in 25 top-and-bottom pairings, each with 6 different duct shapes, 150 combinations in all.{{>test-stand#nacelle-and-duct-variants}} It uses two small Hobbywing XRotor 2807 motors, chosen as scaled-down counterparts of the flight motors, and its rotors and ducts are 3D-printed.{{>test-stand#motor-and-controller}}
+Because building and testing a full-size pod is expensive, the team designed a 6 in model of one pod, about 0.29 times full size, to compare designs against each other on a bench. The model spins its blades at the same tip speed as the full-size pod, so the airflow and blade stresses are similar, and it sits on a load-cell stand that measures its thrust and torque without flying.{{>test-stand#scale-and-operating-points}} The pod is built from interchangeable parts, so 5 rotor designs can be tried in 25 top-and-bottom pairings, each with 6 different duct shapes, 150 combinations in all.{{>test-stand#nacelle-and-duct-variants}} The first test campaign runs 13 of them, chosen for the effects the stand can resolve and that matter at full size: how the two rotors share torque, the printed blade surface, the inlet lip and the tip gap.{{>test-plan}} It uses two small Hobbywing XRotor 2807 motors, chosen as scaled-down counterparts of the flight motors, and its rotors and ducts are 3D-printed.{{>test-stand#motor-and-controller}}
 
 Because the printed rotors spin at full-size tip speed, they were checked with a structural analysis before printing. The blades are lightly loaded, but the corner where each blade root met the hub was close to the strength of the printed plastic on the bottom rotor, whose blade roots sit on a thin motor-pocket wall.{{>test-stand#structural-analysis-dec-7}} The roots were therefore given fillets that widen each blade smoothly into the hub; they halve the peak stress, so the rotors can run the whole test range.{{>test-stand#rotor-root-fillets-dec-8}}
 
@@ -99,6 +99,8 @@ In December the reference pair of test rotors was redesigned in a stiffer carbon
 ![The v7 stand rotors in FreeCAD](assets/img/v7/rotor_renders.png)
 
 The redesigned stand rotors, the 4-blade top rotor and the 8-blade bottom rotor, with close-ups of a blade root and of a blade tip; the trailing edge at the tip is about 0.13 mm thick.{{>test-stand#rotors-v7-dec-13}}
+
+A three-dimensional simulation of the redesigned rotors in the stand's duct found that their thinner trailing edge saves about 3.5% of power, against 1.6% predicted, while the root fillets cost nothing measurable. It also found that with these rotors the bottom rotor would have to spin about 4.5% faster than the top to balance their torques, where the rotor model expects it slightly slower, a difference the stand can measure directly.{{>test-stand#3d-cfd-of-the-v7-and-v6-rotors-dec-14}}{{>test-plan#reading-the-results}}
 
 ### Simulation
 
@@ -128,6 +130,7 @@ Flow along the inside of the duct just below the inlet lip, for the baseline lip
 - [Vehicle concept](#/vehicle)
 - [Circuit course design](#/circuit-design)
 - [Pod propulsion baseline](#/pod-baseline)
+- [Test plan](#/test-plan)
 - [Rotor trade study](#/rotor-trade)
 - [Motor selection](#/motor)
 - [Sub-scale test stand](#/test-stand)
