@@ -1,6 +1,6 @@
 # Decision History
 
-The **decision history** traces how the design reached its present state, from the first sizing conversations in mid-November 2026 to the circuit-course design and the redesigned stand rotors of December 13. Values that later work replaced are kept at the end of the page, alongside the reason they changed.
+The **decision history** traces how the design reached its present state, from the first sizing conversations in mid-November 2026 to the circuit-course design, the redesigned stand rotors of December 13 and the first stand test plan of December 14. Values that later work replaced are kept at the end of the page, alongside the reason they changed.
 
 ## Early sizing (Nov 15–19)
 
@@ -46,6 +46,12 @@ Later on December 13 the team asked for the stand's reference rotors, A and B, t
 
 The same work simulated the printed surface itself. The layer steps would move the stand's balanced speed ratio about as far as the differences the stand is meant to measure, so the reference rotors are to be printed with 0.08 mm layers and sanded. Full-size flight blades printed flat would lose about 4% of hover power to the same steps, so a surface finish was added to the flight-blade plan.{{log#13}}{{log#7}}{{>test-stand#what-it-means-for-the-stand}} The v7 macro was run in FreeCAD that evening and produced valid parts.{{log#13}}
 
+## Stand rotor CFD and test plan (Dec 14)
+
+On December 14 the v7 and v6 stand rotor pairs were run in three-dimensional CFD in the stand's baseline duct.{{log#13}} The thinner v7 trailing edge saved about 3.5% of power, against 1.6% in the rotor model. The v6 root fillets cost nothing measurable. With the v7 rotors the bottom rotor would need to run about 4.5% faster than the top to balance their torques.{{>test-stand#3d-cfd-of-the-v7-and-v6-rotors-dec-14}}
+
+Because the trailing edge alone moves power by more than the differences between rotor designs, mixing the v7 reference pair with the older C and D rotors would have blurred the comparisons between designs.{{log#13}} The team then adopted a first test campaign of 13 configurations in 23 runs in place of the 150-configuration matrix. Comparisons between rotor designs are made among the PETG v6 rotors, which share one trailing edge, and the v7 pair is kept for the speed-ratio, finish and duct runs.{{log#16}}{{>test-plan}} All the parts for the campaign were collected into one print package.{{log#16}}
+
 ## First motor recommendation
 
 {{superseded 2026-11-24}} The first motor study recommended the T-Motor U13 II frame on both rotors with a custom winding of about KV95 for a 24-cell battery. It was the only catalogue frame found that fit the 103 mm hub and reached hover torque, but none of its stock windings could reach the required control speed late in the battery's discharge, so a custom winding was essential.{{motor#superseded-first-recommendation}} Eight of them would have weighed 7.9 kg, 1.3 kg over budget, and the bench plan called for a 7-minute hover run, later corrected to 15 minutes. The recommendation lapsed when custom windings were ruled out.{{log#10}}{{>motor#proposed-motor}}
@@ -60,6 +66,10 @@ The later rounds corrected the course and the rules. A 2026 lap is out and back,
 
 | Date | Item | Earlier value | Current value | Why it changed |
 |---|---|---|---|---|
+| Dec 14 | First stand campaign | 6 ducts × 25 rotor pairs = 150 configurations, about 180 runs | 13 configurations in 23 runs | most pair differences are below what the stand resolves {{log#16}} |
+| Dec 14 | First printed-surface test | one sanded and one unsanded v7 pair | the same v7 pair run as printed, then sanded | leaves out differences between two prints {{log#16}} |
+| Dec 14 | Balanced speed ratio expected from CFD | about 1.05–1.10 (v4 rotors) | about 1.045 (v7 rotors) | thin trailing edge moves torque off the top rotor {{log#13}} |
+| Dec 14 | Stand rotors C and D | to be compared with the v7 A/B pair | compared within the v6 PETG family, with a v6 A/B reference | the trailing edge alone changes power by 1.6–3.5% {{log#16}} |
 | Dec 13 | Stand rotors A and B | v6 in PETG HF for a 0.2 mm nozzle; 22.4 / 21.6 g | v7 in PAHT-CF through a 0.4 mm hardened nozzle, sanded; 18.3 / 17.6 g | stiffer, stronger material; blade shape unchanged {{log#13}} |
 | Dec 13 | Stand rotor trailing edge (A and B) | 3.5% of chord, 0.25–0.61 mm | one bead per layer, 1.15 × 0.34 mm × sin(pitch): 0.12–0.32 mm | thinnest edge a 0.4 mm nozzle prints; sanded, within 0.2% of the design's hover power {{log#13}} |
 | Dec 13 | First v7 trailing edge | 0.40 mm, one bead across the edge | one bead per layer (above) | 0.40 mm cost 28% (A) and 45% (B) more section drag and 2.7% more hover power {{log#13}} |
