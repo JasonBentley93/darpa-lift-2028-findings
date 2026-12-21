@@ -20,7 +20,7 @@ DARPA has not yet published the full 2028 rules, so the design follows the 2026 
 | Rule | 2026 (DLC-1) | 2028 (announced) | What it means for the design |
 |---|---|---|---|
 | Aircraft weight | under 55 lb, including batteries | under 55 lb, excluding only the authorized payload | A hard cap on everything except the payload plates |
-| Minimum payload | 110 lb | 220 lb; payload-to-weight must exceed 4:1 | At least 4:1 payload to aircraft weight; DARPA expects up to about 6:1 |
+| Minimum payload | 110 lb | 220 lb; payload-to-weight must exceed 4:1 | At least 4:1 payload to aircraft weight (the requirement); DARPA says up to about 6:1 may be possible |
 | Payload plates | cast-iron plates of 2.5–45 lb | only Barbell Standard cast-iron Olympic plates, provided by DARPA | The payload mount is designed around Olympic plates |
 | Score | Payload ÷ aircraft weight | Assumed the same | Weight matters far more than speed |
 | Course | 4 nmi loaded, 1 nmi unloaded, in a 100 × 1,100 ft lane | A continuous 10 nmi circuit: 8 nmi loaded, payload deposited, 2 nmi unloaded; turns of no more than about 15° of bank | Gentle turns favour cruising on the wing; the turn radius is not yet published |
@@ -35,7 +35,7 @@ Because the payload plates must be carried at one point and cannot be used as st
 
 ## DARPA's December 17 announcement
 
-On December 17, 2026, DARPA announced $13 million in prizes for the 2028 challenge, twice the prize pool of 2026, and restated the main requirements in more detail.{{log#dlc-2-announcement}} The aircraft must weigh under 55 lb counting everything except the payload itself, so the payload mount and any fairing around the plates count toward the limit, as the design already assumed.{{log#dlc-2-announcement}} DARPA asks competitors to exceed a 4 to 1 ratio of payload to aircraft weight and says the ratio could reach about 6 to 1 on the strength of what the 2026 aircraft showed. At the 225 lb design payload a 6 to 1 aircraft would weigh only 37.5 lb, which makes the design's weight problem more pressing rather than less.{{log#dlc-2-announcement}}
+On December 17, 2026, DARPA announced $13 million in prizes for the 2028 challenge, twice the prize pool of 2026, and restated the main requirements in more detail.{{log#dlc-2-announcement}} The aircraft must weigh under 55 lb counting everything except the payload itself, so the payload mount and any fairing around the plates count toward the limit, as the design already assumed.{{log#dlc-2-announcement}} The requirement is a ratio of payload to aircraft weight above 4 to 1. DARPA adds that ratios up to about 6 to 1 may be possible, judging by what the 2026 aircraft showed, but that is not a requirement. At the 225 lb design payload a 6 to 1 aircraft would weigh only 37.5 lb, which makes the design's weight problem more pressing rather than less.{{log#dlc-2-announcement}}
 
 The payload is now specified as Barbell Standard cast-iron Olympic plates provided by DARPA, so the mount can be designed around a known plate with a 2 in centre hole.{{log#dlc-2-announcement}} Dropping components or spent batteries in flight is prohibited, which the 2026 rules had allowed for spent batteries; the design was never planned around it, since one battery flies both legs.{{log#dlc-2-announcement}}{{vf#corrections-log}} The course is still described as a continuous loop of 10 nautical miles, 8 loaded and 2 unloaded, with no layout or turn radius yet, and team applications open in 2027.{{log#dlc-2-announcement}}{{!course}}
 
