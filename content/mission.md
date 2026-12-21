@@ -15,20 +15,33 @@ The split of 8 loaded and 2 unloaded nautical miles comes from DARPA's preview o
 
 ## Rules baseline
 
-DARPA has not yet published the full 2028 rules, so the design follows the 2026 rules (known as DLC-1) wherever the 2028 preview does not say otherwise.{{vf#rules-baseline}} The most important of them for the design are the weight cap and the scoring, because together they decide how much every component is worth.
+DARPA has not yet published the full 2028 rules, so the design follows the 2026 rules (known as DLC-1) wherever DARPA's announcements for 2028 do not say otherwise.{{vf#rules-baseline}} DARPA plans to release draft rules on a rolling basis from January 2027.{{log#dlc-2-announcement}} The most important of them for the design are the weight cap and the scoring, because together they decide how much every component is worth.
 
 | Rule | 2026 (DLC-1) | 2028 (announced) | What it means for the design |
 |---|---|---|---|
-| Aircraft weight | under 55 lb, including batteries | under 55 lb | A hard cap on everything except the payload plates |
-| Minimum payload | 110 lb | 220 lb | At least 4:1 payload to aircraft weight |
+| Aircraft weight | under 55 lb, including batteries | under 55 lb, excluding only the authorized payload | A hard cap on everything except the payload plates |
+| Minimum payload | 110 lb | 220 lb; payload-to-weight must exceed 4:1 | At least 4:1 payload to aircraft weight; DARPA expects up to about 6:1 |
+| Payload plates | cast-iron plates of 2.5–45 lb | only Barbell Standard cast-iron Olympic plates, provided by DARPA | The payload mount is designed around Olympic plates |
 | Score | Payload ÷ aircraft weight | Assumed the same | Weight matters far more than speed |
 | Course | 4 nmi loaded, 1 nmi unloaded, in a 100 × 1,100 ft lane | A continuous 10 nmi circuit: 8 nmi loaded, payload deposited, 2 nmi unloaded; turns of no more than about 15° of bank | Gentle turns favour cruising on the wing; the turn radius is not yet published |
 | Takeoff and landing | Vertical, no rolling starts | Assumed the same | The aircraft must hover at full weight |
 | Altitude | 150 ft ± 50 ft | Assumed the same | — |
+| Dropping parts in flight | spent batteries may be dropped, slowly and marked | prohibited, for components and spent power sources alike | One battery is carried for both legs, as already planned |
+| Prizes | — | $13 million in all | — |
 
-Source: {{vf#rules-baseline}}{{rules}}{{log#14}}
+Source: {{vf#rules-baseline}}{{rules}}{{log#14}}{{log#dlc-2-announcement}}
 
 Because the payload plates must be carried at one point and cannot be used as structure, any fairing or mount around them counts toward the aircraft's 55 lb.{{vf#rules-baseline}}
+
+## DARPA's December 17 announcement
+
+On December 17, 2026, DARPA announced $13 million in prizes for the 2028 challenge, twice the prize pool of 2026, and restated the main requirements in more detail.{{log#dlc-2-announcement}} The aircraft must weigh under 55 lb counting everything except the payload itself, so the payload mount and any fairing around the plates count toward the limit, as the design already assumed.{{log#dlc-2-announcement}} DARPA asks competitors to exceed a 4 to 1 ratio of payload to aircraft weight and says the ratio could reach about 6 to 1 on the strength of what the 2026 aircraft showed. At the 225 lb design payload a 6 to 1 aircraft would weigh only 37.5 lb, which makes the design's weight problem more pressing rather than less.{{log#dlc-2-announcement}}
+
+The payload is now specified as Barbell Standard cast-iron Olympic plates provided by DARPA, so the mount can be designed around a known plate with a 2 in centre hole.{{log#dlc-2-announcement}} Dropping components or spent batteries in flight is prohibited, which the 2026 rules had allowed for spent batteries; the design was never planned around it, since one battery flies both legs.{{log#dlc-2-announcement}}{{vf#corrections-log}} The course is still described as a continuous loop of 10 nautical miles, 8 loaded and 2 unloaded, with no layout or turn radius yet, and team applications open in 2027.{{log#dlc-2-announcement}}{{!course}}
+
+## Lessons from the 2026 teams
+
+In December 2026 DARPA also published a collection of lessons from the 2026 teams, which gives their own views rather than DARPA's.{{log#dlc-2-announcement}} Several of them bear on this design. Teams found autopilot and altitude hold essentially mandatory, because flying by hand could not keep an aircraft inside the course, and they found compasses unreliable, suggesting satellite navigation for heading instead; with about 1,100 A flowing to the motors at hover power, this aircraft is likely to disturb a compass too.{{log#dlc-2-announcement}} Light aircraft were hardest to control when empty. That points to the unloaded leg: without the payload, the pods run at about a fifth of their loaded thrust and the wing carries about a fifth of its loaded weight per square metre, so the same gust moves the empty aircraft about five times as hard.{{log#dlc-2-announcement}} Teams also warned that high-end battery cells, Amprius by name, can sell out months before an event, which matters because the baseline battery uses Amprius cells.{{log#dlc-2-announcement}}{{>circuit-design#battery}}
 
 ## Design load and gross weight
 
@@ -79,7 +92,7 @@ Single-rotor aircraft took two of the three podium places. Their large rotors sp
 
 ## Scoring and other DLC-1 rules
 
-Each aircraft is scored on the largest payload it carries divided by its own weight, including its batteries; ties go to the fastest time.{{rules#5}} The payload is made of standard cast-iron weight plates from 2.5 to 45 lb, held together at one point.{{rules#4}} Teams get two 90-minute flight windows with unlimited attempts, so a design can be flown conservatively and retried.{{rules#5}}
+Each aircraft is scored on the largest payload it carries divided by its own weight, including its batteries; ties go to the fastest time.{{rules#5}} DARPA has not yet given a scoring formula for 2028 beyond the payload-to-weight ratio.{{log#dlc-2-announcement}} The payload is made of standard cast-iron weight plates from 2.5 to 45 lb, held together at one point.{{rules#4}} For 2028 DARPA will supply Barbell Standard Olympic plates.{{log#dlc-2-announcement}} Teams get two 90-minute flight windows with unlimited attempts, so a design can be flown conservatively and retried.{{rules#5}}
 
 The aircraft must be flown by a pilot with an FAA Part 107 certificate, carry Remote ID and a kill switch, and be registered with the FAA.{{rules#2}}{{rules#3}}{{rules#6}} Because the loaded aircraft weighs far more than 55 lb, it needs a waiver to fly; DARPA holds that waiver and extends it to the selected teams.{{rules#3}}
 

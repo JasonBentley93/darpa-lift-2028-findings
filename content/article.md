@@ -40,7 +40,7 @@ The concept combines the hovering ability of a quadcopter with the efficiency of
 
 ## Background
 
-DARPA's Lift Challenge scores each aircraft on its payload divided by its own weight, which pushes teams toward very light airframes rather than fast ones.{{>mission#scoring-and-other-dlc-1-rules}} In the 2026 event the winner was a conventional electric helicopter that carried 112.4 lb on a 29.3 lb airframe, a ratio of 3.84 to 1. No team reached 4 to 1, the ratio that a 55 lb aircraft now needs.{{>mission#2026-results}} The 2028 event raises the bar further: it doubles the minimum payload to 220 lb and stretches the course to 10 nautical miles, 8 of them loaded.{{>mission#rules-baseline}}
+DARPA's Lift Challenge scores each aircraft on its payload divided by its own weight, which pushes teams toward very light airframes rather than fast ones.{{>mission#scoring-and-other-dlc-1-rules}} In the 2026 event the winner was a conventional electric helicopter that carried 112.4 lb on a 29.3 lb airframe, a ratio of 3.84 to 1. No team reached 4 to 1, the ratio that a 55 lb aircraft now needs.{{>mission#2026-results}} The 2028 event raises the bar further: it doubles the minimum payload to 220 lb and stretches the course to 10 nautical miles, 8 of them loaded.{{>mission#rules-baseline}} DARPA has put $13 million in prizes on it and expects the best aircraft to reach about 6 to 1.{{>mission#darpa-s-december-17-announcement}}
 
 The team sizes the aircraft for a 225 lb payload, slightly above the minimum. Together with the 55 lb aircraft that gives a gross weight of 280 lb, so each of the four pods has to produce about 70 lbf (311 N) of thrust to hover.{{>mission#design-load-and-gross-weight}}{{!gross}}
 
@@ -121,7 +121,8 @@ Flow along the inside of the duct just below the inlet lip, for the baseline lip
 - **The 2028 course.** DARPA has said it will be a circuit with gentle turns, but not how tight they are; the turn radius decides the wing area and the battery.{{>open-items#decisions-waiting}}{{>circuit-design}}
 - **Battery.** If Rincell's high-power cell can hold its pulse rating for a full takeoff and the course's turns are wide, the battery could drop from 11.6 to 7.9 kg.{{>circuit-design#lighter-options}}
 - **Full-size efficiency.** A bench test of one full-size ducted rotor would measure the real hover efficiency and motor torque, and replace the assumed 80%.{{>motor#bench-decision-gate}}
-- **Thrust margin.** The aircraft needs spare thrust to handle gusts and turns, and how much is still to be worked out from a flight simulation.{{>open-items#decisions-waiting}}
+- **Thrust margin.** The aircraft needs spare thrust to handle gusts and turns, and how much is still to be worked out from a flight simulation, which is also to cover the lightly loaded empty aircraft that 2026 teams found hardest to control.{{>open-items#decisions-waiting}}{{>mission#lessons-from-the-2026-teams}}
+- **The 2028 rules.** DARPA will release draft rules from January 2027; until then the design follows the 2026 rules where DARPA has said nothing else.{{>mission#rules-baseline}}
 - **Ducts or open rotors.** Because open rotors come in under the weight limit on paper, the team still has to decide whether to keep the ducts.{{>open-items#decisions-waiting}}
 
 ## See also
