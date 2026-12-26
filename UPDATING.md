@@ -50,6 +50,7 @@ Every tag becomes a numbered footnote, `[1]`, and is listed under **References**
 | Alias | Document |
 |---|---|
 | `log` | Pod Propulsion Design Log |
+| `standdoc` | Low-cost 6 in stand: design and bill of materials |
 | `trade` | Dual-rotor trade study |
 | `vf` | Verified findings |
 | `audit` | Verification audit |

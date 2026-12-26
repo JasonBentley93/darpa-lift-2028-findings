@@ -30,11 +30,12 @@ Every rotor is sanded the same way before it runs: 400 then 800 grit along the c
 **Motor check.** Before the duct cores are printed, a real Hobbywing XRotor 2807 motor is measured: its height, base, lead exit and screw depth. The cores were drawn around the catalogue dimensions.{{log#16}}
 
 **Stand calibration.**{{log#16}}
-- **Load cells:** calibrated with hanging weights.
+- **Strength:** the finished stand loaded with hanging weights before any rotor spins on it.{{standdoc#stress-tests}}
+- **Load cells:** all four calibrated together with hanging weights and a lever.{{standdoc#loads-and-resolution}}
 - **Motors:** each motor's torque per amp calibrated on a separate bench.
 - **Frame:** tap-tested so that test points stay away from its natural frequencies.
-- **Rotors:** each one balanced.
-- **Ducts:** each core's bore measured, so the real tip gap is known for every run.
+- **Rotors:** each one balanced to about 0.1 g·mm.{{log#13}}
+- **Ducts:** each core's bore measured, so the real tip gap is known for every run, and the rotor tips sanded to fit.
 
 **Proof spins.** Every rotor is proof-spun behind a shield at 1.2 times the highest speed it will run. The model puts those speeds at 14,528–17,546 rpm, so the proof speeds are 17,430–21,060 rpm.{{log#16}} If the hover efficiency is as low as the sizing assumption, real speeds may be up to about 9.5% higher. Each proof speed is therefore reset after the first measured runs.{{log#16}}{{!fm}}
 
@@ -104,7 +105,7 @@ The unloaded-hover point is run every time, but at the stand's small size its bl
 
 ## Printing the stand
 
-All 22 parts for the campaign are collected in one print package:{{log#16}}
+The 22 rotor and duct parts for the campaign are collected in one print package:{{log#16}}
 - **2 v7 rotors**, printed twice each so that there is a spare;
 - **10 v6 rotors**;
 - **10 duct parts:** two pairs of core halves, three inlet lips and three exit diffusers.
@@ -116,17 +117,18 @@ They are sorted into folders by printer setup, each with its settings and after-
 | v7 rotors | PAHT-CF, 0.4 mm hardened nozzle, heated chamber | A top, B bottom (2 each) |
 | v6 rotors | PETG HF, 0.2 mm nozzle | A–E, top and bottom of each |
 | Duct | PETG, 0.4 mm nozzle, no supports | baseline and wide-gap cores, lips D0, L1, L3, diffusers D0, X0, X2 |
+| Stand brackets | PETG, 0.4 mm nozzle, solid, no supports | 2 ear brackets, 2 corner blocks, right and left post clamps |
 
 Source: {{log#16}}
 
 They are printed in the order of the test phases:{{log#16}}
-1. the baseline duct;
+1. the stand brackets and the baseline duct;
 2. the v6 reference pair;
 3. the v7 pair;
 4. the other lips, diffusers and the wide-gap core;
 5. the remaining v6 rotors.
 
-The stand's frame, the bracket that holds the nacelle and the load-cell mounts are not designed yet, so they are not in the package.{{log#16}}{{>open-items#work-to-do}}
+The six stand brackets and the four duct cores were designed or changed after the package was made, so they replace or join its files.{{log#16}}{{>test-stand#low-cost-stand-dec-25}} Their print files are in the repository, for [the brackets](https://github.com/JasonBentley93/darpa-lift-2028-findings/tree/main/sources/cad/stand) and as the [nacelle macro](#/source/nacellemacro) for the cores. The full shopping list is in the [stand document](#/source/standdoc).{{standdoc#bill-of-materials}}
 
 ## See also
 

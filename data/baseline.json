@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-14",
+ "as_of": "2026-12-25",
  "status": {
   "text": "On the circuit course DARPA described for 2028, the circuit design CD-1 (same pods, 2.75 m² wing, 11.6 kg silicon-anode battery) weighs about 85.5 lb against the 55 lb limit, about 30.5 lb over.",
   "src": [
@@ -525,7 +525,7 @@
   {
    "title": "Sub-scale test stand",
    "link": "test-stand",
-   "note": "A static 6 in stand for comparing rotors and ducts against each other rather than measuring full-size efficiency. Designed; the first campaign's test plan and print package are ready (Dec 14), not yet printed or tested.",
+   "note": "A static 6 in stand for comparing rotors and ducts against each other rather than measuring full-size efficiency. Designed, with a test plan, a print package (Dec 14) and a bill of materials (Dec 25); not yet built or tested.",
    "columns": [
     "",
     "Value"
@@ -548,6 +548,16 @@
      "src": [
       "log#13"
      ]
+    },
+    {
+     "cells": [
+      "Fixture",
+      "Printed brackets, two 5 kg and two 2 kg bar load cells, 2020 extrusion; nothing machined"
+     ],
+     "src": [
+      "standdoc#load-path"
+     ],
+     "note": "About $253 for the stand and fasteners, $773 with motors, power and filament."
     },
     {
      "cells": [
@@ -668,7 +678,7 @@
    "link": "open-items/decisions-waiting"
   },
   {
-   "text": "Print the stand parts (print package), design the frame and nacelle adapter, then run the 23-run first campaign: the speed ratio that balances torque is the check that separates the model from CFD.",
+   "text": "Buy and measure one motor and one load cell of each size, choose the PETG for the duct cores, print the stand brackets and baseline duct, then run the 23-run first campaign: the speed ratio that balances torque is the check that separates the model from CFD.",
    "src": [
     "log#16"
    ],

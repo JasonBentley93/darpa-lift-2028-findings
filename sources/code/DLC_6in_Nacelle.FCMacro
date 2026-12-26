@@ -8,11 +8,20 @@
 #   lip       bolts on top of the core: semicircular nose radius 0.03 D (L1), 0.07 D (D0 baseline), 0.13 D (L3).
 #   diffuser  bolts under the core: 60 mm long, exit area ratio 1.00 (X0), 1.10 (D0 baseline), 1.25 (X2).
 # Duct configurations tested: D0, L1, L3, X0, X2, G2 (one change from D0 each) -> 6 ducts x 25 rotor pairs.
-# Printer: Bambu Lab P1S (256 mm cube). PETG (PETG HF / PETG Basic), 0.4 mm nozzle, no supports needed:
+# Printer: Bambu Lab P1S (256 mm cube). PETG (cores: not the 2026 PETG Basic, see log section 13 "Low-cost stand"), 0.4 mm nozzle, no supports needed:
 # every part prints with its mating face on the bed.
 # Outputs: Documents/DLC_6in_stand/nacelle/ -> DLC_6in_Nacelle.FCStd, a STEP per part (as installed,
 # z = 0 at the motor mid-plane, thrust +Z) and an STL per part in print orientation, build_report.txt.
 # Units: mm, degrees. Edit the parameters below and run again to regenerate.
+# Dec 20, 2026 strut redesign (design log section 13, "Strut FEA"): the lead window no longer cuts through a strut root.
+#   Each strut root sits in a boss (BOSS_*) that encloses the window, the window starts above the motor plate
+#   (WIN_Z0 = T_PLATE), and the struts are 26 mm deep (STRUT_CHORD, was 22). FEA in PETG HF at full throttle
+#   (0.383 N.m, 13.2 N per rotor): motor-axis deflection 0.98 -> 0.14 mm axial and 0.68 -> 0.02 mm sideways (top half).
+#   Old values: STRUT_CHORD = 22.0, no boss, window from z = -1 (cut through the plate and the strut root).
+# Dec 25, 2026 mounting ears (design log section 13, "Low-cost stand"): the joint flange of every core half has two flat
+#   ears (EAR_*) at 90 and 270 deg, midway clear of the lead exits at 0 and 120 deg. The printed load-cell brackets of the
+#   stand bolt to them, so the separate adapter ring and yoke are gone and no part of the stand is machined. The bore, struts,
+#   motor seats, lips and diffusers are unchanged, and old and new lips and diffusers fit both.
 import math
 import os
 
@@ -42,16 +51,25 @@ CENTRE_HOLE_D = 10.0               # clearance for the shaft end / circlip under
 
 # ---------------------------------------------------------------- struts and wiring
 STRUT_ANG = (0.0, 120.0, 240.0)
-STRUT_CHORD = 22.0                 # axial, centred on z = 0 (each half carries 11 mm)
+STRUT_CHORD = 26.0                 # axial, centred on z = 0 (each half carries 13 mm); was 22.0 before Dec 20
 STRUT_T = 7.0                      # tangential thickness (elliptical section)
 CH_W, CH_H = 3.0, 4.0              # lead channel per half on the joint face; both halves -> 3 x 8 mm (3 x 18 AWG stacked)
 CH_ANG = (0.0, 120.0)              # strut 0 carries the top motor's leads, strut 120 the bottom motor's
 WIN_W, WIN_H = 16.0, 12.0          # window in the shell where the motor leads leave the base (+-26 deg of clocking)
 WIN_R = (15.5, 21.5)
+WIN_Z0 = T_PLATE                   # window starts on top of the motor plate (was -1: it cut the plate and severed the strut root)
+BOSS_W, BOSS_Z = 21.0, 14.0        # strut-root boss on every strut: 21 mm wide x 14 mm tall at the shell (encloses the 16 mm window)
+BOSS_R1, BOSS_R2 = 24.0, 36.0      # full width out to r 24, then tapering into the strut by r 36
 
 # ---------------------------------------------------------------- flanges and fasteners
-JF_R, JF_T = 94.0, 6.0             # joint flange (halves bolt together here; the stand bracket bolts here too)
+JF_R, JF_T = 94.0, 6.0             # joint flange (halves bolt together here; the stand bolts to the ears)
 JB_R, JB_D = 88.0, 4.4             # 6 x M4 through bolts at 30 + 60k deg
+EAR_ANG = (90.0, 270.0)            # mounting ears, level when the stand holds the duct (leads leave at 0 deg = up or down, and 120 deg)
+EAR_R1, EAR_R2 = 82.0, 118.0       # ear from inside the flange out to r 118: 236 mm across, inside the 256 mm bed
+EAR_W, EAR_C = 72.0, 6.0           # ear width (tangential) and corner radius; thickness = JF_T per half, 12 mm as assembled
+EH_R, EH_S, EH_D = 108.0, 28.0, 4.4  # 2 x M4 through bolts per ear at r 108 along the ear's axis, +-28 mm to each side
+RIB_S, RIB_T = (-28.0, -14.0, 14.0, 28.0), 4.0   # four 4 mm ribs per ear, tangential positions, between ear and duct wall
+RIB_RZ = [(70.0, 3.0), (96.0, 3.0), (96.0, 8.0), (82.0, 20.0), (70.0, 20.0)]   # rib side view (distance along the ear axis, z), trimmed to the bore
 DW_D, DW_DEPTH = 3.05, 5.0         # 3 x D3 x 10 steel dowels at 60 / 180 / 300 deg
 EF_R, EF_T = 90.0, 6.0             # end flange (lip on top half, diffuser on bottom half)
 EB_R, EB_D, EB_CB = 85.0, 3.4, 6.5 # 6 x M3 x 12 SHCS from the core side, counterbored under the end flange
@@ -139,8 +157,10 @@ def poly_ok(pts):
 
 def summary():
     rows = ["rotor planes: top z %+.2f, bottom z %+.2f, spacing %.2f mm (%.3f D)" % (ZR_TOP, -ZR_BOT, ZR_TOP + ZR_BOT, (ZR_TOP + ZR_BOT) / DUCT_D),
-            "core halves: top 0..%.2f, bottom -%.2f..0 mm; shell |z| <= %.2f; strut |z| <= %.1f" % (core_len(True), core_len(False), 15.5 - SHELL_GAP, STRUT_CHORD / 2),
+            "core halves: top 0..%.2f, bottom -%.2f..0 mm; shell |z| <= %.2f; strut |z| <= %.1f; root boss |z| <= %.1f" % (core_len(True), core_len(False), 15.5 - SHELL_GAP, STRUT_CHORD / 2, BOSS_Z),
+            "clearance: strut to nearest blade root (|z| 16.5) %.1f mm; boss to rotor hub (|z| 15.5) %.1f mm" % (16.5 - STRUT_CHORD / 2, 15.5 - BOSS_Z),
             "tip gaps: baseline %.3f mm (%.2f%% R), G2 %.3f mm (%.2f%% R)" % (RI - R_TIP, 100 * (RI / R_TIP - 1), RI_G2 - R_TIP, 100 * G2_GAP)]
+    rows.append("ears: %.0f mm across, %.0f mm wide, 2 x %.0f mm thick; bolts D%.1f at r %.0f, +-%.0f mm" % (2 * EAR_R2, EAR_W, JF_T, EH_D, EH_R, EH_S))
     for k, v in LIPS.items():
         _, _, _, r = lip_profile(v)
         rows.append("lip %s: nose r %.2f mm, OD %.1f mm, height %.1f mm" % (k, r, 2 * max(EF_R, RI + 2 * r), MOD_FL_T + r))
@@ -220,18 +240,35 @@ def run():
         strut = sf.extrude(Vector((RO - 0.5) - (SHELL_RI + 0.5), 0, 0))
         strut = strut.common(Part.makeBox(200, 50, STRUT_CHORD / 2, Vector(0, -25, 0)))
         parts += ring_of(strut, 0, STRUT_ANG)
+        t2 = 0.8 * STRUT_T / 2                                                 # root boss: plan trapezoid, merges into the strut by BOSS_R2
+        bp = [(SHELL_RI + 0.2, -BOSS_W / 2), (BOSS_R1, -BOSS_W / 2), (BOSS_R2, -t2), (BOSS_R2, t2), (BOSS_R1, BOSS_W / 2), (SHELL_RI + 0.2, BOSS_W / 2)]
+        bw = Part.makePolygon([Vector(x, y, 0) for x, y in bp] + [Vector(bp[0][0], bp[0][1], 0)])
+        boss = Part.Face(bw).extrude(Vector(0, 0, BOSS_Z))
+        parts += ring_of(boss, 0, STRUT_ANG)
+        ear = Part.makeBox(EAR_R2 - EAR_R1, EAR_W, JF_T, Vector(EAR_R1, -EAR_W / 2, 0))
+        ear = ear.makeFillet(EAR_C, [e for e in ear.Edges if abs(e.Vertexes[0].Z - e.Vertexes[1].Z) > 1])
+        parts += ring_of(ear, 0, EAR_ANG)                                      # flat on the bed: the ears print with no support
+        bore = cyl(2 * (RI_G2 if g2 else RI), 40, -5)                          # both bores are straight past the ribs' height
+        for side in RIB_S:
+            pts = [Vector(x, side - RIB_T / 2, z) for x, z in RIB_RZ]
+            rib = Part.Face(Part.makePolygon(pts + [pts[0]])).extrude(Vector(0, RIB_T, 0)).cut(bore)
+            parts += ring_of(rib, 0, EAR_ANG)
         body = union(parts)
         cut = [cyl(CENTRE_HOLE_D, T_PLATE + 2, -1)]
         hole = Part.makeCylinder(1.7, T_PLATE + 2, Vector(0, 0, -1))
         csk = Part.makeCone(CSK_D / 2, 0.01, CSK_D / 2 - 0.01, Vector(0, 0, -0.001))
         cut += ring_of(hole.fuse(csk), MOUNT_R, [22.5 + 45 * k for k in range(MOUNT_N)])
         cut += ring_of(cyl(JB_D, JF_T + 2, -1), JB_R, [30 + 60 * k for k in range(6)])
+        for side in (-EH_S, EH_S):                                             # ear bolts for the load-cell brackets
+            eh = cyl(EH_D, JF_T + 2, -1)
+            eh.translate(Vector(0, side, 0))
+            cut += ring_of(eh, EH_R, EAR_ANG)
         cut += ring_of(cyl(DW_D, DW_DEPTH + 1, -1), JB_R, [60, 180, 300])      # blind from the joint face
         cut += ring_of(cyl(EB_D, EF_T + 4, L - EF_T - 2), EB_R, EB_ANG)
         cut += ring_of(cyl(EB_CB, EB_CB_DEPTH, L - EF_T - EB_CB_DEPTH), EB_R, EB_ANG)   # screw-head seat under the flange
         chan = Part.makeBox(95 - 13, CH_W, CH_H + 1, Vector(13, -CH_W / 2, -1))
         cut += ring_of(chan, 0, CH_ANG)
-        win = Part.makeBox(WIN_R[1] - WIN_R[0], WIN_W, WIN_H + 1, Vector(WIN_R[0], -WIN_W / 2, -1))
+        win = Part.makeBox(WIN_R[1] - WIN_R[0], WIN_W, WIN_H - WIN_Z0, Vector(WIN_R[0], -WIN_W / 2, WIN_Z0))   # inside the boss: 2.5 mm side walls, 2 mm roof
         cut += ring_of(win, 0, [CH_ANG[0] if top else CH_ANG[1]])
         return clean(body.cut(union(cut)))
 

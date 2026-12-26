@@ -1,6 +1,6 @@
 # Decision History
 
-The **decision history** traces how the design reached its present state, from the first sizing conversations in mid-November 2026 to the circuit-course design, the redesigned stand rotors of December 13, the first stand test plan of December 14 and DARPA's prize announcement of December 17. Values that later work replaced are kept at the end of the page, alongside the reason they changed.
+The **decision history** traces how the design reached its present state, from the first sizing conversations in mid-November 2026 to the circuit-course design, the redesigned stand rotors of December 13, the first stand test plan of December 14, DARPA's prize announcement of December 17 and the low-cost test stand of December 25. Values that later work replaced are kept at the end of the page, alongside the reason they changed.
 
 ## Early sizing (Nov 15–19)
 
@@ -58,6 +58,14 @@ On December 20 DARPA's announcement of December 17 was read. It puts $13 million
 
 DARPA also published lessons from the 2026 teams. The ones that apply here concern control rather than size: fly on autopilot, take heading from satellite navigation rather than a compass, expect the empty aircraft to be the harder one to control in gusts, and order battery cells early. They were added to the open items on control, battery and the payload mount.{{log#dlc-2-announcement}}{{>mission#lessons-from-the-2026-teams}}
 
+## Motor supports (Dec 20)
+
+The same day the arms that hold the stand's motors inside the duct were analysed at full throttle. They were strong enough but moved almost a millimetre, because a window for the motor wires had cut one arm in each half free at its root. The window was moved into a thicker block around the root and the arms were made deeper, which cut the movement to about a seventh along the axis and a small fraction of that sideways.{{log#13}}{{>test-stand#motor-supports-dec-20}}
+
+## Low-cost stand (Dec 25)
+
+On December 25 the team ruled out a test fixture made mostly of metal, and custom-milled parts above all, because of their cost.{{log#13}} The duct cores were given printed ears, and the adapter ring, the yoke and the machined ring at the rotors were dropped in favour of printed brackets, standard load cells and uncut aluminium extrusion. The redesign also removed a fault in the first layout, whose torque cells would have carried the full thrust sideways, beyond their rating.{{standdoc#what-changed}}{{>test-stand#low-cost-stand-dec-25}} While the parts were being priced, the PETG HF chosen for the cores was found to be discontinued, which leaves their plastic open.{{log#9}}
+
 ## First motor recommendation
 
 {{superseded 2026-11-24}} The first motor study recommended the T-Motor U13 II frame on both rotors with a custom winding of about KV95 for a 24-cell battery. It was the only catalogue frame found that fit the 103 mm hub and reached hover torque, but none of its stock windings could reach the required control speed late in the battery's discharge, so a custom winding was essential.{{motor#superseded-first-recommendation}} Eight of them would have weighed 7.9 kg, 1.3 kg over budget, and the bench plan called for a 7-minute hover run, later corrected to 15 minutes. The recommendation lapsed when custom windings were ruled out.{{log#10}}{{>motor#proposed-motor}}
@@ -72,6 +80,12 @@ The later rounds corrected the course and the rules. A 2026 lap is out and back,
 
 | Date | Item | Earlier value | Current value | Why it changed |
 |---|---|---|---|---|
+| Dec 25 | Stand nacelle mount | adapter ring and yoke on the joint flange (not designed) | two ears printed on each core half | custom metal parts too expensive {{log#13}} |
+| Dec 25 | Stand load cells | one 10 kg bar cell and two 780 g cells at ±50 mm | two 5 kg and two 2 kg bar cells, at ±108 mm | the small cells would have carried the thrust sideways beyond their rating {{log#13}} |
+| Dec 25 | Ring at the rotor planes | machined or turned, to hold the tip gap to ±0.05 mm | none; bore measured and rotor tips sanded to fit | cost {{log#13}} |
+| Dec 25 | Stand cost | about $130–150, load cells and electronics only | about $253 for the whole stand and its fasteners | full bill of materials {{standdoc#bill-of-materials}} |
+| Dec 25 | Baseline core halves | 254 / 237 g, Φ188 mm | 302 / 284 g, 188 × 236 mm | stiffer motor supports (Dec 20) and mounting ears {{log#16}} |
+| Dec 20 | Stand motor supports | 22 mm struts, one per half cut by the wire window; 0.98 mm axial movement at full throttle | 26 mm struts with root blocks; 0.14 mm | too flexible for the 0.57 mm tip gap {{log#13}} |
 | Dec 20 | Dropping spent batteries in flight (2028) | allowed, as in 2026 (assumed) | prohibited | DARPA's December 17 announcement {{log#dlc-2-announcement}} |
 | Dec 20 | 2028 payload plates | cast-iron plates of 2.5–45 lb, as in 2026 (assumed) | Barbell Standard Olympic plates supplied by DARPA | DARPA's December 17 announcement {{log#dlc-2-announcement}} |
 | Dec 20 | Release of the 2028 rules | "over the coming weeks" (November 2026) | draft rules on a rolling basis from January 2027 | DARPA's December 17 announcement {{log#dlc-2-announcement}} |

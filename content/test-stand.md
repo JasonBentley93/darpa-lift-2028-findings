@@ -2,7 +2,7 @@
 
 The **sub-scale test stand** is a small static rig for comparing rotor and duct designs before any full-size hardware is built.{{log#13}} It holds one nacelle, about a third of full size, on a set of load cells and measures thrust, torque and electrical power. Because both designs in any comparison run on the same stand, most of the stand's own errors cancel, so it is built to answer "is A better than B, and by how much?" rather than to measure full-size efficiency. That absolute number still has to come from a single full-size ducted rotor on a bench.{{log#13}}
 
-The stand was designed between December 2 and 7, 2026. Its geometry was also simulated with computational fluid dynamics (CFD) before anything was printed, which produced the project's first independent check on the rotor model.{{log#13}} On December 13 its reference rotors were redesigned for a stiffer carbon-fibre-filled nylon, after a simulation of the printed blade surface showed that unsanded layer steps would distort the very measurement the stand is built to make.{{log#13}}{{>test-stand#rotors-v7-dec-13}} Three-dimensional CFD of the new rotors on December 14 confirmed that their thinner trailing edge saves power, and the first test campaign was then cut from 150 configurations to 13, chosen for the effects the stand can actually resolve.{{log#13}}{{log#16}}{{>test-plan}}
+The stand was designed between December 2 and 7, 2026. Its geometry was also simulated with computational fluid dynamics (CFD) before anything was printed, which produced the project's first independent check on the rotor model.{{log#13}} On December 13 its reference rotors were redesigned for a stiffer carbon-fibre-filled nylon, after a simulation of the printed blade surface showed that unsanded layer steps would distort the very measurement the stand is built to make.{{log#13}}{{>test-stand#rotors-v7-dec-13}} Three-dimensional CFD of the new rotors on December 14 confirmed that their thinner trailing edge saves power, and the first test campaign was then cut from 150 configurations to 13, chosen for the effects the stand can actually resolve.{{log#13}}{{log#16}}{{>test-plan}} On December 20 the arms that hold the motors were redesigned after an analysis found them too flexible, and on December 25 the stand itself was redesigned so that no part of it has to be machined.{{log#13}}{{>test-stand#motor-supports-dec-20}}{{>test-stand#low-cost-stand-dec-25}}
 
 ## Scale and operating points
 
@@ -31,9 +31,9 @@ Their weak point is heat. Hover takes about twice the power they can carry conti
 
 ## Load cells and measurement
 
-Rather than a commercial thrust stand costing about $1,000, the stand uses standard parts costing about $130–150: one straight-bar load cell for thrust and two small cells on 50 mm arms for torque, read by an Arduino-class board.{{log#13}} The thrust cell repeats to about 0.05 N, under 0.2% of the hover thrust, which is fine enough to see differences of a few percent between designs.{{log#13}}
+Rather than a commercial thrust stand costing about $1,000, the stand uses standard bar load cells of the kind found in kitchen scales, read by an Arduino-class board.{{log#13}} Each side of the nacelle hangs on one 2 kg cell and one 5 kg cell. The two 5 kg cells together read the thrust, and the difference between the two 2 kg cells gives the torque.{{standdoc#load-path}} The thrust reading repeats to about 0.035 N, 0.13% of the hover thrust, which is fine enough to see differences of a few percent between designs.{{standdoc#loads-and-resolution}}
 
-Because the two rotors spin in opposite directions, the torque cells read the difference between their torques. Each run is therefore trimmed by adjusting the speed ratio of the two rotors until the net torque is zero, which is how the full-size pod is meant to fly.{{log#13}} The torque of each rotor separately comes from its electrical power and a one-off calibration of the motor.{{log#13}} A single load path measures only the total thrust; finding how much of it the duct carries needs a second build with the duct mounted on its own load cell.{{log#13}}
+Because the two rotors spin in opposite directions, the 2 kg cells read the difference between their torques. Each run is therefore trimmed by adjusting the speed ratio of the two rotors until the net torque is zero, which is how the full-size pod is meant to fly.{{log#13}} The torque of each rotor separately comes from its electrical power and a one-off calibration of the motor.{{log#13}} A single load path measures only the total thrust; finding how much of it the duct carries needs a second build with the duct mounted on its own load cell.{{log#13}}
 
 ## Test matrix
 
@@ -53,7 +53,7 @@ Since the blade tips run at full-size speed, the printed rotors carry full-size 
 
 ## Nacelle and duct variants
 
-The nacelle mounts the two motors back to back inside a duct that splits into a core and bolt-on inlet lips and exit sections, so different duct shapes can be tried without reprinting the whole part.{{log#13}}{{nacellemacro}} The rotors are 48.6 mm apart, slightly farther than full scale because the rotor hubs have to clear the motor housings.{{log#13}} All ten parts print in PETG without supports. Because a printed bore cannot be held to a twentieth of a millimetre, each core's actual tip gap is measured and recorded: every 0.1 mm of gap costs about 1% of power.{{log#13}}
+The nacelle mounts the two motors back to back inside a duct that splits into a core and bolt-on inlet lips and exit sections, so different duct shapes can be tried without reprinting the whole part.{{log#13}}{{nacellemacro}} The rotors are 48.6 mm apart, slightly farther than full scale because the rotor hubs have to clear the motor housings.{{log#13}} All ten parts print in PETG without supports. Because a printed bore cannot be held to a twentieth of a millimetre, each core's bore is measured, the rotor tips are sanded to fit it, and the actual tip gap is recorded: every 0.1 mm of gap costs about 1% of power.{{log#13}}{{standdoc#what-changed}}
 
 Besides the baseline duct D0, five variants change one feature each: a smaller or larger inlet lip, more or less expansion in the exit, or a wider tip gap. The model's predictions for them are:
 
@@ -153,7 +153,7 @@ The spin also stretches each blade by 0.13–0.18 mm at the test speeds. The tip
 
 Stress in the nacelle at the 10 kW-equivalent speed, with the front half removed; red is 3 MPa. The highest stresses are at the roots of the struts that carry the motors.{{log#13}}
 
-The nacelle is far from its limits. Its stresses stay below 5 MPa in every case, including one motor running alone at full torque, and the duct bore moves by less than 0.01 mm, so the duct itself does not change the tip gap.{{log#13}}
+The nacelle is far from its limits. Its stresses stay below 5 MPa in every case, including one motor running alone at full torque, and the duct bore moves by less than 0.01 mm, so the duct itself does not change the tip gap.{{log#13}} A closer look on December 20 found that the arms holding the motors, though strong enough, were too flexible.{{>test-stand#motor-supports-dec-20}}
 
 ## Rotor root fillets (Dec 8)
 
@@ -299,6 +299,46 @@ Total thrust (a) and shaft power (b) through each run, with the iterations avera
 
 The run has the same limits as the December 7 CFD: steady, fully turbulent, a single mesh and the stand's low Reynolds number. Its total thrust is 3% below the rotor model's, and its power at the model's thrust 3% above.{{log#13}}
 
+## Motor supports (Dec 20)
+
+Each motor sits on a plate at the centre of the duct, held by three thin arms, or struts. On December 20 each half of the duct core was analysed on its own, at the motor's full torque of 0.383 N·m and 13.2 N of thrust.{{log#13}}{{feastruts}} The struts were strong enough, with a peak stress of about 10 MPa against 34 MPa. They were also far too flexible. The window that lets the motor wires out cut one strut free at its root, so the motor hung from the other two and tilted.{{log#13}}
+
+| Movement at the rotor, full throttle | Before | After |
+|---|---|---|
+| Along the axis | 0.95–0.98 mm | 0.14 mm |
+| Sideways | 0.45–0.68 mm | 0.009–0.015 mm |
+
+Source: {{log#13}}
+
+The old sideways movement was as large as the 0.57 mm gap between the blade tips and the duct, so the rotor would have rubbed. In the new design a thicker block around each strut root encloses the wire window, and the struts are 26 mm deep instead of 22 mm.{{log#13}}{{nacellemacro}}
+
+The motors can still vibrate sideways on the new struts at about 213–219 Hz, which the rotors pass through at 12,800–13,100 rpm on the way up to hover speed.{{log#13}} Every rotor is therefore balanced to about 0.1 g·mm, roughly a milligram at the blade tip.{{log#13}}
+
+## Low-cost stand (Dec 25)
+
+![The low-cost stand in CAD](assets/img/stand/low_cost_stand.png)
+
+The stand in CAD, from the inlet side. The duct (white) is held at both sides by printed brackets (orange) and load cells on an aluminium frame, with clear polycarbonate sheets at the sides and top.{{standdoc}}
+
+The first layout needed an adapter ring and yoke around the nacelle and a machined ring at the rotors. Custom metal parts proved too expensive, so on December 25 the stand was redesigned around printed brackets and parts sold off the shelf.{{log#13}}{{standdoc#what-changed}} The old layout also had a fault: the thrust passed sideways through two small torque cells, at more than three times their rating.{{standdoc#what-changed}}
+
+Each half of the duct core now has two flat ears, one on each side, printed as part of it.{{nacellemacro}} From each ear the load runs through a printed bracket, a 2 kg load cell lying along the duct, a printed corner block, a 5 kg load cell standing upright and a printed clamp on the frame.{{standdoc#load-path}} A bar load cell bends easily in one direction and resists the others, so each cell reads one force and passes the rest along. The frame is nine 300 mm lengths of standard aluminium extrusion, used uncut on a plywood board.{{standdoc#bill-of-materials}}
+
+| Part | Safety factor, typical print | Same, weak print | Movement |
+|---|---|---|---|
+| Ear bracket | 5.9 | 2.6 | 0.15 mm |
+| Corner block | 4.6 | 2.0 | 0.17 mm |
+| Post clamp | 4.0 | 1.8 | 0.09 mm |
+| Duct ears, halves bolted together | 5.1 | 2.3 | 0.18 mm |
+
+Source: {{standdoc#stress-tests}}
+
+These are analysis results for solid PETG held under the greatest thrust of 51 N for 20 hours at 40 °C, against targets of a factor of 3 and 0.2 mm.{{standdoc#stress-tests}} A typical print meets both. A print at the weak end for the material would miss the first, so the finished stand is to be loaded with hanging weights before a rotor spins on it.{{standdoc#stress-tests}} In CAD, every lip, exit section and core clears the brackets, by at least 6 mm.{{standdoc#fit-check}}
+
+The stand and its fasteners cost about $253 at December 2026 prices, and about $773 with the motors, controllers, battery and filament.{{standdoc#bill-of-materials}}
+
+The plastic of the duct cores is still open. The PETG HF they were analysed in has been discontinued, and the maker's new PETG Basic is listed as about 1.5 times as stiff. That could raise the motors' sideways vibration to about 264–271 Hz, inside the 254–278 Hz the rotors produce at loaded hover, so a softer PETG is recommended until the built stand has been tapped and measured.{{standdoc#plastic-for-the-cores}}
+
 ## What a 6 in stand costs in fidelity
 
 The main price of the small scale is the Reynolds number. Because the blades are about a third of full-size chord, the air behaves somewhat differently over them: the stand's top rotor runs at about 83,000 against about 285,000 at full size.{{log#13}} The rotor model still ranks designs at the two scales in much the same order, with a rank correlation of 0.89, but comparisons of airfoil section or thickness are the most affected, so boundary-layer trips will be added to the blades.{{log#13}}
@@ -311,4 +351,4 @@ Surface finish is the third. Printed with the same layers as a full-size blade, 
 
 ## Earlier design
 
-The first version of the stand, on December 2, used an 11.5 in duct with larger T-Motor AT4130 motors, chosen to keep the bottom rotor's Reynolds number near 100,000. It was replaced the same day when the duct size was capped at 6 in.{{log#13}}{{subscale}}{{motorcmp}}
+The first version of the stand, on December 2, used an 11.5 in duct with larger T-Motor AT4130 motors, chosen to keep the bottom rotor's Reynolds number near 100,000. It was replaced the same day when the duct size was capped at 6 in.{{log#13}}{{subscale}}{{motorcmp}} The load cells and mount of the 6 in stand were replaced in turn on December 25.{{>test-stand#low-cost-stand-dec-25}}

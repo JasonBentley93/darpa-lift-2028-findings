@@ -19,11 +19,13 @@ This site records a design study in progress. Its figures are engineering estima
 - The three-dimensional CFD of the v7 and v6 rotors uses 0.31 mm cells at the blade surface, so the trailing edges it compares are only one or two cells thick (v6) or less than one (v7). Its 3.5% trailing-edge saving is therefore given as a range of 1.6–3.5% with the rotor model. Its balanced speed ratio is a rough estimate that takes each rotor's torque as growing with the square of its speed.
 - The test plan's expected results come from the rotor model and the CFD, not from measurement. Its speeds and proof speeds are the model's and may be up to about 9.5% higher if the hover efficiency is as low as the sizing assumption.
 - The structural analysis of the v7 rotors used geometry rebuilt outside FreeCAD from the macro's section functions, and scaled its 10 kW and proof-spin values from hover with the square of the speed. The PAHT-CF strengths are datasheet values for dry, annealed specimens; the maker gives them as 12–18% lower when the material has absorbed moisture, and the fatigue strength of the printed material is not known. {{>test-stand#strength-in-carbon-fibre-nylon}}
+- The analysis of the motor supports treats each core half alone, printed solid in PETG HF, without the rotors' gyroscopic effect or any damping. {{>test-stand#motor-supports-dec-20}}
+- The low-cost stand has not been built or load-tested. Its strength and movement figures are analysis estimates, its vibration figures are hand estimates, and its threads, stop bolts and layer bonding were not tested. Its prices were seen on December 25, 2026, before shipping and tax, and some are guesses. {{>test-stand#low-cost-stand-dec-25}}
 - Motor data are manufacturers' published bench figures on open propellers.
 
 ## Safety
 
-Blades on the stand and at full size run at full-size tip speeds and stresses. Printed blades need proof spins and fatigue tests before use, and spin tests need shielding with nobody in the rotor plane. {{>pod-baseline#manufacturing}}
+Blades on the stand and at full size run at full-size tip speeds and stresses. Printed blades need proof spins and fatigue tests before use, and spin tests need shielding with nobody in the rotor plane. {{>pod-baseline#manufacturing}} Whether the stand's 6 mm polycarbonate would stop a broken blade has not been calculated, and its two ends are open, so nobody should stand in front of, behind or beside it during a run. Anyone building from these files should have the design checked by someone qualified first. {{>test-stand#low-cost-stand-dec-25}}
 
 ## Status of the documents
 
