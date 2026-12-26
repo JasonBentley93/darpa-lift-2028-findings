@@ -38,7 +38,7 @@ The fourth is the open-rotor alternative. Four unducted rotors of 32–40 in clo
 
 **Plastic for the duct cores.** The PETG HF the cores were analysed in is discontinued, and its replacement may be stiff enough to put the motor supports' vibration at hover speed. The choice is between leftover PETG HF, another PETG of similar stiffness, or the new one after a tap test.{{log#9}}{{standdoc#plastic-for-the-cores}}
 
-**Burst shield.** The stand has 6 mm polycarbonate sheets at the sides and top, and open ends. Whether the sheets would stop a broken blade is still to be worked out or tested, and the whole stand is to be checked by someone qualified before its first powered run.{{log#9}}{{standdoc#not-done}}
+**Stand safety.** A review of the stand asks for steel mesh over its open ends, motor temperature sensors, a fuse and cut-off switch, controller speed limits, and a change to test run 4.5. The mesh and sensors are still to be added to the CAD, and the whole stand is to be checked by someone qualified before its first powered run.{{standdoc#safety-review}}
 
 **First test campaign.** The plan has 13 configurations in 23 runs. The v7 pair runs first as printed and then sanded, and is used for the speed-ratio and duct runs. The ten PETG v6 rotors are used for the comparisons between rotor designs, since they all share one trailing edge.{{log#16}}{{>test-plan}}
 

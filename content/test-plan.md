@@ -30,7 +30,7 @@ Every rotor is sanded the same way before it runs: 400 then 800 grit along the c
 **Motor check.** Before the duct cores are printed, a real Hobbywing XRotor 2807 motor is measured: its height, base, lead exit and screw depth. The cores were drawn around the catalogue dimensions.{{log#16}}
 
 **Stand calibration.**{{log#16}}
-- **Strength:** the finished stand loaded with hanging weights before any rotor spins on it.{{standdoc#stress-tests}}
+- **Strength:** the finished stand pulled to about 75 N, above its 51 N maximum, before any rotor spins on it.{{standdoc#safety-review}}
 - **Load cells:** all four calibrated together with hanging weights and a lever.{{standdoc#loads-and-resolution}}
 - **Motors:** each motor's torque per amp calibrated on a separate bench.
 - **Frame:** tap-tested so that test points stay away from its natural frequencies.
@@ -39,6 +39,8 @@ Every rotor is sanded the same way before it runs: 400 then 800 grit along the c
 
 **Proof spins.** Every rotor is proof-spun behind a shield at 1.2 times the highest speed it will run. The model puts those speeds at 14,528–17,546 rpm, so the proof speeds are 17,430–21,060 rpm.{{log#16}} If the hover efficiency is as low as the sizing assumption, real speeds may be up to about 9.5% higher. Each proof speed is therefore reset after the first measured runs.{{log#16}}{{!fm}}
 
+**Protection.** Both open ends of the stand are closed with steel mesh, each motor has a temperature sensor that cuts power at about 60 °C, and both controllers have a speed limit no higher than the rotor's proof speed. The stand is run from behind a solid wall or from another room.{{standdoc#safety-review}}
+
 ## Every run
 
 Each run is trimmed at three points: the unloaded-hover equivalent (5.2 N), the loaded-hover equivalent (26.7 N) and the 10 kW equivalent (858 W of shaft power). At each point the two rotors' speeds are adjusted until the net torque on the stand is zero.{{log#16}}{{>test-stand#scale-and-operating-points}} Points last 10–20 s, with cool-downs between them, because the small motors are run well above their continuous rating.{{>test-stand#motor-and-controller}} Runs marked "sweep" also step the speed ratio by ±10% at loaded hover, so that the balance point can be read precisely.{{log#16}}
@@ -46,6 +48,8 @@ Each run is trimmed at three points: the unloaded-hover equivalent (5.2 N), the 
 The set points are for sea-level air. At altitude the stand keeps the same rotor speeds and measures about 14% less thrust at 5,000 ft. The run sheet can be regenerated for any air density.{{log#16}}{{testplan}}
 
 ## Run sheet
+
+Run 4.5 is on hold. It keeps the bottom rotor at 13,147 rpm, close to the 213–219 Hz at which the motor supports are expected to vibrate, so it is to be moved or dropped once a tap test shows the real frequency.{{standdoc#safety-review}}
 
 | Run | Pair | Rotors | Duct | Sweep | Loaded-hover rpm, top / bottom | Model expects | CFD expects |
 |---|---|---|---|---|---|---|---|

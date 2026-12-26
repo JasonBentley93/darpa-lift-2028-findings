@@ -111,15 +111,20 @@ Prices were seen on Dec 25, 2026, before shipping and tax. Rows marked "est." ar
 | Hobbywing XRotor 2807 1300KV | 2 | 2 | $27.99 | $55.98 |
 | Flipsky 75100 controller | 2 | 2 | $65.00 | $130.00 |
 | 6S LiPo, 5,200 mAh, 50C (or a 24 V, 60 A supply) | 1 | 1 | $72.99 | $72.99 |
-| Wire, XT90 splitter, fuse and cut-off switch | 1 set | 1 | est. $30 | $30.00 |
-| **Motors and power** | | | | **$288.97** |
+| Wire and XT90 splitter | 1 set | 1 | est. $15 | $15.00 |
+| **Motors and power** | | | | **$273.97** |
 | PETG Basic: lips, diffusers, brackets, v6 rotors | 2.2 kg | 3 × 1 kg | $16.99 | $50.97 |
 | PETG for the cores (see above) | 1.1 kg | 2 × 1 kg | est. $30 | $60.00 |
 | PAHT-CF | 0.1 kg | 1 × 0.5 kg | $49.99 | $49.99 |
 | Support for PLA/PETG | 1 | 1 × 0.5 kg | $34.99 | $34.99 |
 | Support for PA/PET | 1 | 1 × 0.5 kg | est. $35 | $35.00 |
 | **Filament, full campaign, printed solid** | | | | **$230.95** |
-| **Everything** | | | | **$772.66** |
+| Fuse, about 100 A, and a DC cut-off switch rated 100 A or more | 1 set | 1 | est. $25 | $25.00 |
+| Motor temperature sensors, 10 kΩ | 2 | 1 | est. $6 | $6.00 |
+| Welded steel mesh, about 12 mm openings, for both ends | 2 | 1 | est. $25 | $25.00 |
+| 6S LiPo charger and fire-resistant charging bag | 1 | 1 | est. $60 | $60.00 |
+| **Safety parts** | | | | **$116.00** |
+| **Everything** | | | | **$873.66** |
 
 The stand and its fasteners come to $252.74. The $130–150 quoted on Dec 2 covered only the load-cell assembly.
 
@@ -154,9 +159,21 @@ The stand and its fasteners come to $252.74. The $130–150 quoted on Dec 2 cove
 
 All in PETG without supports. The four core halves must be reprinted with ears; older cores do not fit this stand. With the ears they weigh 302, 284, 280 and 267 g solid (baseline top and bottom, wide-gap top and bottom).
 
+## Safety review
+
+A separate review of the design on Dec 25 raised five points. They are estimates, and a review like this can miss things. None is built into the design yet, apart from the parts added to the bill of materials.
+
+1. **Open ends.** A released blade weighs about 1 g and carries roughly 4–6 J, and half a rotor roughly 10–15 J. The 4 mm duct wall should be assumed to break. The 6 mm polycarbonate probably stops a blade, less certainly half a rotor, and its mounts are unchecked. Pieces can still bounce out of the open ends. Close both with steel mesh, run the stand from behind a solid wall or another room, and unplug the battery before reaching in.
+2. **Motor heat.** At hover torque each motor sheds roughly 40–95 W, so it could warm by very roughly 45–105 °C in 20 s. PETG softens near 80 °C, and a softened mount could let a rotor touch the duct. Fit a temperature sensor to each motor and have its controller cut power at about 60 °C.
+3. **Battery wiring.** Use a fuse of about 100 A at the battery, wire to match and a DC-rated cut-off where the operator stands. Keep the battery and controllers outside the frame, clear of both ends.
+4. **No speed limit.** At full throttle on a full battery the rotors could reach very roughly 23,500–25,600 rpm, above the highest planned proof speed of 21,060 rpm. Set speed and current limits in both controllers before every run, never above that rotor's proof speed.
+5. **Run 4.5 sits on a resonance.** It holds the bottom rotor at 13,147 rpm, or 219 Hz, inside the 12,500–13,500 rpm band that should be passed quickly. Move or drop that run until a tap test shows where the real resonance is.
+
+Also: pull the finished stand to about 75 N by hand before any powered run, above its 51 N maximum, and use a new lock nut each time a rotor is refitted.
+
 ## Not done
 
-- **Shield.** Whether 6 mm polycarbonate stops a burst blade has not been calculated. The inlet and exit ends are open. Nobody should be in front, behind or beside the rotors during a run.
+- **Shield.** Only rough estimates of what it stops (above). Nobody should be in front, behind or beside the rotors during a run.
 - Vibration analysis of the whole stand; strength of the stop bolts, threads and T-nuts; layer bonding on a real print.
 - The stand weighs about 7 kg with 51 N acting 200 mm above the board, so it has to be bolted or clamped to a bench.
 

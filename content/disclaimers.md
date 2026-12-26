@@ -25,7 +25,7 @@ This site records a design study in progress. Its figures are engineering estima
 
 ## Safety
 
-Blades on the stand and at full size run at full-size tip speeds and stresses. Printed blades need proof spins and fatigue tests before use, and spin tests need shielding with nobody in the rotor plane. {{>pod-baseline#manufacturing}} Whether the stand's 6 mm polycarbonate would stop a broken blade has not been calculated, and its two ends are open, so nobody should stand in front of, behind or beside it during a run. Anyone building from these files should have the design checked by someone qualified first. {{>test-stand#low-cost-stand-dec-25}}
+Blades on the stand and at full size run at full-size tip speeds and stresses. Printed blades need proof spins and fatigue tests before use, and spin tests need shielding with nobody in the rotor plane. {{>pod-baseline#manufacturing}} Rough estimates suggest the stand's 6 mm polycarbonate would probably stop a broken blade, but this has not been tested and its two ends are drawn open, so nobody should stand in front of, behind or beside it during a run. A safety review can miss things. Anyone building from these files should have the design checked by someone qualified first. {{>test-stand#low-cost-stand-dec-25}}
 
 ## Status of the documents
 

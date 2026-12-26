@@ -335,7 +335,9 @@ Source: {{standdoc#stress-tests}}
 
 These are analysis results for solid PETG held under the greatest thrust of 51 N for 20 hours at 40 °C, against targets of a factor of 3 and 0.2 mm.{{standdoc#stress-tests}} A typical print meets both. A print at the weak end for the material would miss the first, so the finished stand is to be loaded with hanging weights before a rotor spins on it.{{standdoc#stress-tests}} In CAD, every lip, exit section and core clears the brackets, by at least 6 mm.{{standdoc#fit-check}}
 
-The stand and its fasteners cost about $253 at December 2026 prices, and about $773 with the motors, controllers, battery and filament.{{standdoc#bill-of-materials}}
+The stand and its fasteners cost about $253 at December 2026 prices, and about $874 with the motors, controllers, battery, filament and safety parts.{{standdoc#bill-of-materials}}
+
+A safety review of the design found five things to settle before a powered run: steel mesh over the open ends, temperature sensors on the motors, a fuse and cut-off switch, a speed limit in the controllers, and one planned test run that sits on a resonance.{{standdoc#safety-review}} The parts are in the bill of materials but not yet in the CAD.
 
 The plastic of the duct cores is still open. The PETG HF they were analysed in has been discontinued, and the maker's new PETG Basic is listed as about 1.5 times as stiff. That could raise the motors' sideways vibration to about 264–271 Hz, inside the 254–278 Hz the rotors produce at loaded hover, so a softer PETG is recommended until the built stand has been tapped and measured.{{standdoc#plastic-for-the-cores}}
 
